@@ -1,0 +1,132 @@
+// Chiro: draft schema, Vincent's tables only.
+// Not here yet: Product, Cart and Order. Those are Austine's.
+// When his Product exists, Review gets a link to it (see the note in Review).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+// Prisma 7: the database URL is not here. It goes in prisma.config.ts.
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Users ----------
+
+// Admins are seeded. Nobody can register as ADMIN.
+enum Role {
+  CONSUMER
+  VENDOR
+  ADMIN
+}
+
+model User {
+  id         Int       @id @default(autoincrement())
+  name       String
+  email      String    @unique
+  password   String
+  role       Role      @default(CONSUMER)
+  // false means an admin suspended this user. Login is refused.
+  isActive   Boolean   @default(true)
+  // The user's own place. Optional, so a seeded admin doesn't need one.
+  locationId Int?
+  location   Location? @relation(fields: [locationId], references: [id])
+  vendor     Vendor?
+  reviews    Review[]
+  // AUSTINE: add the Cart and Order lists here when you add those tables.
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([locationId])
+}
+
+// ---------- Locations ----------
+
+enum LocationLevel {
+  COUNTY
+  TOWN
+  NEIGHBOURHOOD
+}
+
+// County, town and neighbourhood all live in this one table.
+// A town points at its county, a neighbourhood at its town.
+// A county has no parent.
+model Location {
+  id    Int           @id @default(autoincrement())
+  name  String
+  level LocationLevel
+
+  parentId Int?
+  // Restrict: you can't delete a county that still has towns.
+  parent   Location?  @relation("LocationTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Location[] @relation("LocationTree")
+
+  users   User[]
+  vendors Vendor[]
+
+  @@index([level])
+}
+
+// ---------- Vendors ----------
+
+enum VendorStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Vendor {
+  id           Int          @id @default(autoincrement())
+  // One vendor profile per user.
+  userId       Int          @unique
+  user         User         @relation(fields: [userId], references: [id])
+  businessName String
+  description  String?
+  phone        String
+  locationId   Int
+  location     Location     @relation(fields: [locationId], references: [id])
+  // Starts PENDING. Only APPROVED vendors can list products.
+  status       VendorStatus @default(PENDING)
+  // The admin's reason when a vendor is REJECTED.
+  reviewNote   String?
+  // AUSTINE: add `products Product[]` here when you add Product.
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([status])
+  @@index([locationId])
+}
+
+// ---------- Categories ----------
+
+// Admins manage these. Austine's Product will point at a category.
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  // AUSTINE: add `products Product[]` here when you add Product.
+}
+
+// ---------- Reviews ----------
+
+// rating is 1 to 5. The API checks that, because Prisma can't.
+model Review {
+  id        Int      @id @default(autoincrement())
+  // AUSTINE: link this to your Product here:
+  // product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId Int
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  // One review per user per product. The database enforces it.
+  @@unique([productId, userId])
+  @@index([productId])
+}
+
+// ---------- AUSTINE: add Product, Cart, Order, OrderItem below ----------
+// Keep your tables in this section so edits don't touch Vincent's lines.
+// Look for the "AUSTINE:" notes above for the few lines you also add to
+// User, Vendor, Category and Review.
