@@ -28,21 +28,24 @@ enum Role {
 }
 
 model User {
-  id         Int       @id @default(autoincrement())
+  id         Int        @id @default(autoincrement())
   name       String
-  email      String    @unique
+  email      String     @unique
   password   String
-  role       Role      @default(CONSUMER)
+  role       Role       @default(CONSUMER)
   // false means an admin suspended this user. Login is refused.
-  isActive   Boolean   @default(true)
+  isActive   Boolean    @default(true)
   // The user's own place. Optional, so a seeded admin doesn't need one.
   locationId Int?
-  location   Location? @relation(fields: [locationId], references: [id])
+  location   Location?  @relation(fields: [locationId], references: [id])
   vendor     Vendor?
   reviews    Review[]
   // AUSTINE: add the cart and order lists here with those tables (#4).
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  cart       Cart?
+  checkouts  Checkout[]
+  deliveries Order[]    @relation("RiderOrders")
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
 
   @@index([locationId])
 }
@@ -113,6 +116,7 @@ model Vendor {
   reviewNote   String?
   products     Product[]
   // AUSTINE: add the order list here with Order (#4).
+  orders       Order[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
@@ -149,22 +153,24 @@ model Review {
 // ---------- Products (Austine's design) ----------
 
 model Product {
-  id          Int      @id @default(autoincrement())
+  id          Int         @id @default(autoincrement())
   vendorId    Int
-  vendor      Vendor   @relation(fields: [vendorId], references: [id])
+  vendor      Vendor      @relation(fields: [vendorId], references: [id])
   categoryId  Int
-  category    Category @relation(fields: [categoryId], references: [id])
+  category    Category    @relation(fields: [categoryId], references: [id])
   name        String
   description String?
   imageUrl    String?
-  price       Decimal  @db.Decimal(10, 2)
-  stock       Int      @default(0)
+  price       Decimal     @db.Decimal(10, 2)
+  stock       Int         @default(0)
   // Hide instead of deleting, so old orders keep their products.
-  isVisible   Boolean  @default(true)
+  isVisible   Boolean     @default(true)
   // AUSTINE: add the cartItems and orderItems lists here with those tables (#4).
   reviews     Review[]
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 
   @@index([vendorId])
   @@index([categoryId])
@@ -172,5 +178,93 @@ model Product {
 }
 
 // ---------- AUSTINE: add new tables below this line ----------
+// ---------- Cart ----------
+
+// One cart per buyer. The buyer always comes from the login token.
+model Cart {
+  id        Int        @id @default(autoincrement())
+  userId    Int        @unique
+  user      User       @relation(fields: [userId], references: [id])
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  cartId    Int
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+
+  // The same product can only appear once per cart. Adding it again raises the quantity.
+  @@unique([cartId, productId])
+  @@index([productId])
+}
+
+// ---------- Checkout and orders ----------
+
+// DELIVERED counts as "completed" for the vendor report (#6).
+enum OrderStatus {
+  PENDING
+  READY
+  PICKED_UP
+  DELIVERED
+  CANCELLED
+}
+
+// One Checkout = one purchase by a buyer. It holds one Order per vendor.
+model Checkout {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id])
+  deliveryAddress String
+  deliveryPhone   String
+  total           Decimal  @db.Decimal(10, 2)
+  orders          Order[]
+  createdAt       DateTime @default(now())
+
+  @@index([userId])
+}
+
+// One Order = the part of a checkout that belongs to one vendor.
+// Each part has its own status, and its own rider.
+model Order {
+  id         Int         @id @default(autoincrement())
+  checkoutId Int
+  checkout   Checkout    @relation(fields: [checkoutId], references: [id])
+  vendorId   Int
+  vendor     Vendor      @relation(fields: [vendorId], references: [id])
+  // Set when an admin assigns a rider. Must be a user with the RIDER role (the API checks).
+  riderId    Int?
+  rider      User?       @relation("RiderOrders", fields: [riderId], references: [id])
+  status     OrderStatus @default(PENDING)
+  subtotal   Decimal     @db.Decimal(10, 2)
+  items      OrderItem[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([checkoutId])
+  @@index([vendorId, status])
+  @@index([riderId])
+}
+
+// A copy of the product at the time of purchase, so later price or name changes
+// don't rewrite old orders.
+model OrderItem {
+  id          Int     @id @default(autoincrement())
+  orderId     Int
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   Int
+  product     Product @relation(fields: [productId], references: [id])
+  productName String
+  unitPrice   Decimal @db.Decimal(10, 2)
+  quantity    Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
 // Cart, checkout, orders and delivery.
 // Also add the "AUSTINE:" lines above in the same change.
