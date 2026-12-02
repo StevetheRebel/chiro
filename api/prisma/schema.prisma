@@ -2,6 +2,7 @@
 // Here: users, locations, vendors, categories, reviews, products.
 // Not here yet: cart, checkout, orders and delivery (#4, #5).
 // "AUSTINE:" notes mark the lines to add when those tables arrive.
+// WARNING: one migration line is hand-edited. Search this file for "HAND-EDITED".
 
 generator client {
   provider = "prisma-client"
@@ -74,8 +75,12 @@ model Location {
   users   User[]
   vendors Vendor[]
 
-  // No two places with the same name under one parent. Counties have no parent,
-  // so the migration SQL also needs NULLS NOT DISTINCT.
+  // No two places with the same name under one parent.
+  //
+  // !!! HAND-EDITED SQL: DO NOT LOSE !!!
+  // Counties have no parent, so the SQL for this rule also says NULLS NOT DISTINCT.
+  // Prisma can't write that from this file. If you recreate the migration or change
+  // this rule, add it back by hand. See prisma/migrations/20261202081941_init/migration.sql
   @@unique([name, parentId])
   @@index([level])
 }
