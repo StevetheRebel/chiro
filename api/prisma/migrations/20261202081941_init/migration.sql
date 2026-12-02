@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "Role" AS ENUM ('CONSUMER', 'VENDOR', 'ADMIN');
+CREATE TYPE "Role" AS ENUM ('CONSUMER', 'VENDOR', 'RIDER', 'ADMIN');
 
 -- CreateEnum
 CREATE TYPE "LocationLevel" AS ENUM ('COUNTY', 'TOWN', 'NEIGHBOURHOOD');
@@ -27,6 +27,8 @@ CREATE TABLE "Location" (
     "id" SERIAL NOT NULL,
     "name" TEXT NOT NULL,
     "level" "LocationLevel" NOT NULL,
+    "latitude" DOUBLE PRECISION,
+    "longitude" DOUBLE PRECISION,
     "parentId" INTEGER,
 
     CONSTRAINT "Location_pkey" PRIMARY KEY ("id")
@@ -40,6 +42,8 @@ CREATE TABLE "Vendor" (
     "description" TEXT,
     "phone" TEXT NOT NULL,
     "locationId" INTEGER NOT NULL,
+    "latitude" DOUBLE PRECISION NOT NULL,
+    "longitude" DOUBLE PRECISION NOT NULL,
     "status" "VendorStatus" NOT NULL DEFAULT 'PENDING',
     "reviewNote" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -78,6 +82,11 @@ CREATE INDEX "User_locationId_idx" ON "User"("locationId");
 CREATE INDEX "Location_level_idx" ON "Location"("level");
 
 -- CreateIndex
+-- Edited by hand: NULLS NOT DISTINCT makes two counties (parentId NULL) with the same name collide.
+-- Prisma can't express this in schema.prisma. Keep it if this migration is ever recreated.
+CREATE UNIQUE INDEX "Location_name_parentId_key" ON "Location"("name", "parentId") NULLS NOT DISTINCT;
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Vendor_userId_key" ON "Vendor"("userId");
 
 -- CreateIndex
@@ -88,9 +97,6 @@ CREATE INDEX "Vendor_locationId_idx" ON "Vendor"("locationId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Category_name_key" ON "Category"("name");
-
--- CreateIndex
-CREATE INDEX "Review_productId_idx" ON "Review"("productId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Review_productId_userId_key" ON "Review"("productId", "userId");

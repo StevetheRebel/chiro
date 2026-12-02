@@ -1,6 +1,7 @@
-// Chiro: draft schema, Vincent's tables only.
-// Not here yet: Product, Cart and Order. Those are Austine's.
-// When his Product exists, Review gets a link to it (see the note in Review).
+// Chiro database tables.
+// Here: users, locations, vendors, categories, reviews.
+// Not here yet: products (issue #3), then cart, checkout, orders and delivery (#4, #5).
+// "AUSTINE:" notes mark the lines to add when those tables arrive.
 
 generator client {
   provider = "prisma-client"
@@ -14,10 +15,14 @@ datasource db {
 
 // ---------- Users ----------
 
-// Admins are seeded. Nobody can register as ADMIN.
+// CONSUMER = buyer. Everyone starts as one.
+// VENDOR = set when a user submits a vendor profile.
+// RIDER = delivers orders.
+// ADMIN = manages the marketplace. Nobody can register as either.
 enum Role {
   CONSUMER
   VENDOR
+  RIDER
   ADMIN
 }
 
@@ -34,7 +39,7 @@ model User {
   location   Location? @relation(fields: [locationId], references: [id])
   vendor     Vendor?
   reviews    Review[]
-  // AUSTINE: add the Cart and Order lists here when you add those tables.
+  // AUSTINE: add the cart and order lists here with those tables (#4).
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
 
@@ -53,9 +58,13 @@ enum LocationLevel {
 // A town points at its county, a neighbourhood at its town.
 // A county has no parent.
 model Location {
-  id    Int           @id @default(autoincrement())
-  name  String
-  level LocationLevel
+  id        Int           @id @default(autoincrement())
+  name      String
+  level     LocationLevel
+  // Centre point, used when a buyer picks an area by hand. Optional because a
+  // county is too big to have a useful centre. Give both or neither.
+  latitude  Float?
+  longitude Float?
 
   parentId Int?
   // Restrict: you can't delete a county that still has towns.
@@ -65,6 +74,9 @@ model Location {
   users   User[]
   vendors Vendor[]
 
+  // No two places with the same name under one parent. Counties have no parent,
+  // so the migration SQL also needs NULLS NOT DISTINCT.
+  @@unique([name, parentId])
   @@index([level])
 }
 
@@ -86,11 +98,16 @@ model Vendor {
   phone        String
   locationId   Int
   location     Location     @relation(fields: [locationId], references: [id])
+  // The shop's point on the map, for the 3 km nearby search.
+  // latitude is -90 to 90, longitude -180 to 180. The API checks that.
+  latitude     Float
+  longitude    Float
   // Starts PENDING. Only APPROVED vendors can list products.
   status       VendorStatus @default(PENDING)
   // The admin's reason when a vendor is REJECTED.
   reviewNote   String?
-  // AUSTINE: add `products Product[]` here when you add Product.
+  // AUSTINE: add `products Product[]` here with Product.
+  // AUSTINE: add the order list here with Order (#4).
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
@@ -100,11 +117,11 @@ model Vendor {
 
 // ---------- Categories ----------
 
-// Admins manage these. Austine's Product will point at a category.
+// Admins manage these. Each product will belong to one.
 model Category {
   id   Int    @id @default(autoincrement())
   name String @unique
-  // AUSTINE: add `products Product[]` here when you add Product.
+  // AUSTINE: add `products Product[]` here with Product.
 }
 
 // ---------- Reviews ----------
@@ -112,7 +129,7 @@ model Category {
 // rating is 1 to 5. The API checks that, because Prisma can't.
 model Review {
   id        Int      @id @default(autoincrement())
-  // AUSTINE: link this to your Product here:
+  // AUSTINE: link this to Product when it's added:
   // product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   productId Int
   userId    Int
@@ -123,10 +140,8 @@ model Review {
 
   // One review per user per product. The database enforces it.
   @@unique([productId, userId])
-  @@index([productId])
 }
 
-// ---------- AUSTINE: add Product, Cart, Order, OrderItem below ----------
-// Keep your tables in this section so edits don't touch Vincent's lines.
-// Look for the "AUSTINE:" notes above for the few lines you also add to
-// User, Vendor, Category and Review.
+// ---------- AUSTINE: add new tables below this line ----------
+// Products, then cart, checkout, orders and delivery.
+// Also add the "AUSTINE:" lines above in the same change.
