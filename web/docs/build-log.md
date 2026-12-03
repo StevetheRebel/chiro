@@ -4,11 +4,40 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-03 · Shop footer
+
+- **Layout** Reuse the homepage footer below the Shop catalogue. The mobile filter and sort bar sticks within the catalogue and scrolls away as shoppers enter the footer.
+- **Links** Guide links from the Shop footer open their sections on the homepage. Back to top scrolls within the current page.
+
+### 2026-12-03 · Shop pagination
+
+- **Behaviour** Filter and sort the sample catalogue before showing 12 results per page. Keep the page in the URL with the other catalogue settings. Return to the first page when search, filter, or sort settings change.
+- **Navigation** Use the shared shadcn pagination component. Return shoppers to the results heading when they select a page, and leave room for mobile's floating filter and sort bar.
+
+### 2026-12-03 · Browse header alignment and mobile search
+
+- **Navigation** Attach the Products and Services browse menu to the bottom of the header. Span the viewport with its surface and align the menu contents to the header gutters.
+- **Search** Reuse the homepage search modal on browse pages below `sm`. Put the trigger immediately before Cart and send searches to the current product, service, or errand route.
+
+### 2026-12-03 · Shop filters and sorting
+
+- **Controls** Use the shadcn Checkbox for categories, review rating bands, and promotions, the two-thumb Slider for KSh budgets, and Select for desktop sorting.
+- **Mobile** Keep Filters and Sort by in a floating bottom bar below `lg`. Each opens a separate modal sheet above the catalogue, without shifting the product grid. Leave space below the last product row for the bar.
+- **Refinement** Let shoppers collapse Categories, Review rating, and Promotions with selections intact. Pair the slider with minimum and maximum KSh fields and show the rating bands as stars with text labels for assistive technology.
+- **Sidebar** Open Categories and show Price range on load. Start Review rating and Promotions collapsed. Keep the sidebar sticky at the `lg` breakpoint and above, with the scrollbar hidden while tall filter groups remain scrollable.
+- **Behaviour** Match any selected option within a filter group and apply all groups together. Keep filters and sort order in the URL and preserve them when searching from the listing.
+- **Sample data** New and Best seller use explicit sample flags. Newest first orders products with sample dates before undated listings. On sale uses a previous price higher than the current price.
+
+### 2026-12-03 · Shop page hero
+
+- **Design** Place a full-width market photograph directly below the browse header on `/products`. Render the centred Shop heading as text above the photograph. Keep the hero shorter and crop towards the produce on phones.
+- **Asset** Generate a text-free market scene for the Shop banner and export it as WebP. Keep the catalogue results inside the shared content width.
+
 ### 2026-12-03 · Mobile homepage navigation
 
 - **Design** Below the `sm` breakpoint, use one main header row with the browse hamburger and Chiro wordmark on the left and search and cart icons on the right.
-- **Behaviour** Reuse the Products and Services category menu with homepage links for products, services, errands and selling. Open the existing product search form in a modal and close it after submission.
-- **Spacing** Align the quick-link grid and category list to the same side insets. Use one divider between tiles and a compact gap before the Products and Services toggle.
+- **Behaviour** Place Shop products, Find services, Hire a tasker, and Sell on Chiro above the product categories. The homepage quick links replace the Products and Services toggle and View all link in this menu. Open product search in a modal and close it after submission.
+- **Spacing** Align the quick-link grid and category list to the same side insets and keep a compact gap between them.
 
 ### 2026-12-03 · Marketplace footer
 

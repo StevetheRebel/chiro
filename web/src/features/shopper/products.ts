@@ -19,9 +19,12 @@ export type ProductSummary = {
   image?: ProductImage;
 };
 
-type SampleProduct = ProductSummary & {
+export type SampleProduct = ProductSummary & {
   category: string;
   subcategory?: string;
+  addedAt?: string;
+  isNew?: boolean;
+  isBestSeller?: boolean;
 };
 
 export const sampleProducts: readonly SampleProduct[] = [
@@ -35,6 +38,8 @@ export const sampleProducts: readonly SampleProduct[] = [
     unit: "basket",
     inStock: true,
     rating: { score: 4.7, count: 12 },
+    addedAt: "2026-12-01",
+    isBestSeller: true,
     category: "groceries-produce",
     subcategory: "fruits",
     image: { url: "/groceries-preview.webp", spritePosition: "100% 0%" },
@@ -49,6 +54,8 @@ export const sampleProducts: readonly SampleProduct[] = [
     unit: "bundle",
     inStock: true,
     rating: { score: 4.6, count: 8 },
+    addedAt: "2026-12-03",
+    isNew: true,
     category: "groceries-produce",
     subcategory: "vegetables",
     image: { url: "/groceries-preview.webp", spritePosition: "0% 100%" },
@@ -63,6 +70,8 @@ export const sampleProducts: readonly SampleProduct[] = [
     unit: "pack",
     inStock: true,
     rating: { score: 4.8, count: 6 },
+    addedAt: "2026-11-29",
+    isBestSeller: true,
     category: "groceries-produce",
     subcategory: "pantry-staples",
     image: { url: "/groceries-preview.webp", spritePosition: "100% 100%" },
@@ -77,6 +86,7 @@ export const sampleProducts: readonly SampleProduct[] = [
     unit: "box",
     inStock: false,
     rating: { score: 4.5, count: 4 },
+    addedAt: "2026-11-30",
     category: "groceries-produce",
     image: { url: "/groceries-preview.webp", spritePosition: "0% 0%" },
   },
@@ -88,6 +98,8 @@ export const sampleProducts: readonly SampleProduct[] = [
     price: 4800,
     unit: "item",
     inStock: true,
+    addedAt: "2026-12-02",
+    isNew: true,
     category: "electronics-appliances",
     subcategory: "home-appliances",
     image: { url: "/category-blender.webp", fit: "contain" },

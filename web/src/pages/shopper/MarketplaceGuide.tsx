@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
+const introAnchor = "chiro-intro-title";
 const guideAnchors = {
   delivery: "nearby-shopping",
   community: "why-community-first",
@@ -16,8 +17,11 @@ function getGuideAnchor() {
 
 export function MarketplaceGuide() {
   const [{ expanded, anchor }, setDisclosure] = useState(() => {
-    const anchor = getGuideAnchor();
-    return { expanded: Boolean(anchor), anchor };
+    const linkedDetails = getGuideAnchor();
+    return {
+      expanded: Boolean(linkedDetails),
+      anchor: linkedDetails ?? (window.location.hash === `#${introAnchor}` ? introAnchor : undefined),
+    };
   });
 
   useEffect(() => {
@@ -51,13 +55,14 @@ export function MarketplaceGuide() {
 
   return (
     <section
-      aria-labelledby="chiro-intro-title"
+      aria-labelledby={introAnchor}
       className="mt-12 grid gap-4 border-t pt-8 leading-relaxed text-muted-foreground sm:mt-16 sm:gap-5 sm:pt-10 xl:gap-10"
     >
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-center xl:gap-12">
         <div className="max-w-[68ch] space-y-3">
           <h2
-            id="chiro-intro-title"
+            id={introAnchor}
+            tabIndex={-1}
             className="scroll-mt-36 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
           >
             Chiro is your neighbourhood market
