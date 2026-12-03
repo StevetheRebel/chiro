@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { Menu } from "lucide-react";
 import { Popover } from "radix-ui";
 import { Link, useSearchParams } from "react-router";
@@ -24,7 +25,10 @@ function BrowseChoices({
   const activeSubcategory = searchParams.get("subcategory");
   const [section, setSection] = useState(current);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
-    browseCategories[current].find(({ slug }) => slug === activeCategory)?.slug ?? browseCategories[current][0]?.slug ?? null,
+    browseCategories[current].find(({ slug }) => slug === activeCategory)
+      ?.slug ??
+      browseCategories[current][0]?.slug ??
+      null,
   );
   const sectionLabel = section === "/products" ? "products" : "services";
 
@@ -35,7 +39,10 @@ function BrowseChoices({
   }
 
   return (
-    <nav aria-label="Marketplace categories" className="mx-auto max-w-7xl bg-background bg-clip-content px-4 py-3 sm:px-6">
+    <nav
+      aria-label="Marketplace categories"
+      className="mx-auto max-w-7xl bg-background bg-clip-content px-4 py-3 sm:px-6"
+    >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div
           className="pointer-events-auto relative isolate grid flex-1 basis-40 grid-cols-2 rounded-xl border border-input p-1 sm:w-72 sm:flex-none"
@@ -73,7 +80,11 @@ function BrowseChoices({
         destination={section}
         selectedCategory={selectedCategory}
         onCategoryChange={setSelectedCategory}
-        activeSubcategory={section === current && selectedCategory === activeCategory ? activeSubcategory : null}
+        activeSubcategory={
+          section === current && selectedCategory === activeCategory
+            ? activeSubcategory
+            : null
+        }
         onSelect={onSelect}
         embedded
       />
@@ -81,13 +92,13 @@ function BrowseChoices({
   );
 }
 
-export function BrowseMenuTrigger() {
+export function BrowseMenuTrigger({ className = "" }: { className?: string }) {
   return (
     <Popover.Trigger asChild>
       <button
         type="button"
         aria-label="Browse menu"
-        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg border hover:bg-accent hover:text-accent-foreground aria-expanded:bg-ink aria-expanded:text-market-paper"
+        className={`grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg border hover:bg-accent hover:text-accent-foreground aria-expanded:bg-ink aria-expanded:text-market-paper ${className}`}
       >
         <Menu aria-hidden="true" className="size-5" />
       </button>
@@ -98,9 +109,13 @@ export function BrowseMenuTrigger() {
 export function BrowseMenuPanel({
   current,
   onSelect,
+  children,
+  className = "",
 }: {
   current: BrowseDestination;
   onSelect: () => void;
+  children?: ReactNode;
+  className?: string;
 }) {
   return (
     <Popover.Portal>
@@ -108,8 +123,9 @@ export function BrowseMenuPanel({
         aria-label="Browse products and services"
         align="start"
         avoidCollisions={false}
-        className="pointer-events-none z-30 max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto"
+        className={`pointer-events-none z-30 max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto ${className}`}
       >
+        {children}
         <BrowseChoices key={current} current={current} onSelect={onSelect} />
       </Popover.Content>
     </Popover.Portal>

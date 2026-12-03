@@ -1,0 +1,392 @@
+[
+  {
+    "id": "ripe-bananas",
+    "name": "Ripe bananas",
+    "vendor": "Market Greens",
+    "locality": "Nakuru CBD",
+    "price": 95,
+    "unit": "bunch",
+    "inStock": true,
+    "category": "groceries-produce",
+    "subcategory": "fruits",
+    "image": {
+      "url": "/groceries-preview.webp",
+      "spritePosition": "100% 0%"
+    }
+  },
+  {
+    "id": "seasonal-mangoes",
+    "name": "Seasonal mangoes",
+    "vendor": "Market Greens",
+    "locality": "Nakuru CBD",
+    "price": 160,
+    "unit": "kg",
+    "inStock": true,
+    "category": "groceries-produce",
+    "subcategory": "fruits",
+    "image": {
+      "url": "/groceries-preview.webp",
+      "spritePosition": "100% 0%"
+    }
+  },
+  {
+    "id": "sukuma-wiki",
+    "name": "Sukuma wiki",
+    "vendor": "Market Greens",
+    "locality": "Nakuru CBD",
+    "price": 45,
+    "unit": "bunch",
+    "inStock": true,
+    "category": "groceries-produce",
+    "subcategory": "vegetables",
+    "image": {
+      "url": "/groceries-preview.webp",
+      "spritePosition": "0% 100%"
+    }
+  },
+  {
+    "id": "fresh-tomatoes",
+    "name": "Fresh tomatoes",
+    "vendor": "Market Greens",
+    "locality": "Nakuru CBD",
+    "price": 120,
+    "unit": "kg",
+    "inStock": true,
+    "category": "groceries-produce",
+    "subcategory": "vegetables",
+    "image": {
+      "url": "/groceries-preview.webp",
+      "spritePosition": "0% 100%"
+    }
+  },
+  {
+    "id": "dried-red-beans",
+    "name": "Dried red beans",
+    "vendor": "Market Greens",
+    "locality": "Nakuru CBD",
+    "price": 190,
+    "unit": "kg",
+    "inStock": true,
+    "category": "groceries-produce",
+    "subcategory": "pantry-staples",
+    "image": {
+      "url": "/groceries-preview.webp",
+      "spritePosition": "100% 100%"
+    }
+  },
+  {
+    "id": "maize-flour",
+    "name": "Maize flour",
+    "vendor": "Market Greens",
+    "locality": "Nakuru CBD",
+    "price": 160,
+    "unit": "2 kg bag",
+    "inStock": true,
+    "category": "groceries-produce",
+    "subcategory": "pantry-staples",
+    "image": {
+      "url": "/groceries-preview.webp",
+      "spritePosition": "100% 100%"
+    }
+  },
+  {
+    "id": "dishwashing-liquid",
+    "name": "Dishwashing liquid",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 180,
+    "unit": "500 mL bottle",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "cleaning-supplies",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 100%"
+    }
+  },
+  {
+    "id": "laundry-detergent",
+    "name": "Laundry detergent",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 320,
+    "unit": "1 L bottle",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "cleaning-supplies",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 100%"
+    }
+  },
+  {
+    "id": "surface-cleaner",
+    "name": "Multi-surface cleaner",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 295,
+    "unit": "500 mL bottle",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "cleaning-supplies",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 100%"
+    }
+  },
+  {
+    "id": "cleaning-cloths",
+    "name": "Microfibre cleaning cloths",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 180,
+    "unit": "pack",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "cleaning-supplies",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 100%"
+    }
+  },
+  {
+    "id": "kitchen-sponges",
+    "name": "Kitchen sponges",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 95,
+    "unit": "pack",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "cleaning-supplies",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 100%"
+    }
+  },
+  {
+    "id": "toilet-tissue",
+    "name": "Toilet tissue",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 290,
+    "unit": "4-roll pack",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "paper-goods",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 100%"
+    }
+  },
+  {
+    "id": "kitchen-paper",
+    "name": "Kitchen paper rolls",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 255,
+    "unit": "2-roll pack",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "paper-goods",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 100%"
+    }
+  },
+  {
+    "id": "facial-tissues",
+    "name": "Facial tissues",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 145,
+    "unit": "box",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "paper-goods",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 100%"
+    }
+  },
+  {
+    "id": "table-napkins",
+    "name": "Table napkins",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 135,
+    "unit": "pack",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "paper-goods",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 100%"
+    }
+  },
+  {
+    "id": "household-paper-pack",
+    "name": "Household paper pack",
+    "vendor": "Home Basics",
+    "locality": "Milimani",
+    "price": 540,
+    "unit": "bundle",
+    "inStock": true,
+    "category": "household-essentials",
+    "subcategory": "paper-goods",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 100%"
+    }
+  },
+  {
+    "id": "drinking-water-refill",
+    "name": "Drinking water refill",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 120,
+    "unit": "20 L refill",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "drinking-water",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 0%"
+    }
+  },
+  {
+    "id": "mineral-water-500ml",
+    "name": "Mineral water",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 40,
+    "unit": "500 mL bottle",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "drinking-water",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 0%"
+    }
+  },
+  {
+    "id": "bottled-water-1l",
+    "name": "Bottled water",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 65,
+    "unit": "1 L bottle",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "drinking-water",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 0%"
+    }
+  },
+  {
+    "id": "family-drinking-water",
+    "name": "Family drinking water",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 230,
+    "unit": "5 L bottle",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "drinking-water",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 0%"
+    }
+  },
+  {
+    "id": "bottled-water-pack",
+    "name": "Bottled water pack",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 220,
+    "unit": "6-bottle pack",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "drinking-water",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "0% 0%"
+    }
+  },
+  {
+    "id": "orange-juice",
+    "name": "Orange juice",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 150,
+    "unit": "300 mL bottle",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "juices-soft-drinks",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 0%"
+    }
+  },
+  {
+    "id": "mango-juice",
+    "name": "Mango juice",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 170,
+    "unit": "300 mL bottle",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "juices-soft-drinks",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 0%"
+    }
+  },
+  {
+    "id": "passion-fruit-juice",
+    "name": "Passion fruit juice",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 180,
+    "unit": "300 mL bottle",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "juices-soft-drinks",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 0%"
+    }
+  },
+  {
+    "id": "tropical-juice-blend",
+    "name": "Tropical juice blend",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 210,
+    "unit": "500 mL bottle",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "juices-soft-drinks",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 0%"
+    }
+  },
+  {
+    "id": "juice-duo",
+    "name": "Orange and mango juice duo",
+    "vendor": "Neighbourhood Water Shop",
+    "locality": "Nakuru CBD",
+    "price": 330,
+    "unit": "2-bottle pack",
+    "inStock": true,
+    "category": "water-drinks",
+    "subcategory": "juices-soft-drinks",
+    "image": {
+      "url": "/featured-essentials.webp",
+      "spritePosition": "100% 0%"
+    }
+  }
+]

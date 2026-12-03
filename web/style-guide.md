@@ -28,7 +28,7 @@ Use React Router links for navigation and native buttons for actions. The homepa
 | `ink` | `#202C26` | Body text, prices and table data | In the scaffold |
 | `white` | `#FFFFFF` | Forms, cards, dashboard surfaces and text on Forest | Built-in Tailwind utility |
 | `muted-ink` | `#536459` | Seller, locality and other supporting information | Add to `@theme` when needed |
-| `clay` | `#A63D29` | Brand accent and clearly labelled error states | Add to `@theme` when needed |
+| `clay` | `#A63D29` | Category banners, brand accents, and clearly labelled error states | In the theme |
 | `peach` | `#F5B69D` | Warm secondary accents with Ink text | Add to `@theme` when needed |
 | `sage` | `#E2EBDA` | Locality cues and selected filters with Forest text | Add to `@theme` when needed |
 | `divider` | `#DADDD4` | Card borders, table separators and dividers | Add to `@theme` when needed |
@@ -41,6 +41,8 @@ For a new token, define its approved value in `@theme`, such as `--color-muted-i
 Chiro uses shadcn preset `b6US9GyEAS` with Radix Vega and Lucide. Add generated primitives from `web/` with the shadcn CLI as screens need them. Import them from `@/components/ui/`. Keep shared Chiro patterns, such as product cards and delivery status, in `src/components/`.
 
 Use semantic utilities such as `bg-background`, `text-foreground`, `bg-primary` and `border-input` with shadcn components. The light theme maps these to Chiro's approved colours. Use `rounded-lg` for cards that need the 12 px base radius.
+
+Use the shared [Button](src/components/ui/button.tsx) for button-style actions. Use `asChild` with a React Router link when the action navigates. The shopper uses `marketplace` for dark actions and `marketplace-inverse` for light actions on photo backgrounds. Use `touch` or `touch-icon` for 44 px controls. Keep shared styling in component variants.
 
 ## Typography and price display
 
@@ -65,7 +67,7 @@ Use `tabular-nums` for aligned prices, quantities and totals. Keep currency and 
 - Give interactive targets at least 44 × 44 px of hit area. Keep focused fields and buttons visible when a header or cart summary is sticky.
 - Let product grids reflow and checkout sections stack. Keep dashboard actions close to the row they affect. If a data table needs horizontal scrolling, confine it to the table region.
 
-For a product grid, start with `grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`. Keep a stable 4:3 image area with `aspect-[4/3] w-full object-cover`. On desktop checkout, use the wider column for the form and a narrower column for the order summary. Stack them in that order on mobile.
+For a product grid, start with `grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`. The shared product card uses a stable inset 5:4 photo crop. On desktop checkout, use the wider column for the form and a narrower column for the order summary. Stack them in that order on mobile.
 
 ### Category navigation
 
@@ -96,7 +98,7 @@ Use the agreed location and fulfilment data. The approximately 3 km discovery ra
 | Secondary button and links | Use a light or outline button for secondary actions. Use underlined Forest for text links in content. |
 | Form fields | Use White surfaces, visible labels and the Control Border token. Attach validation messages to their fields. Keep entered values visible when a submit fails. |
 | Filters and status | Use Forest on Sage for selected filters. Show text for stock, validation, approval and delivery states. Clay can support an error message. |
-| Product cards | Use White surfaces and 12 px corners. Use a 4:3 photo crop with a consistent image area. Show product name, price and unit, seller, locality and availability. |
+| Product cards | Use White surfaces, 12 px corners, and an inset 5:4 photo. Show product name, price and unit, seller, locality, and availability. Show the currency once to the left of the amounts. Place the struck-through previous amount above the current amount and the unit under the price. Show ratings when supplied. |
 | Loading, empty and error | Give each state a clear message and its next action when available. Preserve the layout while loading. For an empty local search, show the selected location and an action to widen the search. |
 | Order confirmation | Show one order reference and separate fulfilment status for each vendor. Keep stock and delivery messages beside the affected vendor group. |
 | Logo and icons | Use the approved horizontal logo in the main navigation and the kiondo mark for compact placements. Give icon-only controls an accessible label and keep decorative icons out of the accessibility tree. |
@@ -113,6 +115,8 @@ Example using the existing theme tokens:
   Place order
 </button>
 ```
+
+Use `lift-on-hover` for the homepage hero cards, product cards, and category banners. It moves the card up 4 px on hover and respects reduced motion.
 
 ## Before merging a screen
 

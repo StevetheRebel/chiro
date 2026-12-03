@@ -4,6 +4,69 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-03 · Mobile homepage navigation
+
+- **Design** Below the `sm` breakpoint, use one main header row with the browse hamburger and Chiro wordmark on the left and search and cart icons on the right.
+- **Behaviour** Reuse the Products and Services category menu with homepage links for products, services, errands and selling. Open the existing product search form in a modal and close it after submission.
+- **Spacing** Align the quick-link grid and category list to the same side insets. Use one divider between tiles and a compact gap before the Products and Services toggle.
+
+### 2026-12-03 · Marketplace footer
+
+- **Design** Use the dark footer from the homepage reference, with the reversed wordmark, Explore, Work with Chiro, Help & support, and a Back to top link.
+- **Content** Route to the existing marketplace pages and guide sections. Mark M-Pesa as planned. Show the social channels and policies as pending until official destinations are confirmed.
+- **Footer icons** List M-Pesa, Airtel Money, Visa, Mastercard and payment on delivery as planned. Show Instagram, Facebook, X, TikTok, YouTube and LinkedIn as non-interactive icons until profile URLs are confirmed. Logo sources are [Tuma’s Airtel Money asset](https://tuma.co.ke/logos/airtel_money.png), [Visa on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Visa_2021.svg), [Mastercard on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mastercard_2019_logo.svg) and [Simple Icons](https://simpleicons.org/) for the social marks.
+
+### 2026-12-03 · Homepage introduction above the footer
+
+- **Decision** After the errands and vendor callouts, add a long-form marketplace guide covering Chiro's community-first mission, product categories, services and errands, nearby search, multi-vendor orders, delivery, vendor onboarding and common questions. Describe the intended workflows and identify what is currently available in the preview.
+- **Design** On extra-large screens, centre the standalone Chiro kiondo mark in a wide column to the right of the guide heading and introductory paragraphs. Use the cream brand surface behind the mark in dark mode.
+- **Responsive layout** Keep the introduction visible through `lg` and put the rest of the guide behind a centred Read more button. Fade the end of the introduction while collapsed. Footer links and direct URLs to sections inside the guide reveal their target. Show the full guide at `xl` and above.
+
+### 2026-12-03 · Errand and vendor calls to action
+
+- **Design** Place the two callouts after Featured Products. Reuse the tasker and vendor cutouts from the homepage PDF, one shared callout component, and the shared Button.
+- **Routing** Explore errands opens `/errands`. How to sell on Chiro opens `/sell`. The seller callout also replaces the temporary mobile seller link.
+
+### 2026-12-03 · Featured category carousels
+
+- **Design** Reuse ProductCard and Button inside a category carousel. Show four cards at a time from the tablet breakpoint and two on phones.
+- **Motion** Advance one product every 30 seconds. Follow the last product with the first so the visible row continues through the loop one card at a time. Pause on hover or keyboard focus. Disable autoplay when reduced motion is on.
+- **Controls** Use native Previous and Next buttons positioned over the edges so the product row can use the full width. Each button stays translucent until it is hovered or focused.
+- **Data** Groceries & Produce, Household Essentials, and Water & Drinks are demo categories with ten sample products each. Grocery photos are reused. Household and drink cards use an AI-generated category photo sheet. The backend still needs to supply the real ranking and listings.
+
+### 2026-12-03 · Homepage category banners
+
+- **Design** Place Groceries & Produce and Electronics & Appliances below Recent Finds. Reuse the banana plant and blender cutouts from the homepage PDF and use the same CategoryBanner and Button components for both.
+- **Routing** Both banners use the same category slugs as the browse menu. The electronics destination includes a sample blender until catalogue data is connected.
+
+### 2026-12-03 · Shared shopper buttons
+
+- **Decision** Use the shared shadcn Button for the hero CTA, Recent Finds action, and product cart control. Use variants for common colours and tap targets, and preserve link semantics for navigation.
+
+### 2026-12-03 · Your Recent Finds
+
+- **Decision** Use one ProductCard component in the homepage history and the product catalogue. Keep product identity, price, vendor, locality, availability, and imagery in the card's data.
+- **History** Store up to 12 visited product IDs in the browser. Show the latest four entries on the homepage. Before someone opens a product, label the fallback cards as sample products.
+- **Design** Use inset rounded photos, compact rating and price rows, and a dark See all pill. See all opens the catalogue for sample products and the full history once a product has been viewed. Ratings and previous prices are sample values. The cart control is disabled until the cart is wired.
+- **Backend handoff** The catalogue and minimal product detail pages use sample listings while the product API is pending. Use API-backed IDs and product details when the catalogue connects.
+
+### 2026-12-03 · Sticky homepage navigation
+
+- **Decision** Let the shopping helpline and utility links scroll away. Keep the homepage logo, search, cart, and marketplace links at the top as the page scrolls.
+- **Interaction** Keep the categories overlay above the homepage content at any scroll position. Give the skip link room to land below the sticky header.
+
+### 2026-12-03 · Background hero and stable category overlay
+
+- **Layout** The homepage hero occupies the same width whether categories are open or closed. The category list and previews open as an overlay.
+- **Design** Use the vendor photo as the hero background. On desktop, the curved inset gives the three marketplace cards a place along the lower edge. On smaller screens, the cards follow the hero in the regular page flow.
+- **Frame** Clip the desktop photo and its tint to a single curved outline. Align the rise beside the first card and join its two curves with a continuous tangent. The mobile photo uses a rounded rectangular frame.
+
+### 2026-12-03 · Homepage landing section
+
+- **Design** Use the vendor photo from the homepage design PDF. Keep the heading and primary action on the left of the photograph on desktop. Stack the copy and image on smaller screens.
+- **Navigation** Show the product category rail by default alongside the desktop hero. Clicking outside closes the active category preview and leaves the rail available. On phones, the categories remain behind the Browse categories control.
+- **Links** The three homepage cards lead to Products, Services, and Errands. The catalogue and destination body work remains in the build plan.
+
 ### 2026-12-03 · Homepage utility icons
 
 - **Decision** Place the circle-user icon to the right of **Sign in** and the handbag to the right of **My orders**. Keep both link labels visible. Leave **Shopping helpline** as a label until the phone number is confirmed.
