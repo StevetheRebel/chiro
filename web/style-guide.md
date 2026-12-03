@@ -15,7 +15,7 @@ Use this guide to build and review screens in `web/`. Chiro's brand kit defines 
 | `src/components/` | Add shared UI here when it is reused across screens, such as buttons, fields, product cards and status labels. |
 | `public/` | Static assets served by Vite, including the Chiro mark. |
 
-Use React Router links for navigation and native buttons for actions. Reuse one marketplace header across shopper routes. Use the same visual components in the vendor, admin and rider workspaces, with navigation and actions suited to each role. Start against agreed sample API responses while real endpoints are in development.
+Use React Router links for navigation and native buttons for actions. The homepage has its own marketplace header. Products, Services, and Errands share a compact browse header. Use the same visual components in vendor, admin, and rider workspaces, with navigation and actions suited to each role. See the [build plan](docs/build-plan.md) for route ownership and progress.
 
 ## Tailwind and shared tokens
 
@@ -59,13 +59,19 @@ Use `tabular-nums` for aligned prices, quantities and totals. Keep currency and 
 
 ## Layout and spacing
 
-- Start with the mobile layout and layer on Tailwind breakpoints where content needs more room. Keep search full width on small screens and put location and filters near the results. [Tailwind responsive design](https://tailwindcss.com/docs/responsive-design)
+- Start with the mobile layout and layer on Tailwind breakpoints where content needs more room. Keep the homepage search full width on small screens. In the browse header, keep the hamburger, full wordmark, search, and cart on one row. Put location and catalogue filters near the results. [Tailwind responsive design](https://tailwindcss.com/docs/responsive-design)
 - Use an 8 px spacing rhythm, with 4 and 12 px for tighter internal gaps. Prefer 16 or 24 px for card padding, 24 or 32 px between sections, and 12 px corners on cards and controls where appropriate.
 - Start shared marketplace gutters at `px-4 sm:px-6 lg:px-8`. Centre the content and cap the width on large screens. Keep form copy and labels to a readable line length.
 - Give interactive targets at least 44 × 44 px of hit area. Keep focused fields and buttons visible when a header or cart summary is sticky.
 - Let product grids reflow and checkout sections stack. Keep dashboard actions close to the row they affect. If a data table needs horizontal scrolling, confine it to the table region.
 
 For a product grid, start with `grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`. Keep a stable 4:3 image area with `aspect-[4/3] w-full object-cover`. On desktop checkout, use the wider column for the form and a narrower column for the order summary. Stack them in that order on mobile.
+
+### Category navigation
+
+- Align the open browse card with the homepage content gutters. Use one outer border and a light divider at the category column. On desktop show subcategories beside the category list and place the photo next to its description. On phones expand subcategories inline.
+- Put Products and Services in an outlined toggle above the card. Use a raised sage indicator with a short slide and respect reduced-motion preferences.
+- Keep words visible beside utility icons. The homepage shows a handbag beside **My orders** and a circle-user icon to the right of **Sign in**. Use the full wordmark as the home link.
 
 ## Build the screens
 
