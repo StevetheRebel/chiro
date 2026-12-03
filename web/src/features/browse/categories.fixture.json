@@ -1,0 +1,231 @@
+{
+  "products": [
+    {
+      "label": "Groceries & Produce",
+      "slug": "groceries-produce",
+      "description": "Find fresh produce and everyday pantry essentials from shops in your area.",
+      "image": {
+        "url": "/groceries-preview.webp",
+        "spritePosition": "0% 0%"
+      },
+      "subcategories": [
+        {
+          "label": "Fruits",
+          "slug": "fruits",
+          "description": "Browse bananas, mangoes, avocados and other seasonal fruit.",
+          "image": {
+            "url": "/groceries-preview.webp",
+            "spritePosition": "100% 0%"
+          }
+        },
+        {
+          "label": "Vegetables",
+          "slug": "vegetables",
+          "description": "Find sukuma wiki, tomatoes, onions and other vegetables for everyday meals.",
+          "image": {
+            "url": "/groceries-preview.webp",
+            "spritePosition": "0% 100%"
+          }
+        },
+        {
+          "label": "Pantry staples",
+          "slug": "pantry-staples",
+          "description": "Stock up on rice, beans, maize flour and other kitchen staples.",
+          "image": {
+            "url": "/groceries-preview.webp",
+            "spritePosition": "100% 100%"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Water & Drinks",
+      "slug": "water-drinks",
+      "subcategories": [
+        {
+          "label": "Drinking water",
+          "slug": "drinking-water",
+          "description": "Find bottled water and refill options from nearby suppliers."
+        },
+        {
+          "label": "Juices & soft drinks",
+          "slug": "juices-soft-drinks",
+          "description": "Browse juices, sodas and other soft drinks."
+        }
+      ],
+      "description": "Shop for drinking water, juices and other everyday drinks."
+    },
+    {
+      "label": "Prepared Food & Bakery",
+      "slug": "prepared-food-bakery",
+      "subcategories": [
+        {
+          "label": "Ready meals",
+          "slug": "ready-meals",
+          "description": "Browse prepared dishes from nearby kitchens and food vendors."
+        },
+        {
+          "label": "Bread & pastries",
+          "slug": "bread-pastries",
+          "description": "Shop for bread, rolls and pastries from local bakeries."
+        }
+      ],
+      "description": "Find ready-to-eat meals and baked goods from local shops."
+    },
+    {
+      "label": "Household Essentials",
+      "slug": "household-essentials",
+      "subcategories": [
+        {
+          "label": "Cleaning supplies",
+          "slug": "cleaning-supplies",
+          "description": "Find detergents, dish soap and other cleaning products."
+        },
+        {
+          "label": "Paper goods",
+          "slug": "paper-goods",
+          "description": "Browse tissue, kitchen rolls and other household paper products."
+        }
+      ],
+      "description": "Stock up on cleaning supplies and everyday household goods."
+    },
+    {
+      "label": "Electronics & Appliances",
+      "slug": "electronics-appliances",
+      "subcategories": [
+        {
+          "label": "Home appliances",
+          "slug": "home-appliances",
+          "description": "Browse blenders, kettles and other household appliances."
+        },
+        {
+          "label": "Electronic accessories",
+          "slug": "electronic-accessories",
+          "description": "Shop for cables, chargers and other device accessories."
+        }
+      ],
+      "description": "Find home appliances and accessories from nearby shops."
+    },
+    {
+      "label": "Home & Hardware",
+      "slug": "home-hardware",
+      "subcategories": [
+        {
+          "label": "Tools & supplies",
+          "slug": "tools-supplies",
+          "description": "Browse hand tools, fasteners and supplies for small repairs."
+        },
+        {
+          "label": "Home & kitchen",
+          "slug": "home-kitchen",
+          "description": "Shop for cookware, utensils and other home essentials."
+        }
+      ],
+      "description": "Find practical supplies for home maintenance and everyday use."
+    },
+    {
+      "label": "Clothing & Personal Care",
+      "slug": "clothing-personal-care",
+      "subcategories": [
+        {
+          "label": "Clothing",
+          "slug": "clothing",
+          "description": "Find everyday clothes from shops in your area."
+        },
+        {
+          "label": "Personal care",
+          "slug": "personal-care",
+          "description": "Shop for soap, toiletries and other personal care essentials."
+        }
+      ],
+      "description": "Browse clothing and everyday personal care products."
+    },
+    {
+      "label": "School & Office Supplies",
+      "slug": "school-office-supplies",
+      "subcategories": [
+        {
+          "label": "School supplies",
+          "slug": "school-supplies",
+          "description": "Browse exercise books, pens and other classroom essentials."
+        },
+        {
+          "label": "Office stationery",
+          "slug": "office-stationery",
+          "description": "Shop for paper, folders and everyday office stationery."
+        }
+      ],
+      "description": "Find supplies for classrooms, desks and home offices."
+    }
+  ],
+  "services": [
+    {
+      "label": "Laundry & dry cleaning",
+      "slug": "laundry-dry-cleaning",
+      "description": "Find neighbourhood laundry shops for everyday clothes and garments that need special care.",
+      "subcategories": [
+        {
+          "label": "Wash & fold",
+          "slug": "wash-fold",
+          "description": "Get everyday clothes washed, dried and folded."
+        },
+        {
+          "label": "Dry cleaning",
+          "slug": "dry-cleaning",
+          "description": "Find care for suits, coats and other delicate garments."
+        }
+      ]
+    },
+    {
+      "label": "Electronics repair",
+      "slug": "electronics-repair",
+      "description": "Find local technicians for phones and household appliances.",
+      "subcategories": [
+        {
+          "label": "Phone repair",
+          "slug": "phone-repair",
+          "description": "Get help with screen damage, battery problems and other phone faults."
+        },
+        {
+          "label": "Appliance repair",
+          "slug": "appliance-repair",
+          "description": "Find a technician to check or repair a household appliance."
+        }
+      ]
+    },
+    {
+      "label": "Home repairs & installation",
+      "slug": "home-repairs-installation",
+      "description": "Find local help for home maintenance and installation.",
+      "subcategories": [
+        {
+          "label": "Plumbing",
+          "slug": "plumbing",
+          "description": "Get help with leaks, blocked drains and plumbing fixtures."
+        },
+        {
+          "label": "Appliance installation",
+          "slug": "appliance-installation",
+          "description": "Find help setting up a new household appliance."
+        }
+      ]
+    },
+    {
+      "label": "Cleaning",
+      "slug": "cleaning",
+      "description": "Find local cleaners for your home and soft furnishings.",
+      "subcategories": [
+        {
+          "label": "House cleaning",
+          "slug": "house-cleaning",
+          "description": "Browse providers for routine or one-off home cleaning."
+        },
+        {
+          "label": "Carpet cleaning",
+          "slug": "carpet-cleaning",
+          "description": "Find local help for cleaning rugs and carpets."
+        }
+      ]
+    }
+  ]
+}
