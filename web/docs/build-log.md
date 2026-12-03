@@ -4,6 +4,17 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-03 · Mobile homepage navigation
+
+- **Design** Below the `sm` breakpoint, use one main header row with the browse hamburger and Chiro wordmark on the left and search and cart icons on the right.
+- **Behaviour** Reuse the Products and Services category menu with homepage links for products, services, errands and selling. Open the existing product search form in a modal and close it after submission.
+- **Spacing** Align the quick-link grid and category list to the same side insets. Use one divider between tiles and a compact gap before the Products and Services toggle.
+
+### 2026-12-03 · Sticky homepage navigation
+
+- **Decision** Let the shopping helpline and utility links scroll away. Keep the homepage logo, search, cart, and marketplace links at the top as the page scrolls.
+- **Interaction** Keep the categories overlay above the homepage content at any scroll position. Give the skip link room to land below the sticky header.
+
 ### 2026-12-03 · Homepage utility icons
 
 - **Decision** Place the circle-user icon to the right of **Sign in** and the handbag to the right of **My orders**. Keep both link labels visible. Leave **Shopping helpline** as a label until the phone number is confirmed.

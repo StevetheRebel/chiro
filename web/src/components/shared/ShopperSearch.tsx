@@ -12,9 +12,14 @@ const searchLabels = {
 type ShopperSearchProps = {
   destination: keyof typeof searchLabels;
   className?: string;
+  onSubmitted?: () => void;
 };
 
-export function ShopperSearch({ destination, className }: ShopperSearchProps) {
+export function ShopperSearch({
+  destination,
+  className,
+  onSubmitted,
+}: ShopperSearchProps) {
   const inputId = useId();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -23,17 +28,22 @@ export function ShopperSearch({ destination, className }: ShopperSearchProps) {
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const search = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+    const search = String(
+      new FormData(event.currentTarget).get("q") ?? "",
+    ).trim();
     navigate({
       pathname: destination,
       search: search ? `?${new URLSearchParams({ q: search })}` : "",
     });
+    onSubmitted?.();
   }
 
   return (
     <form role="search" onSubmit={submitSearch} className={className}>
       <div className="flex w-full">
-        <label className="sr-only" htmlFor={inputId}>{label}</label>
+        <label className="sr-only" htmlFor={inputId}>
+          {label}
+        </label>
         <input
           key={`${destination}:${query}`}
           className="min-h-11 min-w-0 flex-1 rounded-l-lg border border-input bg-background px-3 text-sm focus-visible:relative focus-visible:z-10"
