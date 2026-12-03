@@ -8,7 +8,7 @@ The release flow starts with vendor approval, continues through nearby discovery
 
 | Routes | Navigation in place |
 | --- | --- |
-| `/` | The homepage owns its layout. Its utility bar includes Shopping helpline, My orders, and Sign in. The homepage menu opens all product categories and subcategories. |
+| `/` | The homepage owns its layout. Its utility bar includes Shopping helpline, My orders, and Sign in. The landing section uses the vendor photo as a background, a category overlay, and entry cards for Products, Services, and Errands. |
 | `/products`, `/products/:productId`, `/services`, `/errands` | The shared browse header uses the full wordmark as the home link, a hamburger menu, scoped search, and cart. The hamburger menu offers Products and Services. Enter Errands from the homepage. |
 | `/sell`, `/help`, `/account/orders`, `/sign-in`, `/cart` | A compact shared header provides the home link. The seller entry adds Sign in. |
 
@@ -16,7 +16,7 @@ Both category menus read the [local fixture](../src/features/browse/categories.f
 
 1. **Run the frontend** from the repository root with `npm --prefix web run dev`. If dependencies are missing, install the locked dependencies with `npm --prefix web ci` first.
 2. **Check the navigation** on desktop and mobile. Open the menu with a keyboard, choose a subcategory, submit a search, and refresh the destination. Run lint and build before opening a PR for [#7](https://github.com/isikamonica-lgtm/chiro/issues/7).
-3. **Build the homepage content and destination screens.** The destination bodies are currently placeholders. Confirm the API's category identifiers, slugs, order, and image fields before replacing the fixture. Add shopping location with nearby discovery and fill in the helpline once the number is confirmed.
+3. **Continue with the catalogue and the remaining homepage sections.** The sample catalogue and product details support the Recent Finds flow. Services, Errands, and the utility destinations still use placeholders. Confirm the API's category identifiers, slugs, order, and image fields before replacing the fixture. Add shopping location with nearby discovery and fill in the helpline once the number is confirmed.
 
 In parallel, **Frontend B** can build the `/sell` form and the vendor review list using matching sample applications. Center the first handoff on one vendor moving from **Pending** to **Approved**. Agree on any shared `App.tsx` edits before opening overlapping PRs.
 
@@ -40,7 +40,7 @@ In parallel, **Frontend B** can build the `/sell` form and the vendor review lis
 
 ## 3. Build shopper pages · Frontend A
 
-- [ ] **Home and discovery** · Build `/`, `/products`, `/products/:productId`, and the public shop page at `/vendors/:vendorId`. Wire the homepage category banners to filtered results. Use real listings when connected and keep optional recent finds hidden until the shopper has browsing history.
+- [ ] **Home and discovery** · Build `/`, `/products`, `/products/:productId`, and the public shop page at `/vendors/:vendorId`. Wire the homepage category banners to filtered results. Use real listings when connected. Recent Finds shows labelled sample products before the first view, then switches to browsing history.
 - [ ] **Location and accounts** · Add manual area selection to the header first, then connect nearby search and the option to widen beyond about 3 km. Add device location with a manual fallback. Build `/sign-in`, `/sign-up`, and `/account`, then verify the shopper returns to the original page after sign-in.
 - [ ] **Cart and order pages** · Connect **Add to cart** on product details, then build `/cart` with vendor groups and quantity controls. Build `/checkout` and verify a stock conflict leaves the cart available for correction. Use the order returned by checkout to open `/account/orders/:orderId`. Add the history page at `/account/orders` once the detail page can show one order reference with separate vendor statuses.
 - [ ] **Homepage handoffs** · Connect **Sell on Chiro** to `/sell`. Keep **Find services**, **Hire a tasker**, and **Become a tasker** informational until the team assigns ownership and confirms the booking and registration scope.
