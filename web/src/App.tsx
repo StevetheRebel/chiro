@@ -6,6 +6,9 @@ import { PendingShopperPage } from "@/pages/shopper/PendingShopperPage";
 import { ProductDetailsPage } from "@/pages/shopper/ProductDetailsPage";
 import { ProductsPage } from "@/pages/shopper/ProductsPage";
 import { RecentFinds } from "@/pages/shopper/RecentFinds";
+import { AdminPortal } from "@/pages/admin/AdminPortal";
+import { VendorPortal } from "@/pages/vendor/VendorPortal";
+import { TaskerPortal } from "@/pages/tasker/TaskerPortal";
 
 const pendingRoutes = [
   { path: "/help", title: "Help & support" },
@@ -17,6 +20,16 @@ const pendingRoutes = [
 function App() {
   return (
     <Routes>
+      <Route path="/admin" element={<AdminPortal />} />
+      <Route path="/vendor" element={<VendorPortal />} />
+      <Route path="/vendor/products" element={<VendorPortal />} />
+      <Route path="/vendor/insights" element={<VendorPortal />} />
+      <Route path="/tasker" element={<TaskerPortal />} />
+      <Route path="/tasker/tasks" element={<TaskerPortal />} />
+      <Route path="/tasker/history" element={<TaskerPortal />} />
+      <Route path="/rider" element={<TaskerPortal />} />
+      <Route path="/rider/tasks" element={<TaskerPortal />} />
+      <Route path="/rider/history" element={<TaskerPortal />} />
       <Route path="/" element={<HomePage />} />
       <Route element={<BrowseLayout />}>
         <Route path="/products" element={<ProductsPage />} />
