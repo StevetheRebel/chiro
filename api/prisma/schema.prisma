@@ -231,19 +231,20 @@ model Checkout {
 // One Order = the part of a checkout that belongs to one vendor.
 // Each part has its own status, and its own rider.
 model Order {
-  id         Int         @id @default(autoincrement())
-  checkoutId Int
-  checkout   Checkout    @relation(fields: [checkoutId], references: [id])
-  vendorId   Int
-  vendor     Vendor      @relation(fields: [vendorId], references: [id])
+  id          Int         @id @default(autoincrement())
+  checkoutId  Int
+  checkout    Checkout    @relation(fields: [checkoutId], references: [id])
+  vendorId    Int
+  vendor      Vendor      @relation(fields: [vendorId], references: [id])
   // Set when an admin assigns a rider. Must be a user with the RIDER role (the API checks).
-  riderId    Int?
-  rider      User?       @relation("RiderOrders", fields: [riderId], references: [id])
-  status     OrderStatus @default(PENDING)
-  subtotal   Decimal     @db.Decimal(10, 2)
-  items      OrderItem[]
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
+  riderId     Int?
+  rider       User?       @relation("RiderOrders", fields: [riderId], references: [id])
+  status      OrderStatus @default(PENDING)
+  deliveredAt DateTime?
+  subtotal    Decimal     @db.Decimal(10, 2)
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 
   @@index([checkoutId])
   @@index([vendorId, status])
