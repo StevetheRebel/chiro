@@ -3,6 +3,7 @@ import {
   IsInt,
   IsNotEmpty,
   IsString,
+  ValidateIf,
   MaxLength,
   Min,
   MinLength,
@@ -26,7 +27,8 @@ export class RegisterDto {
   @MaxLength(72)
   password: string;
 
+  @ValidateIf((dto: RegisterDto) => dto.locationId !== undefined)
   @IsInt()
   @Min(1)
-  locationId: number;
+  locationId?: number;
 }

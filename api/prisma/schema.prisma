@@ -31,6 +31,8 @@ model User {
   id         Int        @id @default(autoincrement())
   name       String
   email      String     @unique
+  phone      String?
+  photoUrl   String?
   password   String
   role       Role       @default(CONSUMER)
   // false means an admin suspended this user. Login is refused.
