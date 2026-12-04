@@ -1,0 +1,131 @@
+# Chiro
+
+Chiro is a local-first marketplace for Kenya. It helps buyers find products from nearby shops, check out with multiple vendors in one order and track delivery by local boda boda riders. Chiro is being built as a five-person PLP Full Stack Software Engineering capstone.
+
+**Live app and API** · URLs will be added after deployment is verified.  
+**Demo video or walkthrough** · The link will be added after the team records the capstone demo.
+
+[Project concept](concept.md) · [GitHub Priority board](https://github.com/users/StevetheRebel/projects/3/views/2)
+
+## Screenshots
+
+After deployment, save three to six screenshots under `docs/screenshots/` and add them here with descriptive alt text. Capture the nearby marketplace, multi-vendor checkout, buyer order tracking, and the vendor, admin or rider screens used in the demo.
+
+## Features
+
+The capstone MVP has the following planned features.
+
+- **Nearby discovery.** Show vendors within about 3 km of the buyer's selected browsing point first. Buyers can widen the search and choose their location manually.
+- **Vendor approval and catalogue.** Admins review applications. Approved vendors publish products and manage prices and stock.
+- **Multi-vendor checkout.** Buyers place one order across vendors and track the preparation and delivery progress for each vendor.
+- **Rider delivery.** Admins manually assign riders. Riders record pickup and delivery for their assigned orders.
+- **Vendor reporting.** Vendors see monthly completed orders and units sold by product.
+
+## Who it's for / the goal it supports
+
+Chiro serves buyers who want to shop closer to home, small vendors who want to reach local customers, and boda boda riders who can fulfil local deliveries. By improving market access and helping vendors understand local demand, Chiro supports SDGs 8, 11, 12 and 17. The [project concept](concept.md) describes the intended contribution to each goal.
+
+## Tech stack
+
+| Part | What we used |
+| --- | --- |
+| Frontend | React 19, TypeScript 7, Vite 8, React Router 7 and Tailwind CSS 4 in `web/`. |
+| Backend | NestJS 12 with TypeScript 6 in `api/`. |
+| Database | PostgreSQL with Prisma 7, configured in the backend scaffold. Database hosting is pending confirmation. |
+| Auth | JWT authentication with Passport and bcrypt; shopper sign-in, registration and account screens are connected to the API contract. |
+| Media | Cloudinary server-side image/video uploads. Credentials and the media database migration must be configured before live uploads. |
+| Testing | Jest 30 and Supertest for the API, plus isolated Node media tests. Frontend build/lint and browser checks cover the shopper preview flows. |
+| Hosting | Frontend and API hosts are pending confirmation. |
+
+## Setup
+
+Install dependencies separately in `api/` and `web/`.
+
+### Backend
+
+**The backend source directory is `/api` from the repository root.**
+
+1. Run backend commands from `api/`.
+2. Use `api/.env.example` to create a local `.env` and fill in the development settings. Keep local credentials out of version control.
+3. Follow the scaffold's install and database instructions, then run `npm run start:dev`. The API defaults to `http://localhost:1510`.
+
+For media uploads, follow the [Cloudinary setup guide](api/docs/media.md). Store Cloudinary credentials only in the API environment and apply the included migrations to the intended database. No real credentials are included in this repository.
+
+### Frontend
+
+The frontend was verified with Node.js 22.18 and npm. From the repository root, run:
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173/`, or use the URL printed by Vite. The browser loads `web/index.html`, which starts React from `web/src/main.tsx`. Routes are defined in `web/src/App.tsx`.
+
+Use the [frontend build and styling guide](web/style.md) when building or reviewing frontend screens.
+
+### Run the tests
+
+- From `api/`, run `npm test` for unit tests and `npm run test:e2e` for API end-to-end tests.
+- From `api/`, run `npm run test:media` for the Cloudinary service and authenticated multipart route tests using mocked provider and database responses.
+- From `web/`, run `npm run lint` and `npm run build` to check the frontend scaffold.
+
+## How it works
+
+The [frontend build plan](web/docs/build-plan.md) records what is implemented and what still needs integration. Catalogue, cart and checkout currently use preview data; placing a live order remains disabled. Wishlist and saved addresses are browser-backed until their user-owned API persistence is connected.
+
+1. A vendor applies with their business details and location. An admin reviews the application, and the approved vendor publishes a stocked product.
+2. A buyer selects a browsing location, sees nearby results first and can widen the search. The buyer checks out once with items from multiple vendors.
+3. Each vendor prepares their own items. An admin manually assigns a rider to a delivery. The vendor marks items ready, and the rider records pickup and delivery.
+4. The buyer tracks each vendor's progress under one order reference. Vendors can review completed orders and units sold by product.
+
+## API overview
+
+The default local base URL is `http://localhost:1510`. Use the shared API contract to agree on exact methods, routes, payloads and responses across frontend and backend.
+
+| Area | Planned operations | Who uses it |
+| --- | --- | --- |
+| Accounts and vendor approval | Registration, sign-in, vendor applications, approval and category management | Buyers, vendors, admins and riders according to role |
+| Catalogue and discovery | Search nearby listings, widen results, view products and manage a vendor's own catalogue | Shoppers and approved vendors |
+| Checkout and orders | Check stock, submit one checkout across vendors and read fulfilment status by vendor | Buyers and vendors for their own orders |
+| Rider delivery | Assign a rider, view assigned deliveries and record pickup and delivery | Admins, vendors and assigned riders according to role |
+| Reporting | View monthly completed orders and units sold | Vendors for their own catalogue |
+
+## Project structure
+
+```text
+chiro/
+├── api/                  NestJS backend
+│   ├── .env.example      Backend environment settings
+│   ├── prisma/           Database schema and migrations
+│   ├── src/main.ts       API entry point
+│   └── test/             API end-to-end tests
+├── web/                  React frontend
+│   ├── index.html        Browser entry point
+│   ├── package.json      Frontend dependencies and scripts
+│   ├── package-lock.json Locked npm dependencies
+│   ├── public/           Static assets
+│   ├── src/
+│   │   ├── main.tsx      React entry point
+│   │   ├── App.tsx       Routes and starter screens
+│   │   └── index.css     Tailwind import and theme
+│   ├── style.md          Frontend build and styling rules
+│   └── vite.config.ts    React and Tailwind plugins
+├── README.md             Project overview, local access and setup
+└── concept.md            Product concept and MVP rules
+```
+
+## Team
+
+Chiro is a five-person capstone team covering project coordination, frontend development, backend development and integration. Team member names and GitHub handles will be listed here. Individual contributions and pull requests will be recorded in `CONTRIBUTIONS.md`.
+
+## Known limitations
+
+- The MVP uses manual rider assignment. Automatic dispatch and online payments are planned for later phases.
+- Nearby discovery is based on an approximate 3 km radius. Delivery timing depends on vendor preparation time and the trip from each shop to the buyer.
+- Record any build limitations and their effect on the demo after testing the deployed app.
+
+## Acknowledgements
+
+Built as a team capstone for the PLP Full Stack Software Engineering programme.

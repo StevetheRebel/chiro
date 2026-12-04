@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-KE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop products, find services and get help with errands from your neighbourhood.">
+  <title>Chiro | Your neighbourhood market</title>
+  <link rel="icon" href="chiro-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="homepage.css">
+  <script src="homepage.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M8 5l9 4"/></symbol>
+    <symbol id="tool" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3.5 16.5a2.8 2.8 0 0 0 4 4L12 16a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A8.6 8.6 0 0 1 9 4a8.6 8.6 0 1 0 11 11Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="utility">
+      <div class="shell utility-inner">
+        <button class="location" type="button" data-dialog="location">
+          <svg class="icon"><use href="#pin"/></svg>
+          <span><span class="location-prefix">Shopping near</span><span class="location-prefix-compact">Near</span> <strong data-location>Nakuru CBD</strong></span>
+          <svg class="icon small"><use href="#chevron"/></svg>
+        </button>
+        <div class="utility-actions">
+          <button type="button" data-dialog="help">Help &amp; support</button>
+          <button type="button" data-dialog="orders">My orders</button>
+          <button type="button" data-dialog="account">Sign in</button>
+          <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="icon"><use href="#moon"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="masthead">
+      <div class="shell masthead-inner">
+        <a class="brand" href="#top" aria-label="Chiro home"><img class="logo-light" src="chiro-logo.svg" width="116" height="40" alt="Chiro"><img class="logo-dark" src="chiro-logo-reversed.svg" width="116" height="40" alt=""></a>
+        <form class="search" role="search">
+          <label class="sr-only" for="query">Search products and services</label>
+          <input id="query" type="search" required placeholder="Search products and services">
+          <button type="submit" aria-label="Search"><svg class="icon"><use href="#search"/></svg></button>
+        </form>
+        <button class="cart" type="button" data-dialog="cart"><svg class="icon"><use href="#bag"/></svg> Cart</button>
+      </div>
+    </div>
+    <nav class="navigation" aria-label="Marketplace">
+      <div class="shell main-nav">
+        <button class="browse-toggle" type="button" aria-controls="categories" aria-expanded="true"><svg class="icon"><use href="#menu"/></svg> Browse categories</button>
+        <a href="#discover" data-filter="products">Shop products</a>
+        <a href="#discover" data-filter="services">Find services</a>
+        <a href="#taskers">Hire a tasker</a>
+        <a href="#sell">Sell on Chiro</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell" id="main">
+    <div class="home-grid">
+      <nav class="category-list" id="categories" aria-label="Browse categories">
+        <a href="#discover" data-category="Groceries &amp; Produce">Groceries &amp; Produce</a>
+        <a href="#discover" data-category="Water &amp; Drinks">Water &amp; Drinks</a>
+        <a href="#discover" data-category="Prepared Food &amp; Bakery">Prepared Food &amp; Bakery</a>
+        <a href="#discover" data-category="Household Essentials">Household Essentials</a>
+        <a href="#discover" data-category="Electronics &amp; Accessories">Electronics &amp; Accessories</a>
+        <a href="#discover" data-category="Home &amp; Hardware">Home &amp; Hardware</a>
+        <a href="#discover" data-category="Clothing &amp; Personal Care">Clothing &amp; Personal Care</a>
+        <a href="#discover" data-category="School &amp; Office Supplies">School &amp; Office Supplies</a>
+        <a class="category-services" href="#discover" data-filter="services">Explore local services <svg class="icon"><use href="#arrow"/></svg></a>
+      </nav>
+      <div class="home-feature">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Your neighbourhood market</p>
+            <h1 id="hero-title">Find what you need nearby.</h1>
+            <p>Shop from local stores, discover services and get help with everyday errands.</p>
+            <a class="primary" href="#discover">Explore your market <svg class="icon"><use href="#arrow"/></svg></a>
+          </div>
+          <img class="hero-image" src="homepage-vendor.webp" alt="A Kenyan grocery shop owner holding a packed order beside a Chiro Vendor plaque" width="1448" height="1086" fetchpriority="high">
+        </section>
+        <div class="pathways" aria-label="Ways to use Chiro">
+          <a href="#discover" data-filter="products">
+            <span class="path-icon"><svg class="icon"><use href="#bag"/></svg></span>
+            <span><strong>Shop products</strong><small>From fresh produce to electronics.</small></span>
+            <svg class="icon path-arrow"><use href="#arrow"/></svg>
+          </a>
+          <a href="#discover" data-filter="services">
+            <span class="path-icon"><svg class="icon"><use href="#tool"/></svg></span>
+            <span><strong>Find services</strong><small>Laundry, repairs and more.</small></span>
+            <svg class="icon path-arrow"><use href="#arrow"/></svg>
+          </a>
+          <a href="#taskers">
+            <span class="path-icon"><svg class="icon"><use href="#box"/></svg></span>
+            <span><strong>Hire a tasker</strong><small>Get help with pickups and errands.</small></span>
+            <svg class="icon path-arrow"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <section class="discovery section" id="discover" aria-labelledby="discover-title">
+      <div class="section-heading">
+        <div><h2 id="discover-title" tabindex="-1">Explore nearby</h2><p>Start within about 3 km of <strong data-location>Nakuru CBD</strong>.</p></div>
+        <div class="filters" role="group" aria-label="Filter listings">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="products" aria-pressed="false">Products</button>
+          <button type="button" data-filter="services" aria-pressed="false">Services</button>
+        </div>
+      </div>
+      <div class="results-meta">
+        <p id="results-status" role="status">Sample listings</p>
+        <label><input type="checkbox" id="widen"> Include results beyond 3 km</label>
+      </div>
+      <div class="listings" id="listings"></div>
+    </section>
+    <div class="section next-steps">
+      <section id="taskers">
+        <h2>Need a hand with an errand?</h2>
+        <p>Ask a local tasker to collect a parcel, shop from a list or drop something off.</p>
+        <button class="primary" type="button" data-dialog="tasker">Explore errands <svg class="icon"><use href="#arrow"/></svg></button>
+      </section>
+      <section id="sell">
+        <h2>Run a local business?</h2>
+        <p>Apply to list your products or services and reach shoppers in your area.</p>
+        <button class="primary" type="button" data-dialog="seller">How to sell on Chiro <svg class="icon"><use href="#arrow"/></svg></button>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="#top">
+            <img src="chiro-logo-reversed.svg" alt="Chiro home" width="270" height="93">
+          </a>
+          <p class="footer-tagline">Your neighbourhood market.</p>
+          <p class="footer-description">Shop nearby, find local services, and get a hand with everyday errands.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <div class="footer-group">
+            <h2>Explore</h2>
+            <a href="#discover" data-filter="products">Shop products</a>
+            <a href="#discover" data-filter="services">Find services</a>
+            <a href="#taskers">Hire a tasker</a>
+          </div>
+          <div class="footer-group">
+            <h2>Work with Chiro</h2>
+            <a href="#sell">Sell on Chiro</a>
+            <button type="button" data-dialog="taskerRegistration">Become a tasker</button>
+          </div>
+          <div class="footer-group">
+            <h2>Support</h2>
+            <button type="button" data-dialog="orders">My orders</button>
+            <button type="button" data-dialog="help">Help &amp; support</button>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <button class="footer-location" type="button" data-dialog="location">
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+          <span>Shopping near <strong data-location>Nakuru CBD</strong></span>
+        </button>
+        <a class="footer-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="preview-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close dialog">×</button></form>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-copy"></p>
+    <form id="location-form" hidden>
+      <label for="area">Sample shopping area</label>
+      <select id="area" name="area"><option>Nakuru CBD</option><option>Milimani</option></select>
+      <button class="primary" type="submit">Set shopping area</button>
+    </form>
+  </dialog>
+</body>
+</html>
