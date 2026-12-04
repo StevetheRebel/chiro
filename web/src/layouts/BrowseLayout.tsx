@@ -13,6 +13,7 @@ import { MarketplaceFooter } from "@/pages/shopper/MarketplaceFooter";
 
 export function BrowseLayout() {
   const isShop = useMatch("/products") !== null;
+  const isProductDetail = useMatch("/products/:productId") !== null;
   const destination = useMatch("/services/*") ? "/services" : "/products";
   const searchDestination = useMatch("/errands") ? "/errands" : destination;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -64,7 +65,7 @@ export function BrowseLayout() {
       >
         <Outlet />
       </main>
-      {isShop && <MarketplaceFooter />}
+      {(isShop || isProductDetail) && <MarketplaceFooter />}
     </>
   );
 }

@@ -6,23 +6,25 @@ The release flow starts with vendor approval, continues through nearby discovery
 
 ## Frontend A · Verified build queue
 
-**Checked on 3 December 2026. The next build is the product listing page (`/products`).** The homepage is built and pushed on `branch/frontend-a`. `main` has the earlier navigation merge. The homepage commits are still on the feature branch.
+**Checked on 4 December 2026. The Shop and product detail previews are in place.** The homepage merged through PR #18. The Shop catalogue commit is pushed to `branch/frontend-a`. Live catalogue and cart connections are still pending on this frontend.
 
 ### 1. Homepage (`/`) · Built on the feature branch
 
 Keep the homepage available as the entry point for catalogue checks. Track PR review and merge separately from page development.
 
-### 2. Product listing (`/products`) · Do now
+### 2. Product listing (`/products`) · Sample catalogue built
 
 - **Already verified** · The homepage electronics banner opens a filtered catalogue. The results persist on refresh, the correct sample product opens from its card, and a search with no matches shows an empty state. These checks passed at phone and desktop widths.
 - **Built** · The Shop hero spans the viewport beneath the browse header and keeps the product results in the centred catalogue container.
 - **Built** · The listing shows the active search or category, combines checkbox filters with a KSh slider, and supports relevance, price, rating, and newest-first sorting with labelled sample data. The empty state links back to all products.
 - **Move on when** · A shopper can search or open a category from the homepage, tell which results they are looking at, recover from zero matches, and open the correct product. Check mobile, desktop, and a refresh of a filtered URL. [Shopper #7](https://github.com/isikamonica-lgtm/chiro/issues/7)
 
-### 3. Product detail (`/products/:productId`) · Next after listing
+### 3. Product detail (`/products/:productId`) · Preview built
 
 - **Already verified** · A sample product opens by ID and survives refresh. The page shows its name, vendor, locality, price and unit. An unknown ID shows the missing-product state.
-- **Build after step 2** · Design the detail layout using the image and stock information already present in the shared product data. Keep a path back to the catalogue. Wire **Add to cart** after the cart API is reachable from the frontend.
+- **Built** · Show the shared product photo, availability, buying unit, quantity and subtotal. Add Description, Reviews and Store profile tabs. Back to results restores the catalogue settings.
+- **Built** · Support loose products sold by weight or volume and packaged products sold by count or selectable pack size. Show seller-defined sizes above the whole-number quantity input and cap the selected size count using stock and seller limits.
+- **Next dependency** · Wire **Add to cart** after the cart API is reachable from the frontend. Confirm the media list and vendor quantity-limit fields with the catalogue and cart owners. Recheck limits in cart and checkout.
 - **Move on when** · Product identity, pricing, and availability agree across the listing and detail pages, and a missing product still offers a route back.
 
 ### What can move next when its dependency is confirmed
@@ -42,6 +44,26 @@ Put one current page, its acceptance check, and any confirmed blocker in the exi
 Use 4 December to check which integrated flows the team can rehearse. If the endpoints are available, run the two-vendor checkout and manual delivery scenario. Record any part still using sample data.
 
 On 5 December, verify the available deployed flow, record the exact build and known gaps, rehearse, and submit by **11:59 p.m. EAT**. Keep the full release acceptance checks below as the team target.
+
+## Community guides · Deferred build sequence
+
+Use three entry points. The Help Centre holds the guide content. The shared footer links to the main topics across public pages. Selected pages link to one or two guides that answer a question at that point in the flow. Pick this work up after the core shopper flow, or when the team schedules it separately.
+
+| Entry point | Placement | First links |
+| --- | --- | --- |
+| Shared footer | Within the existing MarketplaceFooter link groups | **Shopping guide**, **Orders & support**, **For local businesses**, **For taskers** |
+| Help Centre | Replace the placeholder at `/help` | Group the full guides under the same headings as the footer. |
+| Product detail | Below **Continue shopping**, after the product discovery sections | **How to buy by size**, **Delivery & pickup** |
+| Cart and checkout | Near the order summary once those screens are available | **Delivery & pickup**, **How do I pay?** |
+| Orders | Near the order status or support action once order tracking is available | **Understand your order status**, **Report an order problem** |
+| Sell and Errands | Beside the relevant onboarding action | **How seller approval works** on Sell, **How tasker pickup and delivery works** on Errands |
+
+1. **Prepare the first articles.** Reuse the explanations already in the homepage guide. Start with **How to shop nearby**, **How to buy by size**, and **Delivery & pickup**. Give each article a short answer, the steps a reader needs, and one next action. Use the sample rice listing to explain size and quantity, and explain how preparation can differ across stores in the same order.
+2. **Build the Help Centre.** Replace the placeholder at `/help`. Keep articles in one shared content list with a stable ID, title, audience, body, and optional action. Start with direct links such as `/help#buy-by-size` and `/help#delivery-and-pickup` so both the footer and product pages can reach the same article.
+3. **Update the shared footer.** Group links by audience and point each one to its published guide or live destination. Keep policy links in the bottom row and add each when the team publishes the corresponding policy.
+4. **Add the reusable page section.** Build a compact **Helpful guides** component that receives a list of guide IDs. Add it to Product detail first, then reuse it on Cart, Checkout, Orders, Sell, and Errands as their destinations become available. Keep the full explanations on `/help`.
+5. **Add operational guides as the team confirms each flow.** Check payment methods, order tracking, support contact details, returns, seller approval, and tasker onboarding against the relevant team decisions before publishing instructions or linking actions.
+6. **Verify the first release.** Follow the same guide from the footer and a product page. Confirm direct links survive refresh and reach the intended heading below the sticky header. Check keyboard navigation and readability on mobile, desktop, and in both themes.
 
 ## Implementation reference
 

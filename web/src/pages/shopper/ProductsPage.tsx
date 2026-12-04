@@ -125,7 +125,7 @@ export function ProductsPage() {
             <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
               {pageProducts.map((product) => (
                 <li key={product.id}>
-                  <ProductCard product={product} />
+                  <ProductCard product={product} catalogueSearch={params.toString()} />
                 </li>
               ))}
             </ul>
