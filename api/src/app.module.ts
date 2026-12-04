@@ -5,10 +5,11 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { CartModule } from './cart/cart.module';
 import { CheckoutModule } from './checkout/checkout.module';
+import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, CartModule, CheckoutModule],
+  imports: [PrismaModule, AuthModule, CartModule, CheckoutModule, OrdersModule],
   controllers: [AppController],
   providers: [
     AppService,
