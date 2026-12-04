@@ -3,10 +3,12 @@ import { Search, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
+import { shopperSearchLabels, type ShopperSearchDestination } from "@/features/browse/search";
 import { ShopperSearch } from "./ShopperSearch";
 
-export function MobileShopperSearch() {
+export function MobileShopperSearch({ destination = "/products" }: { destination?: ShopperSearchDestination }) {
   const [open, setOpen] = useState(false);
+  const label = shopperSearchLabels[destination];
 
   useEffect(() => {
     if (!open) return;
@@ -26,7 +28,7 @@ export function MobileShopperSearch() {
           type="button"
           variant="ghost"
           size="touch-icon"
-          aria-label="Search products"
+          aria-label={label}
           className="sm:hidden"
         >
           <Search aria-hidden="true" className="size-5" />
@@ -39,10 +41,10 @@ export function MobileShopperSearch() {
           className="fixed inset-x-4 top-4 z-50 mx-auto max-w-md rounded-xl border bg-card p-4 text-card-foreground shadow-xl"
         >
           <Dialog.Title className="flex min-h-11 items-center pr-12 font-heading text-lg font-semibold">
-            Search products
+            {label}
           </Dialog.Title>
           <ShopperSearch
-            destination="/products"
+            destination={destination}
             className="mt-2 [&_input]:text-base"
             onSubmitted={() => setOpen(false)}
           />

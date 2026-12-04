@@ -1,11 +1,15 @@
+import { lazy, Suspense } from "react";
 import { Link, Route, Routes } from "react-router";
 import { BrowseLayout } from "@/layouts/BrowseLayout";
 import { ShopperFlowLayout } from "@/layouts/ShopperFlowLayout";
 import { HomePage } from "@/pages/shopper/HomePage";
 import { PendingShopperPage } from "@/pages/shopper/PendingShopperPage";
-import { ProductDetailsPage } from "@/pages/shopper/ProductDetailsPage";
 import { ProductsPage } from "@/pages/shopper/ProductsPage";
 import { RecentFinds } from "@/pages/shopper/RecentFinds";
+
+const ProductDetailsPage = lazy(
+  () => import("@/pages/shopper/ProductDetailsPage"),
+);
 
 const pendingRoutes = [
   { path: "/help", title: "Help & support" },
@@ -20,7 +24,20 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route element={<BrowseLayout />}>
         <Route path="/products" element={<ProductsPage />} />
-        <Route path="/products/:productId" element={<ProductDetailsPage />} />
+        <Route
+          path="/products/:productId"
+          element={
+            <Suspense
+              fallback={
+                <p role="status" className="text-sm text-muted-foreground">
+                  Loading product…
+                </p>
+              }
+            >
+              <ProductDetailsPage />
+            </Suspense>
+          }
+        />
         <Route path="/recent" element={<RecentFinds fullPage />} />
         <Route
           path="/services"

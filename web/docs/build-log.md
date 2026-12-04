@@ -4,11 +4,57 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-04 · Product detail preview
+
+- **Layout** Use the shared browse header and footer. Place the product photo beside the buying details on desktop and above them on phones. Reuse the catalogue image crops and KSh price styling.
+- **Media** Reserve a thumbnail rail for up to six ordered images or videos. Use the existing product image as the fallback and show one thumbnail until the catalogue supplies extra media. Videos have player controls and can supply a poster and captions.
+- **Navigation** Record viewed products in Recent Finds. Keep the listing query, filters, sort and page available through Back to results. Use the selected product's category for breadcrumb links.
+- **Product information** Open Description by default, with Reviews and Store profile alongside it. Display sample rating summaries and the known seller details. The quantity control recalculates the preview subtotal. Enable Add to cart when the cart API is connected.
+- **Quantity handoff** Clamp the editable quantity to the lower of the available stock and the vendor's limit. The control enforces this ceiling without a separate label. Preview listings with neither value allow one item. Expose `availableQuantity` and an optional positive `maxPerOrder` in the product response. Cart add and update should validate the total product quantity across the cart, and checkout should recheck that quantity and stock before confirming the order.
+- **Selling units** Show the seller's options in a Size row above the whole-number Quantity control. Loose weights and volumes use integer grams or millilitres for stock, size options and limits. The page derives each size's price from the per-kg or per-litre rate. Pack variants use separate IDs, prices, and whole-pack stock.
+- **Cart handoff** Submit the selected measure size in grams or millilitres or the selected pack ID, together with the count. The API should validate the selection, reprice it, and check shared stock and seller limits across measured sizes. The preview calculates the subtotal locally.
+- **Inventory walkthrough** Open the first Shop page to find Loose rice for weight, Drinking water by the litre for refills, Packed rice for bag sizes with sale prices, and Bottled water multipack for bottle-size and count combinations. Countertop blender has five photos and a silent video in the thumbnail rail. Mixed produce box shows a fully sold-out product.
+- **Reviews preview** Use the average rating and five-star breakdown above the review list. Support newest-first sorting and text, photo and star filters. Show five reviews per page and reset to the first page after a filter or sort change. Packed rice, Loose rice, Bottled water multipack, Seasonal fruit basket and Countertop blender have fictional reviews showing rating-only entries, written feedback, optional photos and purchased sizes. Other products retain their existing rating summary or an empty state until detailed review data is available.
+- **Description preview** Show the overview and highlights alongside a Product details panel on large screens, and stack them on smaller screens. The buying unit follows the selected size. Sample descriptions cover rice, drinking water, a fruit basket and the blender.
+- **Store profile preview** Show seller identity, sample approval status, business description and available visit or pickup details. Reuse the catalogue cards for up to four other in-stock listings from the same store and keep catalogue navigation state. The public storefront and vendor ID connection are tracked separately.
+- **Store owner introduction** Meet the owner sits directly below the shop header. Use a close-up photo provided by the owner, their public name, and a first-person introduction about what shoppers can expect at the shop. The Corner Grocer fixture uses fictional profile copy and crops the same person shown in the sample storefront photo.
+- **Product recommendations** You may also like sits below the detail tabs. Show up to four in-stock matches in the current subcategory. Use the broader category only if there are no subcategory matches. Prioritise other shops within the matching group and point Browse similar products to the same catalogue filter. Four recommendations form a two-by-two grid at tablet widths.
+- **Continue shopping** Add two rows of in-stock listings below recommendations, with two columns on phones, three on tablets, and four on desktop. Start with a mix of categories. Exclude the current product and any listings already shown under You may also like.
+
+### 2026-12-03 · Shop footer
+
+- **Layout** Reuse the homepage footer below the Shop catalogue. The mobile filter and sort bar sticks within the catalogue and scrolls away as shoppers enter the footer.
+- **Links** Guide links from the Shop footer open their sections on the homepage. Back to top scrolls within the current page.
+
+### 2026-12-03 · Shop pagination
+
+- **Behaviour** Filter and sort the sample catalogue before showing 12 results per page. Keep the page in the URL with the other catalogue settings. Return to the first page when search, filter, or sort settings change.
+- **Navigation** Use the shared shadcn pagination component. Return shoppers to the results heading when they select a page, and leave room for mobile's floating filter and sort bar.
+
+### 2026-12-03 · Browse header alignment and mobile search
+
+- **Navigation** Attach the Products and Services browse menu to the bottom of the header. Span the viewport with its surface and align the menu contents to the header gutters.
+- **Search** Reuse the homepage search modal on browse pages below `sm`. Put the trigger immediately before Cart and send searches to the current product, service, or errand route.
+
+### 2026-12-03 · Shop filters and sorting
+
+- **Controls** Use the shadcn Checkbox for categories, review rating bands, and promotions, the two-thumb Slider for KSh budgets, and Select for desktop sorting.
+- **Mobile** Keep Filters and Sort by in a floating bottom bar below `lg`. Each opens a separate modal sheet above the catalogue, without shifting the product grid. Leave space below the last product row for the bar.
+- **Refinement** Let shoppers collapse Categories, Review rating, and Promotions with selections intact. Pair the slider with minimum and maximum KSh fields and show the rating bands as stars with text labels for assistive technology.
+- **Sidebar** Open Categories and show Price range on load. Start Review rating and Promotions collapsed. Keep the sidebar sticky at the `lg` breakpoint and above, with the scrollbar hidden while tall filter groups remain scrollable.
+- **Behaviour** Match any selected option within a filter group and apply all groups together. Keep filters and sort order in the URL and preserve them when searching from the listing.
+- **Sample data** New and Best seller use explicit sample flags. Newest first orders products with sample dates before undated listings. On sale uses a previous price higher than the current price.
+
+### 2026-12-03 · Shop page hero
+
+- **Design** Place a full-width market photograph directly below the browse header on `/products`. Render the centred Shop heading as text above the photograph. Keep the hero shorter and crop towards the produce on phones.
+- **Asset** Generate a text-free market scene for the Shop banner and export it as WebP. Keep the catalogue results inside the shared content width.
+
 ### 2026-12-03 · Mobile homepage navigation
 
 - **Design** Below the `sm` breakpoint, use one main header row with the browse hamburger and Chiro wordmark on the left and search and cart icons on the right.
-- **Behaviour** Reuse the Products and Services category menu with homepage links for products, services, errands and selling. Open the existing product search form in a modal and close it after submission.
-- **Spacing** Align the quick-link grid and category list to the same side insets. Use one divider between tiles and a compact gap before the Products and Services toggle.
+- **Behaviour** Place Shop products, Find services, Hire a tasker, and Sell on Chiro above the product categories. The homepage quick links replace the Products and Services toggle and View all link in this menu. Open product search in a modal and close it after submission.
+- **Spacing** Align the quick-link grid and category list to the same side insets and keep a compact gap between them.
 
 ### 2026-12-03 · Marketplace footer
 
