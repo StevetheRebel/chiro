@@ -1,5 +1,6 @@
 import { browseCategories } from "@/features/browse/categories";
 import { sampleProducts, type SampleProduct } from "./products";
+import { getProductSizes, getQuantityLimit } from "./purchase";
 
 export const categories = browseCategories["/products"].map(({ slug, label }) => ({ value: slug, label }));
 
@@ -75,6 +76,10 @@ export function filterCatalogue(filters: ReturnType<typeof readCatalogueFilters>
   const results = sampleProducts
     .map((product) => ({ product, relevance: relevance(product, query) }))
     .filter(({ product, relevance }) =>
+      product.inStock &&
+      (getProductSizes(product)?.some((size) =>
+        getQuantityLimit(size.availableQuantity, size.maxPerOrder) > 0,
+      ) ?? getQuantityLimit(product.availableQuantity, product.maxPerOrder) > 0) &&
       relevance > 0 &&
       (!filters.categories.length || filters.categories.includes(product.category)) &&
       (!filters.subcategory || product.subcategory === filters.subcategory) &&

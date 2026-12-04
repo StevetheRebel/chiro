@@ -5,21 +5,27 @@ import { ShopperFlowLayout } from "@/layouts/ShopperFlowLayout";
 import { HomePage } from "@/pages/shopper/HomePage";
 import { PendingShopperPage } from "@/pages/shopper/PendingShopperPage";
 import { ProductsPage } from "@/pages/shopper/ProductsPage";
+import { CartToast } from "@/pages/shopper/CartToast";
 import { RecentFinds } from "@/pages/shopper/RecentFinds";
 
 const ProductDetailsPage = lazy(
   () => import("@/pages/shopper/ProductDetailsPage"),
 );
 
+const CheckoutPage = lazy(() => import("@/pages/shopper/CheckoutPage"));
+
+const CartPage = lazy(() => import("@/pages/shopper/CartPage"));
+
 const pendingRoutes = [
   { path: "/help", title: "Help & support" },
   { path: "/account/orders", title: "My orders" },
   { path: "/sign-in", title: "Sign in" },
-  { path: "/cart", title: "Cart" },
 ];
 
 function App() {
   return (
+    <>
+    <CartToast />
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route element={<BrowseLayout />}>
@@ -38,7 +44,7 @@ function App() {
             </Suspense>
           }
         />
-        <Route path="/recent" element={<RecentFinds fullPage />} />
+        <Route path="/recent" element={<RecentFinds placement="page" />} />
         <Route
           path="/services"
           element={<PendingShopperPage title="Find services" />}
@@ -55,6 +61,26 @@ function App() {
         />
       </Route>
       <Route element={<ShopperFlowLayout />}>
+        <Route path="/checkout" element={
+          <Suspense fallback={<p role="status">Loading checkout…</p>}>
+            <CheckoutPage />
+          </Suspense>
+        } />
+
+        <Route
+          path="/cart"
+          element={
+            <Suspense
+              fallback={
+                <p role="status" className="text-sm text-muted-foreground">
+                  Loading cart…
+                </p>
+              }
+            >
+              <CartPage />
+            </Suspense>
+          }
+        />
         {pendingRoutes.map(({ path, title }) => (
           <Route
             key={path}
@@ -80,6 +106,7 @@ function App() {
         }
       />
     </Routes>
+    </>
   );
 }
 

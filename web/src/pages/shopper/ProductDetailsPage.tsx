@@ -11,16 +11,19 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { browseCategories, cataloguePath } from "@/features/browse/categories";
 import {
+  addCartItem,
+  getCartQuantityLimit,
+  updateCartItem,
+  removeCartItem,
+  useCart,
+} from "@/features/shopper/cart";
+import {
   findProduct,
   formatProductAmount,
   formatProductPrice,
   type SampleProduct,
 } from "@/features/shopper/products";
-import {
-  calculateSubtotal,
-  formatMeasuredAmount,
-  getQuantityLimit,
-} from "@/features/shopper/purchase";
+import { getProductSizes, getQuantityLimit } from "@/features/shopper/purchase";
 import { recordProductView } from "@/features/shopper/recentProducts";
 import { ProductDescription } from "./ProductDescription";
 import { ProductMediaGallery } from "./ProductMediaGallery";
@@ -54,38 +57,22 @@ function RatingSummary({
   );
 }
 
-function ProductDetails({ product, catalogueSearch }: {
+function ProductDetails({
+  product,
+  catalogueSearch,
+  initialSizeId,
+}: {
   product: SampleProduct;
   catalogueSearch?: string;
+  initialSizeId?: string;
 }) {
-  const [sizeId, setSizeId] = useState<string>();
+  const [sizeId, setSizeId] = useState(initialSizeId);
+  const [cartError, setCartError] = useState<string>();
   const [activeTab, setActiveTab] = useState("description");
   const reviewsTab = useRef<HTMLButtonElement>(null);
-  const { name, vendor, locality, rating, purchase } = product;
-  const measure =
-    purchase?.kind === "weight" || purchase?.kind === "volume"
-      ? purchase
-      : undefined;
-  const sizes =
-    purchase?.kind === "packs"
-      ? purchase.options
-      : measure?.sizes.map((amount) => ({
-          id: String(amount),
-          label: formatMeasuredAmount(amount, measure.kind),
-          price: calculateSubtotal(product.price, amount, 1000),
-          previousPrice:
-            product.previousPrice === undefined
-              ? undefined
-              : calculateSubtotal(product.previousPrice, amount, 1000),
-          availableQuantity:
-            product.availableQuantity === undefined
-              ? undefined
-              : Math.floor(product.availableQuantity / amount),
-          maxPerOrder:
-            product.maxPerOrder === undefined
-              ? undefined
-              : Math.floor(product.maxPerOrder / amount),
-        }));
+  const cartItems = useCart();
+  const { name, vendor, locality, rating } = product;
+  const sizes = getProductSizes(product);
   const size = sizes?.find(({ id }) => id === sizeId) ?? sizes?.[0];
   const price = size?.price ?? product.price;
   const previousPrice = size ? size.previousPrice : product.previousPrice;
@@ -96,6 +83,31 @@ function ProductDetails({ product, catalogueSearch }: {
     size ? size.maxPerOrder : product.maxPerOrder,
   );
   const isAvailable = product.inStock && quantityLimit > 0;
+  const selectedSizeId = size?.id ?? null;
+  const productItems = cartItems.filter(
+    (item) => item.productId === product.id,
+  );
+  const selectedQuantity =
+    productItems.find((item) => item.sizeId === selectedSizeId)?.quantity ?? 0;
+  const cartLimit = getCartQuantityLimit(cartItems, product, size);
+  const selectedItem = { productId: product.id, sizeId: selectedSizeId, quantity: selectedQuantity };
+
+  function addToCart() {
+    const result = addCartItem({
+      productId: product.id,
+      sizeId: selectedSizeId,
+      quantity: 1,
+    });
+    if (result.added) {
+      setCartError(undefined);
+    } else {
+      const text =
+        result.remaining > 0
+          ? `You can add up to ${result.remaining} more.`
+          : "Your cart already holds the available quantity.";
+      setCartError(text);
+    }
+  }
 
   return (
     <>
@@ -187,7 +199,11 @@ function ProductDetails({ product, catalogueSearch }: {
                     size="touch"
                     className="h-auto min-h-11 whitespace-normal aria-pressed:border-primary aria-pressed:bg-secondary aria-pressed:text-secondary-foreground"
                     aria-pressed={option.id === size?.id}
-                    onClick={() => setSizeId(option.id)}
+                    onClick={() => {
+                      if (option.id === size?.id) return;
+                      setSizeId(option.id);
+                      setCartError(undefined);
+                    }}
                   >
                     {option.label}
                     {getQuantityLimit(
@@ -200,37 +216,44 @@ function ProductDetails({ product, catalogueSearch }: {
             </fieldset>
           )}
 
-          {isAvailable && (
-            <ProductQuantity
-              key={size?.id ?? product.id}
-              price={price}
-              maximum={quantityLimit}
-            />
+          {selectedQuantity > 0 ? (
+            <>
+              <ProductQuantity
+                key={size?.id ?? product.id}
+                maximum={Math.max(1, cartLimit)}
+                quantity={selectedQuantity}
+                label={size ? `Quantity in cart · ${size.label}` : "Quantity in cart"}
+                onChange={(value) => {
+                  if (value === 0) removeCartItem(selectedItem);
+                  else updateCartItem(selectedItem, value);
+                  setCartError(undefined);
+                }}
+              />
+            </>
+          ) : (
+            <>
+              <Button
+                type="button"
+                variant="marketplace"
+                size="touch"
+                disabled={cartLimit === 0}
+                onClick={addToCart}
+                className="mt-4 h-12 w-full gap-2"
+              >
+                <ShoppingBag aria-hidden="true" className="size-5" />
+                {cartLimit > 0 ? "Add to cart" : "Unavailable"}
+              </Button>
+              {isAvailable && cartLimit === 0 && (
+                <p className="mt-2 text-sm text-muted-foreground">Your cart holds the available quantity in other sizes.</p>
+              )}
+            </>
           )}
-
-          <Button
-            type="button"
-            variant="marketplace"
-            size="touch"
-            disabled
-            className={
-              isAvailable
-                ? "mt-4 h-12 w-full gap-2 bg-forest disabled:border-border disabled:bg-secondary disabled:text-secondary-foreground disabled:opacity-100"
-                : "mt-4 h-12 w-full disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
-            }
-            aria-describedby={isAvailable ? "product-cart-preview" : undefined}
+          <p
+            role="alert"
+            className={cartError ? "mt-2 text-sm text-destructive" : "sr-only"}
           >
-            <ShoppingBag aria-hidden="true" className="size-5" />
-            {isAvailable ? "Add to cart" : "Unavailable"}
-          </Button>
-          {isAvailable && (
-            <p
-              id="product-cart-preview"
-              className="mt-2 text-center text-sm text-muted-foreground"
-            >
-              Cart is unavailable in this preview.
-            </p>
-          )}
+            {cartError}
+          </p>
         </section>
       </div>
 
@@ -267,14 +290,18 @@ function ProductDetails({ product, catalogueSearch }: {
           <StoreProfile product={product} catalogueSearch={catalogueSearch} />
         </TabsContent>
       </Tabs>
-      <ProductRecommendations product={product} catalogueSearch={catalogueSearch} />
+      <ProductRecommendations
+        product={product}
+        catalogueSearch={catalogueSearch}
+      />
     </>
   );
 }
 
 export default function ProductDetailsPage() {
   const { productId } = useParams();
-  const { state } = useLocation();
+  const { state, search } = useLocation();
+  const initialSizeId = new URLSearchParams(search).get("size") ?? undefined;
   const product = findProduct(productId);
   const viewedId = product?.id;
   const catalogueSearch =
@@ -346,7 +373,12 @@ export default function ProductDetailsPage() {
       </div>
 
       {product ? (
-        <ProductDetails key={product.id} product={product} catalogueSearch={catalogueSearch} />
+        <ProductDetails
+          key={product.id + ":" + (initialSizeId ?? "")}
+          product={product}
+          catalogueSearch={catalogueSearch}
+          initialSizeId={initialSizeId}
+        />
       ) : (
         <section className="rounded-xl border bg-card p-5 sm:p-8">
           <h1 className="font-heading text-3xl font-bold">Product not found</h1>

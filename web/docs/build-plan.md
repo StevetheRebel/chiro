@@ -24,8 +24,18 @@ Keep the homepage available as the entry point for catalogue checks. Track PR re
 - **Already verified** · A sample product opens by ID and survives refresh. The page shows its name, vendor, locality, price and unit. An unknown ID shows the missing-product state.
 - **Built** · Show the shared product photo, availability, buying unit, quantity and subtotal. Add Description, Reviews and Store profile tabs. Back to results restores the catalogue settings.
 - **Built** · Support loose products sold by weight or volume and packaged products sold by count or selectable pack size. Show seller-defined sizes above the whole-number quantity input and cap the selected size count using stock and seller limits.
-- **Next dependency** · Wire **Add to cart** after the cart API is reachable from the frontend. Confirm the media list and vendor quantity-limit fields with the catalogue and cart owners. Recheck limits in cart and checkout.
+- **Next dependency** · Replace the sample **Add to cart** flow once the live catalogue and size-aware cart contract are available. Confirm the media list and vendor quantity-limit fields with the catalogue and cart owners. Recheck limits in cart and checkout.
 - **Move on when** · Product identity, pricing, and availability agree across the listing and detail pages, and a missing product still offers a route back.
+
+### 4. Cart (`/cart`) · Preview built
+
+- **Built** · Add the selected product and size, list the cart items, edit quantities, remove lines, and show the subtotal. Preserve the preview cart across refreshes. Check stock and seller limits across measured sizes.
+- **Next dependency** · Agree how the merged Cart API will represent different buying sizes of one product. Wire the authenticated cart and catalogue after their IDs and payloads agree.
+
+### 5. Checkout (`/checkout`) · Preview built
+
+- **Built** · Select a default saved address, choose another or add a new one. Collect delivery details and review items grouped by shop. Validate required inputs, preserve the cart and offer Edit cart.
+- **Next dependency** · Connect sign-in, live catalogue and size-aware cart lines before enabling Place order. Account setup should save the first delivery address, and account settings should manage additional addresses using the same user-owned address API. Confirm delivery fees, optional instructions and payment options, then build confirmation and order tracking using the API order reference.
 
 ### What can move next when its dependency is confirmed
 
@@ -33,8 +43,8 @@ Keep the homepage available as the entry point for catalogue checks. Track PR re
 | --- | --- | --- |
 | Live catalogue and nearby discovery | The listing uses local fixtures. The plan calls for manual area choice and nearby-first results around 3 km. | Backend A provides a reachable listing and detail endpoint, example results, and a location contract. Then connect the APIs and test one result around 2 km and another around 4 km. Device location still needs the manual fallback. |
 | Sign in (`/sign-in`) | The frontend route is a placeholder. The API has register, login, and current-user handlers. | Verify login and current-user responses in the shared dev environment. Then wire the sign-in screen, session, and return path. |
-| Cart (`/cart`) | The frontend route is a placeholder. Austine's branch has cart read, add, update, and remove handlers. | Confirm which API build includes those handlers and test them with a shopper account. Then connect **Add to cart**, quantities, and totals. |
-| Checkout → order tracking → order history | Order history is a placeholder. The reviewed API branch has order models but no checkout or delivery handlers. | Confirm a checkout response and a readable order reference before wiring checkout and tracking. Add order history after tracking works. |
+| Live cart (`/cart`) | The frontend has a browser-persisted preview. The merged API has cart read, add, update, and remove handlers for whole-product quantities. | Confirm live catalogue IDs, size-aware cart lines, and sign-in with the cart owner. Then connect mutations and check that stock conflicts leave the cart editable. |
+| Checkout → order tracking → order history | The Checkout API is merged. Order history is a frontend placeholder. | Verify the checkout response and order reference in shared dev once the live cart is wired. Build Checkout, then order detail and tracking, then order history. |
 | Public shop, registration, account, vendor, admin, and rider pages | These are recorded in the acceptance checks below. Implementation of separate teammate screens is unverified in this checkout. | Confirm the relevant route or handoff before assigning page-level build dates. |
 
 Put one current page, its acceptance check, and any confirmed blocker in the existing GitHub issue. Record **UI verified with samples** or **verified with the API**, whichever was actually tested. Update the next step when its dependency is confirmed.
@@ -105,7 +115,7 @@ In parallel, **Frontend B** can build the `/sell` form and the vendor review lis
 
 - [ ] **Home and discovery** · Build `/`, `/products`, `/products/:productId`, and the public shop page at `/vendors/:vendorId`. Wire the homepage category banners to filtered results. Use real listings when connected. Recent Finds shows labelled sample products before the first view, then switches to browsing history.
 - [ ] **Location and accounts** · Add manual area selection to the header first, then connect nearby search and the option to widen beyond about 3 km. Add device location with a manual fallback. Build `/sign-in`, `/sign-up`, and `/account`, then verify the shopper returns to the original page after sign-in.
-- [ ] **Cart and order pages** · Connect **Add to cart** on product details, then build `/cart` with vendor groups and quantity controls. Build `/checkout` and verify a stock conflict leaves the cart available for correction. Use the order returned by checkout to open `/account/orders/:orderId`. Add the history page at `/account/orders` once the detail page can show one order reference with separate vendor statuses.
+- [ ] **Cart and order pages** · Connect **Add to cart** on product details, then build `/cart` with product lines and quantity controls. Build `/checkout` and verify a stock conflict leaves the cart available for correction. Use the order returned by checkout to open `/account/orders/:orderId`. Add the history page at `/account/orders` once the detail page can show one order reference with separate vendor statuses.
 - [ ] **Homepage handoffs** · Connect **Sell on Chiro** to `/sell`. Keep **Find services**, **Hire a tasker**, and **Become a tasker** informational until the team assigns ownership and confirms the booking and registration scope.
 
 **Done when** a shopper can choose a location after declining device access, widen a search to include a result outside 3 km, and see **Delivered** for one vendor and **Preparing** for another under the same order. [Shopper #7](https://github.com/isikamonica-lgtm/chiro/issues/7) · [Checkout and tracking #8](https://github.com/isikamonica-lgtm/chiro/issues/8)
