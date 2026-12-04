@@ -4,6 +4,32 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-04 · Saved address preview
+
+- **Checkout** Preselect the default saved address. Let shoppers choose another, add an address for one order, optionally save it, or make it the default. The first saved address becomes the default.
+- **Storage** The preview address book is stored in this browser. Replace it with user-owned API records when sign-in and account creation are connected. Account setup will save the first address through that shared contract.
+- **Order snapshot** Review the selected recipient, phone, address and instructions as a copy for this checkout. The live API must preserve the submitted address on the order and support recipient and instructions fields.
+
+### 2026-12-04 · Checkout preview
+
+- **Flow** Proceed to checkout opens /checkout. Collect delivery phone, address and optional instructions, then review those details with items grouped by shop. Reuse cart selections and calculated prices.
+- **Validation** Require phone and address, enforce the API field lengths, and flag stock conflicts with a link back to the editable cart. Keep the cart intact during review.
+- **Handoff** The merged API accepts deliveryAddress and deliveryPhone. Optional instructions still need a backend field. Fees, coverage, pickup availability and payment methods need confirmed contracts. The Place order action stays unavailable until sign-in and the live cart are connected.
+
+### 2026-12-04 · Cart preview
+
+- **Shopper flow** Add a selected product size and quantity from the product page. Support editing, removal, a calculated subtotal, and an empty state. Keep the cart in local storage so it survives a refresh.
+- **Cart feedback** Confirm each successful add or increase in saved quantity with a pill toast reading Product added to cart. The navigation badge counts units and updates after adding, editing, or removing items.
+- **Card cart actions** Product cards add one unit of the displayed size using the shared cart. Show the first size and its price for listings with options, and stop further additions at the stock or seller limit. Use the global toast and cart count for feedback.
+- **Catalogue availability** Exclude sold-out products from catalogue results before sorting and pagination. Products with size options remain discoverable while at least one size is available.
+- **Persistent navigation** Keep the browse and cart headers at the top during scrolling. Browse pages offer category access, search and the cart badge. The cart header offers Shop products and the live cart badge. The desktop summary sits below the sticky header. A shared pill toast confirms both successful adds and line removals, including removal by reducing a product quantity to zero.
+- **Already in the cart** Add to cart adds one of the selected size. The button area then becomes compact plus and minus controls with an items-added count, editing that saved line directly. Reducing to zero removes the line. Switching sizes shows the separate line for the new selection and keeps existing sizes in the cart.
+- **Cart layout** Show one list with aligned product, quantity, total and remove columns from tablet widths. Show vendor fulfilment details at checkout when shoppers choose delivery or pickup. The order summary sticks beside the list on desktop and stops at the bottom of the cart area. On smaller screens, the bottom summary keeps the subtotal and checkout action visible, with an expandable item and delivery breakdown.
+- **Recently viewed** Show up to four products from browsing history in a full-width row below the cart and summary. Link to the full history and hide the section until the shopper has opened a product.
+- **Cart footer** Reuse the shared marketplace footer below the cart and browsing history. Keep it outside the cart container so the mobile summary clears the footer.
+- **Stock preview** Merge repeat adds for the same size. Keep different sizes on separate lines. Check shared gram or millilitre limits across loose sizes, and use each pack's own stock limit for packaged goods.
+- **API handoff** The merged Cart API accepts a numeric product ID and quantity, with one line per product. The preview catalogue uses sample listings and separate size IDs. Confirm the live catalogue, size-aware payload and line identity, and shopper session before wiring live checkout.
+
 ### 2026-12-04 · Product detail preview
 
 - **Layout** Use the shared browse header and footer. Place the product photo beside the buying details on desktop and above them on phones. Reuse the catalogue image crops and KSh price styling.

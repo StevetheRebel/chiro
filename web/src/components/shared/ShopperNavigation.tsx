@@ -1,9 +1,10 @@
-import { CircleUserRound, Handbag, Phone, ShoppingCart } from "lucide-react";
+import { CircleUserRound, Handbag, Phone } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 
 import { BrowseMenuPanel, BrowseMenuTrigger } from "./BrowseMenu";
+import { CartNavigationLink } from "./CartNavigationLink";
 import { CategoryNavigation } from "./CategoryNavigation";
 import { ChiroHomeLink } from "./ChiroHomeLink";
 import { MobileShopperSearch } from "./MobileShopperSearch";
@@ -79,14 +80,7 @@ export function ShopperNavigation() {
 
                 <div className="flex items-center gap-1">
                   <MobileShopperSearch />
-                  <Link
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 font-semibold hover:bg-accent sm:hover:bg-transparent sm:hover:underline"
-                    to="/cart"
-                    aria-label="Cart"
-                  >
-                    <ShoppingCart aria-hidden="true" className="size-5" />
-                    <span className="hidden sm:inline">Cart</span>
-                  </Link>
+                  <CartNavigationLink className="sm:hover:bg-transparent sm:hover:underline" />
                 </div>
               </div>
             </div>

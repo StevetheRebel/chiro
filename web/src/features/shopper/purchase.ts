@@ -1,3 +1,5 @@
+import type { SampleProduct } from "./products";
+
 export type MeasuredPurchase = {
   kind: "weight" | "volume";
   sizes: readonly number[];
@@ -27,4 +29,19 @@ export function formatMeasuredAmount(amount: number, kind: MeasuredPurchase["kin
 export function calculateSubtotal(price: number, amount: number, basis: number) {
   const priceInCents = Math.round(price * 100);
   return Math.round((priceInCents * amount) / basis) / 100;
+}
+
+export function getProductSizes(product: SampleProduct): readonly PackOption[] | undefined {
+  const { purchase } = product;
+  if (!purchase) return undefined;
+  if (purchase.kind === "packs") return purchase.options;
+
+  return purchase.sizes.map((amount) => ({
+    id: String(amount),
+    label: formatMeasuredAmount(amount, purchase.kind),
+    price: calculateSubtotal(product.price, amount, 1000),
+    previousPrice: product.previousPrice === undefined ? undefined : calculateSubtotal(product.previousPrice, amount, 1000),
+    availableQuantity: product.availableQuantity === undefined ? undefined : Math.floor(product.availableQuantity / amount),
+    maxPerOrder: product.maxPerOrder === undefined ? undefined : Math.floor(product.maxPerOrder / amount),
+  }));
 }

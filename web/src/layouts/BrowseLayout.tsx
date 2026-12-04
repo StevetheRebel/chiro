@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { ShoppingCart } from "lucide-react";
 import { Popover } from "radix-ui";
-import { Link, Outlet, useMatch } from "react-router";
+import { Outlet, useMatch } from "react-router";
 import {
   BrowseMenuPanel,
   BrowseMenuTrigger,
 } from "@/components/shared/BrowseMenu";
+import { CartNavigationLink } from "@/components/shared/CartNavigationLink";
 import { ChiroHomeLink } from "@/components/shared/ChiroHomeLink";
 import { MobileShopperSearch } from "@/components/shared/MobileShopperSearch";
 import { ShopperSearch } from "@/components/shared/ShopperSearch";
@@ -22,7 +22,7 @@ export function BrowseLayout() {
     <>
       <Popover.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <Popover.Anchor asChild>
-          <header className="border-b bg-card">
+          <header className="sticky top-0 z-30 border-b bg-card">
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-background focus:p-3"
@@ -40,14 +40,7 @@ export function BrowseLayout() {
               />
               <div className="flex items-center gap-1">
                 <MobileShopperSearch destination={searchDestination} />
-                <Link
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm font-semibold hover:bg-accent"
-                  to="/cart"
-                  aria-label="Cart"
-                >
-                  <ShoppingCart aria-hidden="true" className="size-5" />
-                  <span className="hidden sm:inline">Cart</span>
-                </Link>
+                <CartNavigationLink className="text-sm" />
               </div>
             </div>
           </header>
