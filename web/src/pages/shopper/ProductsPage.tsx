@@ -2,9 +2,21 @@ import { useRef } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { browseCategories } from "@/features/browse/categories";
-import { filterCatalogue, filterParams, priceBounds, readCatalogueFilters, sorts } from "@/features/shopper/catalogue";
+import {
+  filterCatalogue,
+  filterParams,
+  priceBounds,
+  readCatalogueFilters,
+  sorts,
+} from "@/features/shopper/catalogue";
 import { CatalogueFilters, type CatalogueChoice } from "./CatalogueFilters";
 import { CataloguePagination } from "./CataloguePagination";
 import { MobileCatalogueActions } from "./MobileCatalogueActions";
@@ -18,15 +30,24 @@ export function ProductsPage() {
   const products = filterCatalogue(filters);
   const totalPages = Math.max(1, Math.ceil(products.length / pageSize));
   const requestedPage = Number(params.get("page"));
-  const currentPage = Number.isSafeInteger(requestedPage) ? Math.min(totalPages, Math.max(1, requestedPage)) : 1;
+  const currentPage = Number.isSafeInteger(requestedPage)
+    ? Math.min(totalPages, Math.max(1, requestedPage))
+    : 1;
   const firstIndex = (currentPage - 1) * pageSize;
   const pageProducts = products.slice(firstIndex, firstIndex + pageSize);
   const hasFilters = filterParams.some((param) => params.has(param));
-  const category = filters.categories.length === 1
-    ? browseCategories["/products"].find(({ slug }) => slug === filters.categories[0])
-    : undefined;
-  const subcategory = category?.subcategories.find(({ slug }) => slug === filters.subcategory);
-  const title = filters.query ? `Results for “${filters.query}”` : subcategory?.label ?? category?.label ?? "All products";
+  const category =
+    filters.categories.length === 1
+      ? browseCategories["/products"].find(
+          ({ slug }) => slug === filters.categories[0],
+        )
+      : undefined;
+  const subcategory = category?.subcategories.find(
+    ({ slug }) => slug === filters.subcategory,
+  );
+  const title = filters.query
+    ? `Results for “${filters.query}”`
+    : (subcategory?.label ?? category?.label ?? "All products");
 
   function updateResults(next: URLSearchParams, replace = false) {
     next.delete("page");
@@ -90,13 +111,24 @@ export function ProductsPage() {
           aria-label="Product filters"
           className="hidden self-start rounded-xl border bg-card p-4 lg:sticky lg:top-4 lg:block lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:scrollbar-none lg:[&::-webkit-scrollbar]:hidden"
         >
-          <CatalogueFilters filters={filters} onToggle={toggleFilter} onPriceChange={changePrice} />
+          <CatalogueFilters
+            filters={filters}
+            onToggle={toggleFilter}
+            onPriceChange={changePrice}
+          />
         </aside>
 
         <section aria-labelledby="shop-results-heading" className="min-w-0">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
-              <h2 id="shop-results-heading" ref={resultsHeading} tabIndex={-1} className="scroll-mt-4 font-heading text-2xl font-bold wrap-anywhere">{title}</h2>
+              <h2
+                id="shop-results-heading"
+                ref={resultsHeading}
+                tabIndex={-1}
+                className="scroll-mt-4 font-heading text-2xl font-bold wrap-anywhere"
+              >
+                {title}
+              </h2>
               <p role="status" className="mt-1 text-sm text-muted-foreground">
                 {totalPages > 1
                   ? `Showing ${firstIndex + 1}–${firstIndex + pageProducts.length} of ${products.length} sample products`
@@ -105,16 +137,30 @@ export function ProductsPage() {
             </div>
             <div className="hidden flex-wrap items-end gap-2 lg:flex">
               {hasFilters && (
-                <Button type="button" variant="ghost" size="touch" onClick={clearFilters}>Clear filters</Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="touch"
+                  onClick={clearFilters}
+                >
+                  Clear filters
+                </Button>
               )}
               <div className="grid gap-1 text-sm font-semibold">
                 <span id="shop-sort-label">Sort by</span>
                 <Select value={filters.sort} onValueChange={changeSort}>
-                  <SelectTrigger className="min-h-11 min-w-40 bg-card font-normal" aria-labelledby="shop-sort-label">
+                  <SelectTrigger
+                    className="min-h-11 min-w-40 bg-card font-normal"
+                    aria-labelledby="shop-sort-label"
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent position="popper" align="end">
-                    {sorts.map(({ value, label }) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+                    {sorts.map(({ value, label }) => (
+                      <SelectItem key={value} value={value}>
+                        {label}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -131,20 +177,36 @@ export function ProductsPage() {
             </ul>
           ) : (
             <div className="rounded-xl border bg-card p-5">
-              <p className="text-muted-foreground">No sample products match your search or filters.</p>
+              <p className="text-muted-foreground">
+                No sample products match your search or filters.
+              </p>
               <Button asChild variant="outline" size="touch" className="mt-3">
                 <Link to="/products">Browse all products</Link>
               </Button>
             </div>
           )}
           {totalPages > 1 && (
-            <CataloguePagination currentPage={currentPage} totalPages={totalPages} params={params} onPageChange={returnToResults} />
+            <CataloguePagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              params={params}
+              onPageChange={returnToResults}
+            />
           )}
         </section>
       </div>
 
-      <MobileCatalogueActions sort={filters.sort} hasFilters={hasFilters} onSort={changeSort} onClear={clearFilters}>
-        <CatalogueFilters filters={filters} onToggle={toggleFilter} onPriceChange={changePrice} />
+      <MobileCatalogueActions
+        sort={filters.sort}
+        hasFilters={hasFilters}
+        onSort={changeSort}
+        onClear={clearFilters}
+      >
+        <CatalogueFilters
+          filters={filters}
+          onToggle={toggleFilter}
+          onPriceChange={changePrice}
+        />
       </MobileCatalogueActions>
     </>
   );

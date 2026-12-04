@@ -42,6 +42,7 @@ model User {
   location   Location?  @relation(fields: [locationId], references: [id])
   vendor     Vendor?
   reviews    Review[]
+  media      MediaAsset[]
   // AUSTINE: add the cart and order lists here with those tables (#4).
   cart       Cart?
   checkouts  Checkout[]
@@ -50,6 +51,26 @@ model User {
   updatedAt  DateTime   @updatedAt
 
   @@index([locationId])
+}
+
+// ---------- Uploaded media ----------
+
+model MediaAsset {
+  id           String   @id @default(uuid())
+  ownerId      Int
+  owner        User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  publicId     String   @unique
+  url          String   @unique
+  purpose      String
+  resourceType String
+  format       String
+  bytes        Int
+  width        Int?
+  height       Int?
+  duration     Float?
+  createdAt    DateTime @default(now())
+
+  @@index([ownerId, purpose])
 }
 
 // ---------- Locations ----------

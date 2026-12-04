@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 72" role="img" aria-labelledby="title">
+  <title id="title">Chiro</title>
+  <path fill="#FFFFFF" d="M55 19a27 27 0 1 0 0 34l-9-8a15 15 0 1 1 0-18z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="2.65" stroke-linecap="round" d="M52 34v-4a5.5 5.5 0 0 1 11 0v4"/>
+  <path fill="#FFFFFF" d="M46.8 33.1q10.7-1.4 21.4 0l-2.4 9.1c-.9 3.3-3.3 5.2-6.3 5.2h-4c-3 0-5.4-1.9-6.3-5.2z"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="5.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 34a11 11 0 1 0 0 15"/>
+    <path d="M112 20v32m0-13a9 9 0 0 1 18 0v13"/>
+    <path d="M143 32v20"/>
+    <path d="M157 52V32m0 8a10 10 0 0 1 12-8"/>
+    <ellipse cx="191" cy="41.5" rx="11.25" ry="11"/>
+  </g>
+  <circle cx="143" cy="23" r="3" fill="#FFFFFF"/>
+</svg>

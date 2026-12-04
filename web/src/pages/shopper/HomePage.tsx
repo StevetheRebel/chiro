@@ -149,7 +149,7 @@ export function HomePage() {
 
         <section
           aria-label="Errands and selling on Chiro"
-          className="mt-10 flex flex-col items-center gap-12 sm:mt-14 lg:grid lg:mt-20 lg:grid-cols-2 lg:gap-5"
+          className="mt-10 flex flex-col items-center gap-12 sm:mt-14 lg:grid lg:place-items-center lg:mt-20 lg:grid-cols-2 lg:gap-5"
         >
           <MarketplaceCallout
             title="Need a hand with an errand?"

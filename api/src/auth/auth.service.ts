@@ -13,6 +13,7 @@ import { assertActive } from './access-rules';
 import { LoginDto } from './dto/login.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { RegisterDto } from './dto/register.dto';
+import { MediaService } from '../media/media.service';
 
 // How much work each password hash takes. 10 is the usual choice.
 const SALT_ROUNDS = 10;
@@ -22,6 +23,7 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
+    private readonly media: MediaService,
   ) {}
 
   async register(dto: RegisterDto) {
@@ -78,19 +80,36 @@ export class AuthService {
     return places.map((place) => ({
       id: place.id,
       name: place.name,
-      path: [place.parent?.parent?.name, place.parent?.name, place.name]
-        .filter((name) => name !== undefined),
+      path: [place.parent?.parent?.name, place.parent?.name, place.name].filter(
+        (name) => name !== undefined,
+      ),
     }));
   }
 
   async updateProfile(userId: number, dto: UpdateProfileDto) {
+    if (dto.photoUrl) {
+      const current = await this.prisma.user.findUniqueOrThrow({
+        where: { id: userId },
+        select: { photoUrl: true },
+      });
+      // Existing inline photos can remain until the shopper replaces them.
+      if (current.photoUrl !== dto.photoUrl)
+        await this.media.assertProfilePhoto(userId, dto.photoUrl);
+    }
     if (dto.locationId !== undefined) {
-      const place = await this.prisma.location.findUnique({ where: { id: dto.locationId } });
+      const place = await this.prisma.location.findUnique({
+        where: { id: dto.locationId },
+      });
       if (!place) throw new NotFoundException('Location not found');
     }
     await this.prisma.user.update({
       where: { id: userId },
-      data: { name: dto.name, phone: dto.phone || null, locationId: dto.locationId, photoUrl: dto.photoUrl },
+      data: {
+        name: dto.name,
+        phone: dto.phone || null,
+        locationId: dto.locationId,
+        photoUrl: dto.photoUrl,
+      },
     });
     return this.me(userId);
   }

@@ -20,7 +20,9 @@ export function MarketplaceGuide() {
     const linkedDetails = getGuideAnchor();
     return {
       expanded: Boolean(linkedDetails),
-      anchor: linkedDetails ?? (window.location.hash === `#${introAnchor}` ? introAnchor : undefined),
+      anchor:
+        linkedDetails ??
+        (window.location.hash === `#${introAnchor}` ? introAnchor : undefined),
     };
   });
 
