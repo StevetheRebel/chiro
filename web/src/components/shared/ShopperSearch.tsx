@@ -1,16 +1,11 @@
 import { useId } from "react";
 import type { FormEvent } from "react";
 import { Search } from "lucide-react";
-import { useNavigate, useSearchParams } from "react-router";
-
-const searchLabels = {
-  "/products": "Search products",
-  "/services": "Search services",
-  "/errands": "Search errands",
-};
+import { useMatch, useNavigate, useSearchParams } from "react-router";
+import { shopperSearchLabels, type ShopperSearchDestination } from "@/features/browse/search";
 
 type ShopperSearchProps = {
-  destination: keyof typeof searchLabels;
+  destination: ShopperSearchDestination;
   className?: string;
   onSubmitted?: () => void;
 };
@@ -22,18 +17,23 @@ export function ShopperSearch({
 }: ShopperSearchProps) {
   const inputId = useId();
   const navigate = useNavigate();
+  const isProductListing = useMatch("/products") !== null;
   const [searchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
-  const label = searchLabels[destination];
+  const label = shopperSearchLabels[destination];
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const search = String(
       new FormData(event.currentTarget).get("q") ?? "",
     ).trim();
+    const next = new URLSearchParams(isProductListing && destination === "/products" ? searchParams : undefined);
+    if (search) next.set("q", search);
+    else next.delete("q");
+    next.delete("page");
     navigate({
       pathname: destination,
-      search: search ? `?${new URLSearchParams({ q: search })}` : "",
+      search: next.toString() ? `?${next}` : "",
     });
     onSubmitted?.();
   }
