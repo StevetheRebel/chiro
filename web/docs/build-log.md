@@ -4,6 +4,15 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-05 · Cloudinary media integration
+
+- **Architecture** Add authenticated multipart POST /media/upload backed by the Cloudinary Node SDK. Credentials live only in the API environment. Uploads are unavailable with an actionable 503 when credentials are missing. Setup and endpoint contract: [API media guide](../../api/docs/media.md).
+- **Ownership** Record MediaAsset owner, purpose, Cloudinary public ID, URL, resource type and metadata. Profile image updates accept the current user's uploaded profile images; unchanged legacy inline photos remain compatible. Product/store uploads require a vendor or admin. Images are limited to 5 MB; product videos to 20 MB and 120 seconds. Provider format validation backs the MIME allowlist.
+- **Profile UX** Preserve the immediate local JPEG preview. On Save profile, upload the prepared photo, then submit the Cloudinary URL. If profile saving fails after an upload, retry the URL rather than uploading again. Preview accounts do not upload. Removal clears the profile URL without deleting the retained media asset.
+- **Shared helper** uploadMedia accepts images for profile/store/product use and videos for products. API requests support FormData without setting Content-Type manually. Product media attachment and gallery contracts remain integration work for the product editors.
+- **Database/configuration** Add the media-assets migration and three Cloudinary placeholders in api/.env.example. Generated the Prisma client; did not apply migrations, configure real credentials, upload existing fixtures or commit/push this work.
+- **Verification** API/web builds and lint passed, and Prisma schema validation passed. Seven media and multipart HTTP tests passed with mocked Cloudinary/database responses and real JWT authentication. Browser checks passed for image preparation, multipart upload, errors, retry without a duplicate upload, refresh and removal using intercepted API responses. Live upload remains pending until credentials and migrations are configured.
+
 ### 2026-12-04 · Shared shopper wishlist
 
 - **One state** A shared external store synchronizes saved product IDs across product cards, detail pages, recently viewed items, recommendations, featured carousels and wishlist screens. Reusable heart buttons expose pressed state, save/remove labels and filled icons. Respect carousel duplicate-slide tab order and keep heart controls above the product card's link overlay.

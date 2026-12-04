@@ -21,98 +21,127 @@ const CheckoutPage = lazy(() => import("@/pages/shopper/CheckoutPage"));
 
 const CartPage = lazy(() => import("@/pages/shopper/CartPage"));
 
-const pendingRoutes = [
-  { path: "/help", title: "Help & support" },
-];
+const pendingRoutes = [{ path: "/help", title: "Help & support" }];
 
 function App() {
   return (
     <>
-    <CartToast />
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/sign-in" element={<Suspense fallback={<p role="status">Loading sign in…</p>}><AuthPage key="login" mode="login" /></Suspense>} />
-      <Route path="/sign-up" element={<Suspense fallback={<p role="status">Loading account setup…</p>}><AuthPage key="register" mode="register" /></Suspense>} />
-      <Route element={<BrowseLayout />}>
-        <Route path="/products" element={<ProductsPage />} />
+      <CartToast />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
         <Route
-          path="/products/:productId"
+          path="/sign-in"
           element={
-            <Suspense
-              fallback={
-                <p role="status" className="text-sm text-muted-foreground">
-                  Loading product…
-                </p>
-              }
-            >
-              <ProductDetailsPage />
+            <Suspense fallback={<p role="status">Loading sign in…</p>}>
+              <AuthPage key="login" mode="login" />
             </Suspense>
           }
         />
-        <Route path="/recent" element={<RecentFinds placement="page" />} />
         <Route
-          path="/services"
-          element={<PendingShopperPage title="Find services" />}
-        />
-        <Route
-          path="/errands"
-          element={<PendingShopperPage title="Hire a tasker" />}
-        />
-      </Route>
-      <Route element={<ShopperFlowLayout section="Sell on Chiro" />}>
-        <Route
-          path="/sell"
-          element={<PendingShopperPage title="Sell on Chiro" />}
-        />
-      </Route>
-      <Route element={<ShopperFlowLayout />}>
-        <Route path="/wishlist" element={<Suspense fallback={<p role="status">Loading wishlist…</p>}><WishlistPage standalone /></Suspense>} />
-        <Route path="/account/*" element={<Suspense fallback={<p role="status">Loading account…</p>}><AccountPage /></Suspense>} />
-        <Route path="/checkout" element={
-          <Suspense fallback={<p role="status">Loading checkout…</p>}>
-            <CheckoutPage />
-          </Suspense>
-        } />
-
-        <Route
-          path="/cart"
+          path="/sign-up"
           element={
-            <Suspense
-              fallback={
-                <p role="status" className="text-sm text-muted-foreground">
-                  Loading cart…
-                </p>
-              }
-            >
-              <CartPage />
+            <Suspense fallback={<p role="status">Loading account setup…</p>}>
+              <AuthPage key="register" mode="register" />
             </Suspense>
           }
         />
-        {pendingRoutes.map(({ path, title }) => (
+        <Route element={<BrowseLayout />}>
+          <Route path="/products" element={<ProductsPage />} />
           <Route
-            key={path}
-            path={path}
-            element={<PendingShopperPage title={title} />}
+            path="/products/:productId"
+            element={
+              <Suspense
+                fallback={
+                  <p role="status" className="text-sm text-muted-foreground">
+                    Loading product…
+                  </p>
+                }
+              >
+                <ProductDetailsPage />
+              </Suspense>
+            }
           />
-        ))}
-      </Route>
-      <Route
-        path="*"
-        element={
-          <main className="flex min-h-dvh flex-col items-center justify-center p-6 text-center">
-            <h1 className="text-4xl font-bold tracking-tight">
-              Page not found
-            </h1>
-            <Link
-              to="/"
-              className="mt-4 font-semibold underline underline-offset-4"
-            >
-              Back to Chiro
-            </Link>
-          </main>
-        }
-      />
-    </Routes>
+          <Route path="/recent" element={<RecentFinds placement="page" />} />
+          <Route
+            path="/services"
+            element={<PendingShopperPage title="Find services" />}
+          />
+          <Route
+            path="/errands"
+            element={<PendingShopperPage title="Hire a tasker" />}
+          />
+        </Route>
+        <Route element={<ShopperFlowLayout section="Sell on Chiro" />}>
+          <Route
+            path="/sell"
+            element={<PendingShopperPage title="Sell on Chiro" />}
+          />
+        </Route>
+        <Route element={<ShopperFlowLayout />}>
+          <Route
+            path="/wishlist"
+            element={
+              <Suspense fallback={<p role="status">Loading wishlist…</p>}>
+                <WishlistPage standalone />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/account/*"
+            element={
+              <Suspense fallback={<p role="status">Loading account…</p>}>
+                <AccountPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <Suspense fallback={<p role="status">Loading checkout…</p>}>
+                <CheckoutPage />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/cart"
+            element={
+              <Suspense
+                fallback={
+                  <p role="status" className="text-sm text-muted-foreground">
+                    Loading cart…
+                  </p>
+                }
+              >
+                <CartPage />
+              </Suspense>
+            }
+          />
+          {pendingRoutes.map(({ path, title }) => (
+            <Route
+              key={path}
+              path={path}
+              element={<PendingShopperPage title={title} />}
+            />
+          ))}
+        </Route>
+        <Route
+          path="*"
+          element={
+            <main className="flex min-h-dvh flex-col items-center justify-center p-6 text-center">
+              <h1 className="text-4xl font-bold tracking-tight">
+                Page not found
+              </h1>
+              <Link
+                to="/"
+                className="mt-4 font-semibold underline underline-offset-4"
+              >
+                Back to Chiro
+              </Link>
+            </main>
+          }
+        />
+      </Routes>
     </>
   );
 }

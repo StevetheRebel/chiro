@@ -5,23 +5,31 @@ import { cn } from "@/lib/utils";
 
 export function CartNavigationLink({ className }: { className?: string }) {
   const quantity = useCart().reduce((total, item) => total + item.quantity, 0);
-  const label = quantity === 0 ? "Cart" : "Cart, " + quantity + (quantity === 1 ? " item" : " items");
+  const label =
+    quantity === 0
+      ? "Cart"
+      : "Cart, " + quantity + (quantity === 1 ? " item" : " items");
 
   return (
     <Link
       to="/cart"
       aria-label={label}
-      className={cn("inline-flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-md px-2 font-semibold hover:bg-accent", className)}
+      className={cn(
+        "inline-flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-md px-2 font-semibold hover:bg-accent",
+        className,
+      )}
     >
       <span className="relative grid w-6 shrink-0 place-items-center">
         <ShoppingCart aria-hidden="true" className="size-5" />
         {quantity > 0 && (
-          <span aria-hidden="true" className="pointer-events-none absolute -top-1.5 -right-1.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-clay px-0.5 text-[10px] leading-none font-bold text-white ring-2 ring-card tabular-nums">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-1.5 -right-1.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-clay px-0.5 text-[10px] leading-none font-bold text-white ring-2 ring-card tabular-nums"
+          >
             {quantity > 99 ? "99+" : quantity}
           </span>
         )}
       </span>
-      <span className="hidden sm:inline">Cart</span>
     </Link>
   );
 }

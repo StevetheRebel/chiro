@@ -1,4 +1,6 @@
-/** Keep profile photos small enough for the existing JSON profile endpoint. */
+import { uploadMedia } from "@/features/shopper/media";
+
+/** Prepare a small, metadata-free JPEG for local preview and upload. */
 export async function prepareProfilePhoto(file: File): Promise<string> {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     throw new Error("Choose a JPG, PNG or WebP image.");
@@ -25,4 +27,10 @@ export async function prepareProfilePhoto(file: File): Promise<string> {
   } finally {
     bitmap.close();
   }
+}
+
+export async function uploadProfilePhoto(previewUrl: string) {
+  if (!previewUrl.startsWith("data:image/jpeg;base64,")) throw new Error("Choose your profile photo again.");
+  const bytes = Uint8Array.from(atob(previewUrl.split(",")[1]), (character) => character.charCodeAt(0));
+  return uploadMedia(new Blob([bytes], { type: "image/jpeg" }), "profile");
 }

@@ -40,12 +40,17 @@ Keep the homepage available as the entry point for catalogue checks. Track PR re
 ### 6. My account (`/account`) · UI and profile API built
 
 - **Built** · Shared desktop account sidebar and a full mobile menu that opens each section as a separate screen with a back link. Overview summaries, optional profile photo, contact editing, address book and recently viewed section. My orders reads GET /checkout with compact mobile rows, Ongoing / Delivered and Cancelled groups, five-order pagination and vendor item/delivery details. Development preview uses labelled sample orders. Wishlist is connected across shopper surfaces using browser storage; password changes remain pending.
-- **Next dependency** · Apply the User.phone and User.photoUrl migrations and verify profile and order reads against the shared API. Connect address management to user-owned backend records. The current order API returns all checkouts; add server pagination when history grows.
+- **Next dependency** · Apply the phone, photo and media-assets migrations and configure the API Cloudinary credentials. Verify live profile uploads and order reads against the shared API. Connect address management to user-owned backend records. The current order API returns all checkouts; add server pagination when history grows.
 
 ### 7. Wishlist (`/wishlist`, `/account/wishlist`) · Browser-backed flow built
 
 - **Built** · Shared save/remove hearts on product cards and product details. Account and header counts update with the same state. Wishlist rows reuse product photos and cart buttons; include empty, unavailable and out-of-stock states and eight-item pagination. Keep guest and account lists separate and synchronize open tabs.
 - **Next dependency** · Add authenticated wishlist read/save/remove endpoints and connect real catalogue IDs for cross-device persistence. Current saved IDs live in this browser only.
+
+### 8. Cloudinary media · Integration built, live setup pending
+
+- **Built** · Authenticated multipart uploads with owner/purpose metadata, profile-photo upload on Save, image/video limits, provider-failure handling and cleanup after failed media storage. Shared frontend upload helper is available to product and store editors. Seven backend tests and the browser upload/retry flow passed with provider/database mocks; real JWT authentication is exercised by the HTTP test.
+- **Next dependency** · Set the three Cloudinary values in the backend environment, apply the media-assets migration and verify a real profile upload. Product galleries still need the agreed multiple-media attachment contract. Follow [the media setup guide](../../api/docs/media.md).
 
 ### What can move next when its dependency is confirmed
 

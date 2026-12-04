@@ -36,16 +36,18 @@ export function updateSessionUser(user: AuthUser) {
 
 export async function apiRequest<T>(path: string, body?: object, signal?: AbortSignal, method?: "PATCH"): Promise<T> {
   const base = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+  const multipart = body instanceof FormData;
+  const timeout = multipart ? 125000 : 15000;
   let response: Response;
   try {
     response = await fetch(base + "/" + path, {
       method: method ?? (body ? "POST" : "GET"),
       headers: {
-        ...(body ? { "Content-Type": "application/json" } : {}),
+        ...(body && !multipart ? { "Content-Type": "application/json" } : {}),
         ...(session ? { Authorization: "Bearer " + session.accessToken } : {}),
       },
-      body: body ? JSON.stringify(body) : undefined,
-      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
+      body: multipart ? body : body ? JSON.stringify(body) : undefined,
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeout)]) : AbortSignal.timeout(timeout),
     });
   } catch (error) {
     if (signal?.aborted) throw error;

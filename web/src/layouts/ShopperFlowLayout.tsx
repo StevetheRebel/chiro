@@ -24,7 +24,12 @@ export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
         >
           Skip to content
         </a>
-        <div className={"mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-4 px-4 sm:px-6 " + (isAccount ? "max-w-7xl" : "max-w-5xl")}>
+        <div
+          className={
+            "mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-4 px-4 sm:px-6 " +
+            (isAccount ? "max-w-7xl" : "max-w-5xl")
+          }
+        >
           <div className="flex min-w-0 flex-wrap items-center gap-x-3">
             <ChiroHomeLink />
             {section && (
@@ -34,10 +39,24 @@ export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
             )}
           </div>
           {(isCart || isCheckout || isAccount || isWishlist) && (
-            <nav aria-label={isCheckout ? "Checkout navigation" : isAccount ? "Account navigation" : isWishlist ? "Shopping navigation" : "Cart navigation"} className="flex items-center gap-1 sm:gap-3">
-              <Link to={isCheckout ? "/cart" : "/products"} className="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-accent">
+            <nav
+              aria-label={
+                isCheckout
+                  ? "Checkout navigation"
+                  : isAccount
+                    ? "Account navigation"
+                    : isWishlist
+                      ? "Shopping navigation"
+                      : "Cart navigation"
+              }
+              className="flex items-center gap-1 sm:gap-3"
+            >
+              {/* <Link
+                to={isCheckout ? "/cart" : "/products"}
+                className="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-accent"
+              >
                 {isCheckout ? "Edit cart" : "Shop products"}
-              </Link>
+              </Link> */}
               <WishlistNavigationLink />
               <CartNavigationLink className="text-sm" />
               <AccountNavigation />
@@ -61,11 +80,16 @@ export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
       <main
         id="main-content"
         tabIndex={-1}
-        className={"mx-auto px-4 py-6 sm:px-6 sm:py-10 " + (isAccount ? "max-w-7xl" : "max-w-5xl")}
+        className={
+          "mx-auto px-4 py-6 sm:px-6 sm:py-10 " +
+          (isAccount ? "max-w-7xl" : "max-w-5xl")
+        }
       >
         <Outlet />
       </main>
-      {(isCart || isCheckout || isAccount || isWishlist) && <MarketplaceFooter />}
+      {(isCart || isCheckout || isAccount || isWishlist) && (
+        <MarketplaceFooter />
+      )}
     </>
   );
 }

@@ -92,7 +92,10 @@ export function MarketplaceFooter() {
                   {links.map(({ label, to }) => (
                     <li key={label}>
                       {to.startsWith("#") ? (
-                        <a href={isHome ? to : `/${to}`} className={footerLinkClass}>
+                        <a
+                          href={isHome ? to : `/${to}`}
+                          className={footerLinkClass}
+                        >
                           {label}
                         </a>
                       ) : (
