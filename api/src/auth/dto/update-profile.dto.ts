@@ -5,7 +5,7 @@ export class UpdateProfileDto {
   @IsOptional()
   @IsString()
   @MaxLength(90000)
-  @Matches(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/)
+  // Ownership is checked against uploaded media in the profile service.
   photoUrl?: string | null;
 
   @Trim()

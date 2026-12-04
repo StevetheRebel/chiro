@@ -5,10 +5,12 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { getJwtSecret } from './jwt-secret';
 import { JwtStrategy } from './jwt.strategy';
+import { MediaModule } from '../media/media.module';
 
 @Module({
   imports: [
     PassportModule,
+    MediaModule,
     JwtModule.registerAsync({
       useFactory: () => ({
         secret: getJwtSecret(),
