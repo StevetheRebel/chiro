@@ -129,3 +129,16 @@ Chiro is a five-person capstone team covering project coordination, frontend dev
 ## Acknowledgements
 
 Built as a team capstone for the PLP Full Stack Software Engineering programme.
+
+## Portal previews
+
+The admin, vendor and tasker previews are now included in this repository. Use the normal frontend setup above; the original ZIP-copy instructions no longer apply.
+
+| Workspace | Local routes |
+| --- | --- |
+| Admin | `/admin` |
+| Vendor | `/vendor`, `/vendor/products`, `/vendor/insights` |
+| Tasker | `/tasker`, `/tasker/tasks`, `/tasker/history` |
+| Rider compatibility routes | `/rider`, `/rider/tasks`, `/rider/history` |
+
+The vendor preview includes catalogue/stock controls and sample product performance insights. Taskers can accept a task, confirm pickup and mark it delivered; the demo permits one active task at a time. Task progress and delivery history use browser localStorage. These screens use the existing Chiro logo and public assets. Live task assignment, orders, earnings, stock and analytics still require API integration. See [the portal handoff reference](docs/portals-handoff.md) for the original team notes.

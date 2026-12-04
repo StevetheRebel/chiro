@@ -29,7 +29,8 @@ function getReducedMotion() {
 }
 
 function getCardStep(track: HTMLUListElement) {
-  const [first, second] = track.children;
+  const first = track.children.item(0);
+  const second = track.children.item(1);
   return first && second
     ? second.getBoundingClientRect().left - first.getBoundingClientRect().left
     : 0;

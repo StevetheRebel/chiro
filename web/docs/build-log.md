@@ -4,6 +4,13 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-05 · Full handoff and main integration
+
+- **Scope** Commit the outstanding Cloudinary backend, profile upload helper, shopper refinements, root project guide and previously local brand/design assets. Keep the real API environment file ignored. Store backend and frontend work in separate commits for review.
+- **Merge** Bring origin/main into branch/frontend-a. Resolve README, API environment example and app-router conflicts by retaining the shopper routes alongside admin/vendor/tasker portals, both Cloudinary and admin-seed settings, and the root guide with archived portal handoff notes. Keep binary export attributes so PDF assets retain their original bytes across platforms.
+- **Deployment** Database migrations and Cloudinary credentials remain environment setup steps. No migrations or real Cloudinary uploads were performed during the handoff.
+- **Verification** Regenerated the Prisma client after merging. The combined frontend build, API build and seven media tests passed. Both lint commands passed; the imported PortalLayout and PortalShell report existing Date-during-render warnings. Browser smoke checks passed for shopper screens and all imported admin/vendor/tasker/rider routes without script errors.
+
 ### 2026-12-05 · Cloudinary media integration
 
 - **Architecture** Add authenticated multipart POST /media/upload backed by the Cloudinary Node SDK. Credentials live only in the API environment. Uploads are unavailable with an actionable 503 when credentials are missing. Setup and endpoint contract: [API media guide](../../api/docs/media.md).

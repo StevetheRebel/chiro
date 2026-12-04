@@ -14,6 +14,7 @@ const checkoutInclude = {
     orderBy: { id: 'asc' as const },
     include: {
       vendor: { select: { id: true, businessName: true } },
+            rider: { select: { id: true, name: true } },
       items: true,
     },
   },
