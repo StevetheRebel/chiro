@@ -37,14 +37,24 @@ Keep the homepage available as the entry point for catalogue checks. Track PR re
 - **Built** · Select a default saved address, choose another or add a new one. Collect delivery details and review items grouped by shop. Validate required inputs, preserve the cart and offer Edit cart.
 - **Next dependency** · Connect sign-in, live catalogue and size-aware cart lines before enabling Place order. Account setup should save the first delivery address, and account settings should manage additional addresses using the same user-owned address API. Confirm delivery fees, optional instructions and payment options, then build confirmation and order tracking using the API order reference.
 
+### 6. My account (`/account`) · UI and profile API built
+
+- **Built** · Shared desktop account sidebar and a full mobile menu that opens each section as a separate screen with a back link. Overview summaries, optional profile photo, contact editing, address book and recently viewed section. My orders reads GET /checkout with compact mobile rows, Ongoing / Delivered and Cancelled groups, five-order pagination and vendor item/delivery details. Development preview uses labelled sample orders. Wishlist is connected across shopper surfaces using browser storage; password changes remain pending.
+- **Next dependency** · Apply the User.phone and User.photoUrl migrations and verify profile and order reads against the shared API. Connect address management to user-owned backend records. The current order API returns all checkouts; add server pagination when history grows.
+
+### 7. Wishlist (`/wishlist`, `/account/wishlist`) · Browser-backed flow built
+
+- **Built** · Shared save/remove hearts on product cards and product details. Account and header counts update with the same state. Wishlist rows reuse product photos and cart buttons; include empty, unavailable and out-of-stock states and eight-item pagination. Keep guest and account lists separate and synchronize open tabs.
+- **Next dependency** · Add authenticated wishlist read/save/remove endpoints and connect real catalogue IDs for cross-device persistence. Current saved IDs live in this browser only.
+
 ### What can move next when its dependency is confirmed
 
 | Work | What is verified today | What makes it ready to pick up |
 | --- | --- | --- |
 | Live catalogue and nearby discovery | The listing uses local fixtures. The plan calls for manual area choice and nearby-first results around 3 km. | Backend A provides a reachable listing and detail endpoint, example results, and a location contract. Then connect the APIs and test one result around 2 km and another around 4 km. Device location still needs the manual fallback. |
-| Sign in (`/sign-in`) | The frontend route is a placeholder. The API has register, login, and current-user handlers. | Verify login and current-user responses in the shared dev environment. Then wire the sign-in screen, session, and return path. |
+| Sign in and account creation | Split-layout forms call login and register, save a tab session, and preserve return paths. Browser checks used intercepted API responses. | Verify against the shared live API and connect neighbourhood and user-owned addresses through profile setup. |
 | Live cart (`/cart`) | The frontend has a browser-persisted preview. The merged API has cart read, add, update, and remove handlers for whole-product quantities. | Confirm live catalogue IDs, size-aware cart lines, and sign-in with the cart owner. Then connect mutations and check that stock conflicts leave the cart editable. |
-| Checkout → order tracking → order history | The Checkout API is merged. Order history is a frontend placeholder. | Verify the checkout response and order reference in shared dev once the live cart is wired. Build Checkout, then order detail and tracking, then order history. |
+| Checkout → order tracking → order history | The Checkout API is merged. The account orders UI calls GET /checkout and shows status filters, pagination and vendor order details. Browser verification uses intercepted responses. | Verify live history after the cart and checkout are wired to real product IDs. Tracking and checkout confirmation remain separate work. |
 | Public shop, registration, account, vendor, admin, and rider pages | These are recorded in the acceptance checks below. Implementation of separate teammate screens is unverified in this checkout. | Confirm the relevant route or handoff before assigning page-level build dates. |
 
 Put one current page, its acceptance check, and any confirmed blocker in the existing GitHub issue. Record **UI verified with samples** or **verified with the API**, whichever was actually tested. Update the next step when its dependency is confirmed.

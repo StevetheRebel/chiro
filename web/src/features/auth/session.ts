@@ -1,0 +1,76 @@
+import { useSyncExternalStore } from "react";
+
+export type AuthUser = { id: number; name: string; email: string; role: string };
+type Session = { accessToken: string; user: AuthUser };
+const key = "chiro.session.v1";
+const subscribers = new Set<() => void>();
+
+function readSession(): Session | null {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(key) ?? "null");
+    return value && typeof value.accessToken === "string" &&
+      typeof value.user?.id === "number" && typeof value.user.name === "string" &&
+      typeof value.user.email === "string" && typeof value.user.role === "string" ? value : null;
+  } catch { return null; }
+}
+let session = readSession();
+export function useSession() {
+  return useSyncExternalStore((listener) => {
+    subscribers.add(listener);
+    return () => { subscribers.delete(listener); };
+  }, () => session, () => null);
+}
+function setSession(next: Session | null) {
+  session = next;
+  try {
+    if (next) sessionStorage.setItem(key, JSON.stringify(next));
+    else sessionStorage.removeItem(key);
+  } catch { /* The session remains usable for this visit. */ }
+  subscribers.forEach((listener) => listener());
+}
+export function signOut() { setSession(null); }
+export function getSessionUserId() { return session?.user.id; }
+export function updateSessionUser(user: AuthUser) {
+  if (session && session.user.id === user.id) setSession({ ...session, user });
+}
+
+export async function apiRequest<T>(path: string, body?: object, signal?: AbortSignal, method?: "PATCH"): Promise<T> {
+  const base = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+  let response: Response;
+  try {
+    response = await fetch(base + "/" + path, {
+      method: method ?? (body ? "POST" : "GET"),
+      headers: {
+        ...(body ? { "Content-Type": "application/json" } : {}),
+        ...(session ? { Authorization: "Bearer " + session.accessToken } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
+    });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw new Error("We couldn’t reach Chiro. Please try again.");
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    if (response.status === 401 && path !== "auth/login" && path !== "auth/register") {
+      signOut();
+      throw new Error("Please sign in again to continue.");
+    }
+    const message = data?.message;
+    throw new Error(typeof message === "string" ? message : Array.isArray(message) ? message.join(" ") : "Something went wrong. Please try again.");
+  }
+  return data as T;
+}
+export function authRequest<T>(path: string, body?: object, signal?: AbortSignal, method?: "PATCH") {
+  return apiRequest<T>("auth/" + path, body, signal, method);
+}
+export async function authenticate(mode: "login" | "register", body: object) {
+  const result = await authRequest<Session>(mode, body);
+  if (!result?.accessToken || !result.user?.id) throw new Error("We couldn’t sign you in. Please try again.");
+  setSession(result);
+}
+export function safeReturnPath(path: string | null) {
+  return path?.startsWith("/") && !path.startsWith("//") && !path.includes("\\") &&
+    !/^\/(sign-in|sign-up|sign-out)([/?#]|$)/.test(path) ? path : "/products";
+}

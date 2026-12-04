@@ -1,3 +1,5 @@
+import { getSessionUserId } from "@/features/auth/session";
+
 export type DeliveryAddress = {
   id: string;
   label: string;
@@ -8,11 +10,15 @@ export type DeliveryAddress = {
   isDefault: boolean;
 };
 
-const addressKey = "chiro.preview-addresses.v1";
+function addressKey(preview = false) {
+  if (preview) return "chiro.preview-addresses.design";
+  const userId = getSessionUserId();
+  return userId === undefined ? "chiro.preview-addresses.v1" : "chiro.preview-addresses.user." + userId;
+}
 
-export function readDeliveryAddresses(): DeliveryAddress[] {
+export function readDeliveryAddresses(preview = false): DeliveryAddress[] {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(addressKey) ?? "[]");
+    const raw: unknown = JSON.parse(localStorage.getItem(addressKey(preview)) ?? "[]");
     if (!Array.isArray(raw)) return [];
     return raw.filter((entry): entry is DeliveryAddress =>
       entry && typeof entry.id === "string" && typeof entry.label === "string" &&
@@ -25,9 +31,9 @@ export function readDeliveryAddresses(): DeliveryAddress[] {
   }
 }
 
-export function saveDeliveryAddresses(addresses: readonly DeliveryAddress[]) {
+export function saveDeliveryAddresses(addresses: readonly DeliveryAddress[], preview = false) {
   try {
-    localStorage.setItem(addressKey, JSON.stringify(addresses));
+    localStorage.setItem(addressKey(preview), JSON.stringify(addresses));
     return true;
   } catch {
     return false;

@@ -11,6 +11,7 @@ import type { Role } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
 import { assertActive } from './access-rules';
 import { LoginDto } from './dto/login.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 import { RegisterDto } from './dto/register.dto';
 
 // How much work each password hash takes. 10 is the usual choice.
@@ -24,11 +25,13 @@ export class AuthService {
   ) {}
 
   async register(dto: RegisterDto) {
-    const location = await this.prisma.location.findUnique({
-      where: { id: dto.locationId },
-    });
-    if (!location) {
-      throw new NotFoundException('Location not found');
+    if (dto.locationId !== undefined) {
+      const location = await this.prisma.location.findUnique({
+        where: { id: dto.locationId },
+      });
+      if (!location) {
+        throw new NotFoundException('Location not found');
+      }
     }
     try {
       // No role is set, so the database default applies: CONSUMER.
@@ -67,6 +70,31 @@ export class AuthService {
     return this.session(user);
   }
 
+  async locations() {
+    const places = await this.prisma.location.findMany({
+      orderBy: { name: 'asc' },
+      include: { parent: { include: { parent: true } } },
+    });
+    return places.map((place) => ({
+      id: place.id,
+      name: place.name,
+      path: [place.parent?.parent?.name, place.parent?.name, place.name]
+        .filter((name) => name !== undefined),
+    }));
+  }
+
+  async updateProfile(userId: number, dto: UpdateProfileDto) {
+    if (dto.locationId !== undefined) {
+      const place = await this.prisma.location.findUnique({ where: { id: dto.locationId } });
+      if (!place) throw new NotFoundException('Location not found');
+    }
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { name: dto.name, phone: dto.phone || null, locationId: dto.locationId, photoUrl: dto.photoUrl },
+    });
+    return this.me(userId);
+  }
+
   async me(userId: number) {
     const user = await this.prisma.user.findUniqueOrThrow({
       where: { id: userId },
@@ -81,6 +109,8 @@ export class AuthService {
       id: user.id,
       name: user.name,
       email: user.email,
+      phone: user.phone,
+      photoUrl: user.photoUrl,
       role: user.role,
       location: place && {
         id: place.id,

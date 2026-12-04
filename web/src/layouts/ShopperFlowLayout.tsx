@@ -1,7 +1,9 @@
 import { Link, Outlet, useMatch } from "react-router";
+import { AccountNavigation } from "@/components/shared/AccountNavigation";
 import { CartNavigationLink } from "@/components/shared/CartNavigationLink";
 import { ChiroHomeLink } from "@/components/shared/ChiroHomeLink";
 import { MarketplaceFooter } from "@/pages/shopper/MarketplaceFooter";
+import { WishlistNavigationLink } from "@/components/shared/WishlistNavigationLink";
 
 type ShopperFlowLayoutProps = {
   section?: "Sell on Chiro";
@@ -10,6 +12,8 @@ type ShopperFlowLayoutProps = {
 export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
   const isCart = useMatch("/cart") !== null;
   const isCheckout = useMatch("/checkout") !== null;
+  const isAccount = useMatch("/account/*") !== null;
+  const isWishlist = useMatch("/wishlist") !== null;
 
   return (
     <>
@@ -20,7 +24,7 @@ export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
         >
           Skip to content
         </a>
-        <div className="mx-auto flex min-h-16 max-w-5xl flex-wrap items-center justify-between gap-x-4 px-4 sm:px-6">
+        <div className={"mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-4 px-4 sm:px-6 " + (isAccount ? "max-w-7xl" : "max-w-5xl")}>
           <div className="flex min-w-0 flex-wrap items-center gap-x-3">
             <ChiroHomeLink />
             {section && (
@@ -29,12 +33,14 @@ export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
               </span>
             )}
           </div>
-          {(isCart || isCheckout) && (
-            <nav aria-label={isCheckout ? "Checkout navigation" : "Cart navigation"} className="flex items-center gap-1 sm:gap-3">
+          {(isCart || isCheckout || isAccount || isWishlist) && (
+            <nav aria-label={isCheckout ? "Checkout navigation" : isAccount ? "Account navigation" : isWishlist ? "Shopping navigation" : "Cart navigation"} className="flex items-center gap-1 sm:gap-3">
               <Link to={isCheckout ? "/cart" : "/products"} className="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-accent">
                 {isCheckout ? "Edit cart" : "Shop products"}
               </Link>
+              <WishlistNavigationLink />
               <CartNavigationLink className="text-sm" />
+              <AccountNavigation />
             </nav>
           )}
           {section && (
@@ -55,11 +61,11 @@ export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto max-w-5xl px-4 py-10 sm:px-6"
+        className={"mx-auto px-4 py-6 sm:px-6 sm:py-10 " + (isAccount ? "max-w-7xl" : "max-w-5xl")}
       >
         <Outlet />
       </main>
-      {(isCart || isCheckout) && <MarketplaceFooter />}
+      {(isCart || isCheckout || isAccount || isWishlist) && <MarketplaceFooter />}
     </>
   );
 }

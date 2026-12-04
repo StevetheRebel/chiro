@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { ProductPhoto } from "@/components/shared/ProductPhoto";
 import { Button } from "@/components/ui/button";
 import { getCartLines, getCartQuantityLimit, useCart } from "@/features/shopper/cart";
+import { useSession } from "@/features/auth/session";
 import { readDeliveryAddresses, saveDeliveryAddresses } from "@/features/shopper/addresses";
 import { formatProductPrice } from "@/features/shopper/products";
 
@@ -11,6 +12,11 @@ const fieldClass = "mt-1.5 min-h-11 w-full rounded-lg border border-input bg-bac
 const sectionClass = "rounded-xl border bg-card p-4 sm:p-5";
 
 export default function CheckoutPage() {
+  const session = useSession();
+  return <CheckoutContent key={session?.user.id ?? "guest"} />;
+}
+
+function CheckoutContent() {
   const items = useCart();
   const lines = getCartLines(items);
   const [addresses, setAddresses] = useState(readDeliveryAddresses);
