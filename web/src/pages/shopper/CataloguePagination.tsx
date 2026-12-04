@@ -10,7 +10,14 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
-function CataloguePageLink({ page, params, onPageChange, direction, disabled = false, active = false }: {
+function CataloguePageLink({
+  page,
+  params,
+  onPageChange,
+  direction,
+  disabled = false,
+  active = false,
+}: {
   page: number;
   params: URLSearchParams;
   onPageChange: () => void;
@@ -37,47 +44,88 @@ function CataloguePageLink({ page, params, onPageChange, direction, disabled = f
     "aria-disabled": disabled || undefined,
     role: disabled ? "link" : undefined,
   };
-  const edgeClasses = "h-11 min-w-11 aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  const edgeClasses =
+    "h-11 min-w-11 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
-  if (direction === "previous") return <PaginationPrevious {...linkProps} className={edgeClasses} />;
-  if (direction === "next") return <PaginationNext {...linkProps} className={edgeClasses} />;
+  if (direction === "previous")
+    return <PaginationPrevious {...linkProps} className={edgeClasses} />;
+  if (direction === "next")
+    return <PaginationNext {...linkProps} className={edgeClasses} />;
   return (
-    <PaginationLink {...linkProps} aria-label={`Page ${page}`} isActive={active} size="touch-icon">
+    <PaginationLink
+      {...linkProps}
+      aria-label={`Page ${page}`}
+      isActive={active}
+      size="touch-icon"
+    >
       {page}
     </PaginationLink>
   );
 }
 
-export function CataloguePagination({ currentPage, totalPages, params, onPageChange }: {
+export function CataloguePagination({
+  currentPage,
+  totalPages,
+  params,
+  onPageChange,
+}: {
   currentPage: number;
   totalPages: number;
   params: URLSearchParams;
   onPageChange: () => void;
 }) {
-  const pageNumbers = totalPages <= 5
-    ? Array.from({ length: totalPages }, (_, index) => index + 1)
-    : [...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages])]
-        .filter((page) => page >= 1 && page <= totalPages)
-        .sort((a, b) => a - b);
+  const pageNumbers =
+    totalPages <= 5
+      ? Array.from({ length: totalPages }, (_, index) => index + 1)
+      : [
+          ...new Set([
+            1,
+            currentPage - 1,
+            currentPage,
+            currentPage + 1,
+            totalPages,
+          ]),
+        ]
+          .filter((page) => page >= 1 && page <= totalPages)
+          .sort((a, b) => a - b);
 
   return (
     <Pagination aria-label="Product pages" className="mt-6">
       <PaginationContent className="flex-wrap justify-center">
         <PaginationItem>
-          <CataloguePageLink page={currentPage - 1} params={params} onPageChange={onPageChange} direction="previous" disabled={currentPage === 1} />
+          <CataloguePageLink
+            page={currentPage - 1}
+            params={params}
+            onPageChange={onPageChange}
+            direction="previous"
+            disabled={currentPage === 1}
+          />
         </PaginationItem>
         {pageNumbers.map((page, index) => (
           <Fragment key={page}>
             {index > 0 && page - pageNumbers[index - 1] > 1 && (
-              <PaginationItem><PaginationEllipsis /></PaginationItem>
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
             )}
             <PaginationItem>
-              <CataloguePageLink page={page} params={params} onPageChange={onPageChange} active={page === currentPage} />
+              <CataloguePageLink
+                page={page}
+                params={params}
+                onPageChange={onPageChange}
+                active={page === currentPage}
+              />
             </PaginationItem>
           </Fragment>
         ))}
         <PaginationItem>
-          <CataloguePageLink page={currentPage + 1} params={params} onPageChange={onPageChange} direction="next" disabled={currentPage === totalPages} />
+          <CataloguePageLink
+            page={currentPage + 1}
+            params={params}
+            onPageChange={onPageChange}
+            direction="next"
+            disabled={currentPage === totalPages}
+          />
         </PaginationItem>
       </PaginationContent>
     </Pagination>

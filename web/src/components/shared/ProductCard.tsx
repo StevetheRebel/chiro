@@ -38,13 +38,19 @@ export function ProductCard({
   return (
     <article className="lift-on-hover group relative flex h-full flex-col rounded-lg border bg-card p-2 text-card-foreground shadow-md hover:border-input">
       <ProductPhoto image={image} className="aspect-5/4 w-full rounded-md" />
-      <WishlistButton product={product} tabIndex={actionTabIndex} className="absolute top-2 right-2" />
+      <WishlistButton
+        product={product}
+        tabIndex={actionTabIndex}
+        className="absolute top-2 right-2"
+      />
 
       <div className="flex flex-1 flex-col px-0.5 gap-0.5 pt-2">
         <Heading className="text-sm leading-snug font-bold sm:text-base line-clamp-1">
           <Link
             to={`/products/${encodeURIComponent(product.id)}`}
-            state={catalogueSearch === undefined ? undefined : { catalogueSearch }}
+            state={
+              catalogueSearch === undefined ? undefined : { catalogueSearch }
+            }
             tabIndex={actionTabIndex}
             className="hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2"
           >
@@ -99,7 +105,11 @@ export function ProductCard({
               </div>
             </div>
           </div>
-          <ProductCartButton product={product} onAddToCart={onAddToCart} tabIndex={actionTabIndex} />
+          <ProductCartButton
+            product={product}
+            onAddToCart={onAddToCart}
+            tabIndex={actionTabIndex}
+          />
         </div>
       </div>
     </article>

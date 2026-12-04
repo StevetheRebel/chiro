@@ -5,7 +5,8 @@ const prefix = "chiro.wishlist.v1.";
 const empty: readonly string[] = [];
 const snapshots = new Map<string, readonly string[]>();
 const listeners = new Set<() => void>();
-const storageKey = (userId?: number) => prefix + (userId === undefined ? "guest" : "user." + userId);
+const storageKey = (userId?: number) =>
+  prefix + (userId === undefined ? "guest" : "user." + userId);
 
 function snapshot(key: string): readonly string[] {
   const cached = snapshots.get(key);
@@ -13,15 +14,26 @@ function snapshot(key: string): readonly string[] {
   let ids = empty;
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-    if (Array.isArray(raw)) ids = [...new Set(raw.filter((id): id is string => typeof id === "string" && id.length > 0))];
-  } catch { /* Keep browsing available when storage is unavailable or corrupt. */ }
+    if (Array.isArray(raw))
+      ids = [
+        ...new Set(
+          raw.filter(
+            (id): id is string => typeof id === "string" && id.length > 0,
+          ),
+        ),
+      ];
+  } catch {
+    /* Keep browsing available when storage is unavailable or corrupt. */
+  }
   snapshots.set(key, ids);
   return ids;
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  return () => { listeners.delete(listener); };
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 export function useWishlist() {
@@ -34,18 +46,29 @@ export function useWishlist() {
 function save(ids: readonly string[], message: string) {
   const key = storageKey(getSessionUserId());
   let persisted = true;
-  try { localStorage.setItem(key, JSON.stringify(ids)); }
-  catch { persisted = false; }
+  try {
+    localStorage.setItem(key, JSON.stringify(ids));
+  } catch {
+    persisted = false;
+  }
   snapshots.set(key, ids);
   listeners.forEach((listener) => listener());
-  window.dispatchEvent(new CustomEvent("chiro:shopper-notification", {
-    detail: persisted ? message : message + ". Changes are saved for this visit only.",
-  }));
+  window.dispatchEvent(
+    new CustomEvent("chiro:shopper-notification", {
+      detail: persisted
+        ? message
+        : message + ". Changes are saved for this visit only.",
+    }),
+  );
 }
 
 export function removeWishlistItem(productId: string) {
   const ids = snapshot(storageKey(getSessionUserId()));
-  if (ids.includes(productId)) save(ids.filter((id) => id !== productId), "Product removed from wishlist");
+  if (ids.includes(productId))
+    save(
+      ids.filter((id) => id !== productId),
+      "Product removed from wishlist",
+    );
 }
 
 export function toggleWishlistItem(productId: string) {
@@ -57,7 +80,8 @@ export function toggleWishlistItem(productId: string) {
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (event) => {
     if (event.key === null || event.key.startsWith(prefix)) {
-      if (event.key === null) snapshots.clear(); else snapshots.delete(event.key);
+      if (event.key === null) snapshots.clear();
+      else snapshots.delete(event.key);
       listeners.forEach((listener) => listener());
     }
   });

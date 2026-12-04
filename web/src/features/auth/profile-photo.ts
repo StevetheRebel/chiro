@@ -5,7 +5,8 @@ export async function prepareProfilePhoto(file: File): Promise<string> {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     throw new Error("Choose a JPG, PNG or WebP image.");
   }
-  if (file.size > 5 * 1024 * 1024) throw new Error("Choose an image smaller than 5 MB.");
+  if (file.size > 5 * 1024 * 1024)
+    throw new Error("Choose an image smaller than 5 MB.");
   const bitmap = await createImageBitmap(file).catch(() => {
     throw new Error("This image could not be opened. Try another photo.");
   });
@@ -30,7 +31,10 @@ export async function prepareProfilePhoto(file: File): Promise<string> {
 }
 
 export async function uploadProfilePhoto(previewUrl: string) {
-  if (!previewUrl.startsWith("data:image/jpeg;base64,")) throw new Error("Choose your profile photo again.");
-  const bytes = Uint8Array.from(atob(previewUrl.split(",")[1]), (character) => character.charCodeAt(0));
+  if (!previewUrl.startsWith("data:image/jpeg;base64,"))
+    throw new Error("Choose your profile photo again.");
+  const bytes = Uint8Array.from(atob(previewUrl.split(",")[1]), (character) =>
+    character.charCodeAt(0),
+  );
   return uploadMedia(new Blob([bytes], { type: "image/jpeg" }), "profile");
 }

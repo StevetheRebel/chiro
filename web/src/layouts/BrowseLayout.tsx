@@ -53,7 +53,14 @@ export function BrowseLayout() {
           current={destination}
           className="pointer-events-auto border-b bg-card shadow-md"
           onSelect={() => setMenuOpen(false)}
-        ><Popover.Close asChild><WishlistNavigationLink showLabel className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden" /></Popover.Close></BrowseMenuPanel>
+        >
+          <Popover.Close asChild>
+            <WishlistNavigationLink
+              showLabel
+              className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden"
+            />
+          </Popover.Close>
+        </BrowseMenuPanel>
       </Popover.Root>
       <main
         id="main-content"

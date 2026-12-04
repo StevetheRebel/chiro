@@ -2,7 +2,10 @@ import { useId } from "react";
 import type { FormEvent } from "react";
 import { Search } from "lucide-react";
 import { useMatch, useNavigate, useSearchParams } from "react-router";
-import { shopperSearchLabels, type ShopperSearchDestination } from "@/features/browse/search";
+import {
+  shopperSearchLabels,
+  type ShopperSearchDestination,
+} from "@/features/browse/search";
 
 type ShopperSearchProps = {
   destination: ShopperSearchDestination;
@@ -27,7 +30,11 @@ export function ShopperSearch({
     const search = String(
       new FormData(event.currentTarget).get("q") ?? "",
     ).trim();
-    const next = new URLSearchParams(isProductListing && destination === "/products" ? searchParams : undefined);
+    const next = new URLSearchParams(
+      isProductListing && destination === "/products"
+        ? searchParams
+        : undefined,
+    );
     if (search) next.set("q", search);
     else next.delete("q");
     next.delete("page");

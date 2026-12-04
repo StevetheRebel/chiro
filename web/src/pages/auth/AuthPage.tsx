@@ -66,7 +66,9 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
           ? { name: name.trim(), email: email.trim().toLowerCase(), password }
           : { email: email.trim().toLowerCase(), password },
       );
-      navigate(registering && !params.has("returnTo") ? "/account" : returnTo, { replace: true });
+      navigate(registering && !params.has("returnTo") ? "/account" : returnTo, {
+        replace: true,
+      });
     } catch (error) {
       setError(
         error instanceof Error ? error.message : "We couldn’t sign you in.",
@@ -157,11 +159,23 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
           ) : (
             <>
               {registering ? (
-                <h2 id="auth-form-title" className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">Create your Chiro account</h2>
+                <h2
+                  id="auth-form-title"
+                  className="font-heading text-2xl font-bold tracking-tight sm:text-3xl"
+                >
+                  Create your Chiro account
+                </h2>
               ) : (
                 <div className="text-center">
-                  <p className="text-sm font-medium text-muted-foreground sm:text-base">Welcome back</p>
-                  <h2 id="auth-form-title" className="mt-1 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Sign in</h2>
+                  <p className="text-sm font-medium text-muted-foreground sm:text-base">
+                    Welcome back
+                  </p>
+                  <h2
+                    id="auth-form-title"
+                    className="mt-1 font-heading text-3xl font-bold tracking-tight sm:text-4xl"
+                  >
+                    Sign in
+                  </h2>
                 </div>
               )}
               {registering ? (

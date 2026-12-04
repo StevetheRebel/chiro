@@ -3,10 +3,17 @@ import { Search, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
-import { shopperSearchLabels, type ShopperSearchDestination } from "@/features/browse/search";
+import {
+  shopperSearchLabels,
+  type ShopperSearchDestination,
+} from "@/features/browse/search";
 import { ShopperSearch } from "./ShopperSearch";
 
-export function MobileShopperSearch({ destination = "/products" }: { destination?: ShopperSearchDestination }) {
+export function MobileShopperSearch({
+  destination = "/products",
+}: {
+  destination?: ShopperSearchDestination;
+}) {
   const [open, setOpen] = useState(false);
   const label = shopperSearchLabels[destination];
 

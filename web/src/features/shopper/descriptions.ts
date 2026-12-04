@@ -4,7 +4,9 @@ type ProductDescriptionContent = {
   details: readonly { label: string; value: string }[];
 };
 
-export const sampleDescriptions: Readonly<Record<string, ProductDescriptionContent>> = {
+export const sampleDescriptions: Readonly<
+  Record<string, ProductDescriptionContent>
+> = {
   "seasonal-fruit-basket": {
     overview: [
       "A mixed basket of seasonal fruit from Market Greens, put together for everyday snacking, lunchboxes or sharing at home. The assortment can change as different fruit comes into season.",
@@ -16,7 +18,11 @@ export const sampleDescriptions: Readonly<Record<string, ProductDescriptionConte
     ],
     details: [
       { label: "Contents", value: "Mixed seasonal fruit" },
-      { label: "Storage", value: "Store uncut fruit according to ripeness. Refrigerate cut fruit." },
+      {
+        label: "Storage",
+        value:
+          "Store uncut fruit according to ripeness. Refrigerate cut fruit.",
+      },
     ],
   },
   "loose-rice": {
@@ -48,7 +54,10 @@ export const sampleDescriptions: Readonly<Record<string, ProductDescriptionConte
     details: [
       { label: "Product type", value: "White rice" },
       { label: "Packaging", value: "Sealed bag" },
-      { label: "Storage", value: "Keep in a cool, dry cupboard. Close securely after opening." },
+      {
+        label: "Storage",
+        value: "Keep in a cool, dry cupboard. Close securely after opening.",
+      },
     ],
   },
   "drinking-water-by-the-litre": {
@@ -75,7 +84,10 @@ export const sampleDescriptions: Readonly<Record<string, ProductDescriptionConte
     details: [
       { label: "Product type", value: "Bottled drinking water" },
       { label: "Packaging", value: "Sealed bottles, sold in packs" },
-      { label: "Storage", value: "Store in a cool place away from direct sunlight." },
+      {
+        label: "Storage",
+        value: "Store in a cool place away from direct sunlight.",
+      },
     ],
   },
   "countertop-blender": {

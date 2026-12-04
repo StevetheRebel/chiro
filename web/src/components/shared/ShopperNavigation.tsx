@@ -103,7 +103,12 @@ export function ShopperNavigation() {
                 </Popover.Close>
               ))}
             </nav>
-            <Popover.Close asChild><WishlistNavigationLink showLabel className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden" /></Popover.Close>
+            <Popover.Close asChild>
+              <WishlistNavigationLink
+                showLabel
+                className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden"
+              />
+            </Popover.Close>
           </BrowseMenuPanel>
         </Popover.Root>
 

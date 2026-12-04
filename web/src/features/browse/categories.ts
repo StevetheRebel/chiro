@@ -9,14 +9,23 @@ export type BrowseItem = {
   description?: string;
   image?: BrowseImage;
 };
-export type BrowseCategory = BrowseItem & { subcategories: readonly BrowseItem[] };
+export type BrowseCategory = BrowseItem & {
+  subcategories: readonly BrowseItem[];
+};
 
-export const browseCategories: Record<BrowseDestination, readonly BrowseCategory[]> = {
+export const browseCategories: Record<
+  BrowseDestination,
+  readonly BrowseCategory[]
+> = {
   "/products": fixture.products,
   "/services": fixture.services,
 };
 
-export function cataloguePath(destination: BrowseDestination, category: string, subcategory?: string) {
+export function cataloguePath(
+  destination: BrowseDestination,
+  category: string,
+  subcategory?: string,
+) {
   const filters = new URLSearchParams({ category });
   if (subcategory) filters.set("subcategory", subcategory);
   return { pathname: destination, search: `?${filters}` };

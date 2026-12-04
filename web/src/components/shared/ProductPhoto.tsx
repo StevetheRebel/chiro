@@ -2,7 +2,12 @@ import { ImageOff } from "lucide-react";
 import type { ProductSummary } from "@/features/shopper/products";
 import { cn } from "@/lib/utils";
 
-export function ProductPhoto({ image, label, className, eager = false }: {
+export function ProductPhoto({
+  image,
+  label,
+  className,
+  eager = false,
+}: {
   image: ProductSummary["image"];
   label?: string;
   className?: string;
@@ -30,7 +35,10 @@ export function ProductPhoto({ image, label, className, eager = false }: {
           src={image.url}
           alt={label ?? ""}
           loading={eager ? "eager" : "lazy"}
-          className={cn("h-full w-full", image.fit === "contain" ? "object-contain" : "object-cover")}
+          className={cn(
+            "h-full w-full",
+            image.fit === "contain" ? "object-contain" : "object-cover",
+          )}
         />
       ) : (
         <div className="absolute inset-0 grid place-content-center justify-items-center gap-2 text-muted-foreground">

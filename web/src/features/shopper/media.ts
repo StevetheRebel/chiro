@@ -14,14 +14,26 @@ export type UploadedMedia = {
 };
 
 /** Upload through Chiro; Cloudinary credentials never enter the frontend. */
-export async function uploadMedia(file: Blob, purpose: MediaPurpose, signal?: AbortSignal) {
+export async function uploadMedia(
+  file: Blob,
+  purpose: MediaPurpose,
+  signal?: AbortSignal,
+) {
   const video = ["video/mp4", "video/webm"].includes(file.type);
   const image = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
   if (!image && !(video && purpose === "product")) {
-    throw new Error(purpose === "product" ? "Choose JPG, PNG, WebP, MP4 or WebM." : "Choose a JPG, PNG or WebP image.");
+    throw new Error(
+      purpose === "product"
+        ? "Choose JPG, PNG, WebP, MP4 or WebM."
+        : "Choose a JPG, PNG or WebP image.",
+    );
   }
   if (file.size > (video ? 20 : 5) * 1024 * 1024) {
-    throw new Error(video ? "Videos must be 20 MB or smaller." : "Images must be 5 MB or smaller.");
+    throw new Error(
+      video
+        ? "Videos must be 20 MB or smaller."
+        : "Images must be 5 MB or smaller.",
+    );
   }
   const data = new FormData();
   data.append("purpose", purpose);

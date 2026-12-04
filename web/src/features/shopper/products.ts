@@ -9,7 +9,13 @@ type ProductImage = {
 
 export type ProductMedia =
   | { kind: "image"; image: ProductImage; label?: string }
-  | { kind: "video"; url: string; poster?: string; label?: string; captions?: { url: string; language: string; label: string } };
+  | {
+      kind: "video";
+      url: string;
+      poster?: string;
+      label?: string;
+      captions?: { url: string; language: string; label: string };
+    };
 
 export type ProductSummary = {
   id: string;
@@ -111,7 +117,8 @@ export const sampleProducts: readonly SampleProduct[] = [
   {
     id: "countertop-blender",
     name: "Countertop blender",
-    description: "A countertop blender with a clear blending jar, a second jar and a dial for speed control. The gallery includes close-up photos and a short product preview.",
+    description:
+      "A countertop blender with a clear blending jar, a second jar and a dial for speed control. The gallery includes close-up photos and a short product preview.",
     vendor: "Town Appliances",
     locality: "Nakuru CBD",
     price: 4800,
@@ -127,18 +134,50 @@ export const sampleProducts: readonly SampleProduct[] = [
     subcategory: "home-appliances",
     image: { url: "/category-blender.webp", fit: "contain" },
     media: [
-      { kind: "image", image: { url: "/category-blender.webp", fit: "contain" }, label: "Countertop blender and both jars" },
-      { kind: "image", image: { url: "/sample-inventory/blender-jar.webp", fit: "contain" }, label: "Blending jar and lid" },
-      { kind: "image", image: { url: "/sample-inventory/blender-controls.webp", fit: "contain" }, label: "Speed dial and control buttons" },
-      { kind: "image", image: { url: "/sample-inventory/blender-accessory.webp", fit: "contain" }, label: "Second blending jar" },
-      { kind: "image", image: { url: "/sample-inventory/blender-base.webp", fit: "contain" }, label: "Blender motor base" },
-      { kind: "video", url: "/sample-inventory/blender-preview.mp4", poster: "/category-blender.webp", label: "Silent countertop blender preview" },
+      {
+        kind: "image",
+        image: { url: "/category-blender.webp", fit: "contain" },
+        label: "Countertop blender and both jars",
+      },
+      {
+        kind: "image",
+        image: { url: "/sample-inventory/blender-jar.webp", fit: "contain" },
+        label: "Blending jar and lid",
+      },
+      {
+        kind: "image",
+        image: {
+          url: "/sample-inventory/blender-controls.webp",
+          fit: "contain",
+        },
+        label: "Speed dial and control buttons",
+      },
+      {
+        kind: "image",
+        image: {
+          url: "/sample-inventory/blender-accessory.webp",
+          fit: "contain",
+        },
+        label: "Second blending jar",
+      },
+      {
+        kind: "image",
+        image: { url: "/sample-inventory/blender-base.webp", fit: "contain" },
+        label: "Blender motor base",
+      },
+      {
+        kind: "video",
+        url: "/sample-inventory/blender-preview.mp4",
+        poster: "/category-blender.webp",
+        label: "Silent countertop blender preview",
+      },
     ],
   },
   {
     id: "loose-rice",
     name: "Loose rice",
-    description: "Loose white rice from the bulk bin. Choose 500 g, 1 kg, 2 kg or 3 kg, then choose how many portions of that size to buy.",
+    description:
+      "Loose white rice from the bulk bin. Choose 500 g, 1 kg, 2 kg or 3 kg, then choose how many portions of that size to buy.",
     vendor: "Corner Grocer",
     locality: "Milimani",
     price: 300,
@@ -166,8 +205,22 @@ export const sampleProducts: readonly SampleProduct[] = [
     purchase: {
       kind: "packs",
       options: [
-        { id: "500g", label: "500 g bag", price: 160, previousPrice: 180, availableQuantity: 8, maxPerOrder: 6 },
-        { id: "1kg", label: "1 kg bag", price: 310, previousPrice: 350, availableQuantity: 4, maxPerOrder: 6 },
+        {
+          id: "500g",
+          label: "500 g bag",
+          price: 160,
+          previousPrice: 180,
+          availableQuantity: 8,
+          maxPerOrder: 6,
+        },
+        {
+          id: "1kg",
+          label: "1 kg bag",
+          price: 310,
+          previousPrice: 350,
+          availableQuantity: 4,
+          maxPerOrder: 6,
+        },
         { id: "2kg", label: "2 kg bag", price: 600, availableQuantity: 0 },
       ],
     },
@@ -178,7 +231,8 @@ export const sampleProducts: readonly SampleProduct[] = [
   {
     id: "drinking-water-by-the-litre",
     name: "Drinking water by the litre",
-    description: "Drinking water sold as a refill. Choose the refill size for your container, from 500 mL to 3 L.",
+    description:
+      "Drinking water sold as a refill. Choose the refill size for your container, from 500 mL to 3 L.",
     vendor: "Neighbourhood Water Shop",
     locality: "Nakuru CBD",
     price: 12,
@@ -194,7 +248,8 @@ export const sampleProducts: readonly SampleProduct[] = [
   {
     id: "bottled-water-multipack",
     name: "Bottled water multipack",
-    description: "Sealed drinking water sold in packs. Choose a pack by bottle size and how many bottles it contains.",
+    description:
+      "Sealed drinking water sold in packs. Choose a pack by bottle size and how many bottles it contains.",
     vendor: "Neighbourhood Water Shop",
     locality: "Nakuru CBD",
     price: 240,
@@ -205,8 +260,21 @@ export const sampleProducts: readonly SampleProduct[] = [
     purchase: {
       kind: "packs",
       options: [
-        { id: "6x500ml", label: "6 × 500 mL", price: 240, previousPrice: 280, availableQuantity: 8, maxPerOrder: 5 },
-        { id: "12x500ml", label: "12 × 500 mL", price: 450, availableQuantity: 3, maxPerOrder: 5 },
+        {
+          id: "6x500ml",
+          label: "6 × 500 mL",
+          price: 240,
+          previousPrice: 280,
+          availableQuantity: 8,
+          maxPerOrder: 5,
+        },
+        {
+          id: "12x500ml",
+          label: "12 × 500 mL",
+          price: 450,
+          availableQuantity: 3,
+          maxPerOrder: 5,
+        },
         { id: "6x1l", label: "6 × 1 L", price: 510, availableQuantity: 0 },
       ],
     },

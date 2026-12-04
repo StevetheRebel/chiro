@@ -127,13 +127,25 @@ export function BrowseMenuPanel({
   return (
     <Popover.Portal>
       <Popover.Content
-        aria-label={showSectionControls ? "Browse products and services" : "Browse marketplace"}
+        aria-label={
+          showSectionControls
+            ? "Browse products and services"
+            : "Browse marketplace"
+        }
         align="start"
         avoidCollisions={false}
-        className={cn("pointer-events-none z-30 max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto", className)}
+        className={cn(
+          "pointer-events-none z-30 max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto",
+          className,
+        )}
       >
         {children}
-        <BrowseChoices key={current} current={current} onSelect={onSelect} showSectionControls={showSectionControls} />
+        <BrowseChoices
+          key={current}
+          current={current}
+          onSelect={onSelect}
+          showSectionControls={showSectionControls}
+        />
       </Popover.Content>
     </Popover.Portal>
   );

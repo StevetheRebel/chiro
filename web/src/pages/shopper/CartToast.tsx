@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { Toast } from "radix-ui";
 
 export function CartToast() {
-  const [notification, setNotification] = useState<{ id: number; message: string }>();
+  const [notification, setNotification] = useState<{
+    id: number;
+    message: string;
+  }>();
 
   useEffect(() => {
     function showNotification(event: Event) {
@@ -13,12 +16,19 @@ export function CartToast() {
     window.addEventListener("chiro:shopper-notification", showNotification);
     return () => {
       window.removeEventListener("chiro:cart-notification", showNotification);
-      window.removeEventListener("chiro:shopper-notification", showNotification);
+      window.removeEventListener(
+        "chiro:shopper-notification",
+        showNotification,
+      );
     };
   }, []);
 
   return (
-    <Toast.Provider label="Shopping updates" duration={3000} swipeDirection="right">
+    <Toast.Provider
+      label="Shopping updates"
+      duration={3000}
+      swipeDirection="right"
+    >
       {notification && (
         <Toast.Root
           key={notification.id}
