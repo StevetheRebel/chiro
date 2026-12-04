@@ -31,6 +31,7 @@ import { ProductQuantity } from "./ProductQuantity";
 import { ProductRecommendations } from "./ProductRecommendations";
 import { ProductReviews } from "./ProductReviews";
 import { StoreProfile } from "./StoreProfile";
+import { WishlistButton } from "@/components/shared/WishlistButton";
 
 const productTabClass =
   "min-w-0 px-1 aria-selected:bg-secondary! aria-selected:font-semibold aria-selected:text-secondary-foreground!";
@@ -118,12 +119,15 @@ function ProductDetails({
           aria-labelledby="product-title"
           className="min-w-0 rounded-xl border bg-card p-4 sm:p-6"
         >
+          <div className="flex items-start gap-3">
           <h1
             id="product-title"
-            className="font-heading text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl"
+            className="min-w-0 flex-1 font-heading text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl"
           >
             {name}
           </h1>
+          <WishlistButton product={product} />
+          </div>
           <p className="mt-2 inline-flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
             <Store aria-hidden="true" className="size-4" />
             <span className="font-medium text-foreground">{vendor}</span>

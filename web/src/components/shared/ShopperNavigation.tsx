@@ -1,14 +1,16 @@
-import { CircleUserRound, Handbag, Phone } from "lucide-react";
+import { Handbag, Phone } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 
+import { AccountNavigation } from "./AccountNavigation";
 import { BrowseMenuPanel, BrowseMenuTrigger } from "./BrowseMenu";
 import { CartNavigationLink } from "./CartNavigationLink";
 import { CategoryNavigation } from "./CategoryNavigation";
 import { ChiroHomeLink } from "./ChiroHomeLink";
 import { MobileShopperSearch } from "./MobileShopperSearch";
 import { ShopperSearch } from "./ShopperSearch";
+import { WishlistNavigationLink } from "./WishlistNavigationLink";
 
 const mainLinks = [
   { label: "Shop products", compact: "Shop", to: "/products" },
@@ -52,13 +54,7 @@ export function ShopperNavigation() {
               My orders
               <Handbag aria-hidden="true" className="size-4 shrink-0" />
             </Link>
-            <Link
-              className="inline-flex min-h-11 items-center gap-1 text-sm hover:underline focus-visible:outline-market-paper sm:gap-2"
-              to="/sign-in"
-            >
-              Sign in
-              <CircleUserRound aria-hidden="true" className="size-4 shrink-0" />
-            </Link>
+            <AccountNavigation />
           </nav>
         </div>
       </div>
@@ -80,6 +76,7 @@ export function ShopperNavigation() {
 
                 <div className="flex items-center gap-1">
                   <MobileShopperSearch />
+                  <WishlistNavigationLink className="hidden sm:inline-flex" />
                   <CartNavigationLink className="sm:hover:bg-transparent sm:hover:underline" />
                 </div>
               </div>
@@ -106,6 +103,7 @@ export function ShopperNavigation() {
                 </Popover.Close>
               ))}
             </nav>
+            <Popover.Close asChild><WishlistNavigationLink showLabel className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden" /></Popover.Close>
           </BrowseMenuPanel>
         </Popover.Root>
 

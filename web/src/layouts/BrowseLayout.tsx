@@ -5,11 +5,13 @@ import {
   BrowseMenuPanel,
   BrowseMenuTrigger,
 } from "@/components/shared/BrowseMenu";
+import { AccountNavigation } from "@/components/shared/AccountNavigation";
 import { CartNavigationLink } from "@/components/shared/CartNavigationLink";
 import { ChiroHomeLink } from "@/components/shared/ChiroHomeLink";
 import { MobileShopperSearch } from "@/components/shared/MobileShopperSearch";
 import { ShopperSearch } from "@/components/shared/ShopperSearch";
 import { MarketplaceFooter } from "@/pages/shopper/MarketplaceFooter";
+import { WishlistNavigationLink } from "@/components/shared/WishlistNavigationLink";
 
 export function BrowseLayout() {
   const isShop = useMatch("/products") !== null;
@@ -40,7 +42,9 @@ export function BrowseLayout() {
               />
               <div className="flex items-center gap-1">
                 <MobileShopperSearch destination={searchDestination} />
+                <WishlistNavigationLink className="hidden sm:inline-flex" />
                 <CartNavigationLink className="text-sm" />
+                <AccountNavigation />
               </div>
             </div>
           </header>
@@ -49,7 +53,7 @@ export function BrowseLayout() {
           current={destination}
           className="pointer-events-auto border-b bg-card shadow-md"
           onSelect={() => setMenuOpen(false)}
-        />
+        ><Popover.Close asChild><WishlistNavigationLink showLabel className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden" /></Popover.Close></BrowseMenuPanel>
       </Popover.Root>
       <main
         id="main-content"

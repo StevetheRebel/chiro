@@ -4,6 +4,71 @@ Use this log to record build decisions, errors, fixes, and workarounds that may 
 
 ## Entries
 
+### 2026-12-04 · Shared shopper wishlist
+
+- **One state** A shared external store synchronizes saved product IDs across product cards, detail pages, recently viewed items, recommendations, featured carousels and wishlist screens. Reusable heart buttons expose pressed state, save/remove labels and filled icons. Respect carousel duplicate-slide tab order and keep heart controls above the product card's link overlay.
+- **Persistence and identity** Versioned browser storage keys separate guests from each signed-in user. Signing in or out switches the visible list immediately; guest items are not automatically merged into an account. Storage events update other open tabs. Invalid storage starts empty, and failed writes retain changes for the visit with explicit toast feedback. A wishlist API and cross-device persistence remain pending.
+- **Navigation** Desktop browse and homepage headers show a heart with the saved count beside the cart. Mobile browse menus include Wishlist to avoid crowding the search/cart/account controls. Cart, checkout and account headers expose the wishlist link; the account menu has a live saved count. Guests use /wishlist; signed-in header links target /account/wishlist. Account design previews use the current guest or account wishlist, with the screen explaining browser persistence.
+- **Saved products** Wishlist rows show current catalogue images, pricing and the default buying size. Reuse the shared ProductPhoto and extracted ProductCartButton, which is also used by product cards. Keep unavailable items saved, disable out-of-stock purchases, and allow removal of products no longer found in the catalogue. Show an empty state and paginate eight saved items per page. Removing a saved item does not remove it from the cart.
+- **Notifications** Reuse the pill toast for wishlist save/remove messages alongside existing cart feedback. The notification region is labelled Shopping notifications.
+- **Verification** Build and lint passed. Browser checks covered card/detail synchronization, save/remove feedback, guest persistence, add to cart, out-of-stock controls, cross-tab removal, per-account lists through sign-in/out, reload and pagination. Authentication responses were mocked. Mobile menu access and layouts were checked at 320, 390, 768 and 1440 pixels, including storage-failure feedback. Visually reviewed the mobile wishlist.
+
+### 2026-12-04 · Compact order history rows
+
+- **Reference layout** Use two equal-width underlined status controls: Ongoing / Delivered and Cancelled. Keep the existing shared Button component for controls. Returns are not exposed because the API has no returned status.
+- **Order rows** Mobile uses a compact thumbnail beside a single-line product title, order reference, quantity/subtotal, status badge and date. Each row is a link to its order details. Desktop keeps the same data with a visible View details label and more spacing. Multi-item orders retain the additional-item count and show all purchased items in details.
+- **Dates and media** Use deliveredAt for a delivered date when present, otherwise label the checkout date Placed on. Live API snapshots do not include product images or selected variations; reuse the missing-photo component rather than matching unrelated fixtures. Preview orders provide sample photos and delivery dates.
+- **Pagination** Retain five fulfilments per page. Changing the status group resets pagination; query parameters preserve the chosen group and page when opening and returning from details.
+- **Verification** Frontend build and lint passed. Browser checks at 320, 390, 768 and 1440 pixels verified status groups, pagination/reset, keyboard access to details, returning to the selected group and refresh persistence without horizontal overflow. Visually reviewed mobile rows and removed the Button primitive's top and side borders from the status controls.
+
+### 2026-12-04 · Mobile account menu and detail screens
+
+- **Mobile flow** Below the desktop breakpoint, /account displays a welcome panel with optional photo, name and email followed by the full account navigation list. Selecting a section opens its content on a separate route and hides the menu. Each section has a Back to account menu link that targets the account root, including when opened directly.
+- **Overview route** Added /account/overview so mobile users can select the overview from the menu. Desktop /account still displays the overview alongside the persistent sidebar. Development previews mirror these routes under /account/preview.
+- **Navigation** Route changes on mobile return to the top and focus the visible screen heading. Browser history and refreshing a section retain the selected screen. Resizing to desktop restores the sidebar beside the selected section.
+- **Scope** Reuse existing sections and Chiro theme tokens. The references guide the navigation pattern; inbox, vouchers and store credit are not added.
+- **Verification** Frontend build and lint passed. Browser checks covered all six menu destinations at 320, 390 and 768 pixels, heading focus, back links, refreshing a section, browser Back, desktop sidebar visibility and resizing. No horizontal overflow or browser script errors were found. Visually reviewed the mobile menu.
+
+### 2026-12-04 · Shopper account workspace
+
+- **Layout** Shared /account/* workspace with desktop sidebar and a collapsible Account menu below desktop widths. Active links identify overview, orders, wishlist, recently viewed, address book and profile/security. Retain the sticky shopper header and footer. The account layout uses a wider container than cart and checkout.
+- **Overview** Welcome panel with optional profile photo, contact summary, default delivery address and direct actions for profile, addresses and orders. Existing editable forms now live in dedicated sections. Profile saves update the overview in the same visit.
+- **Orders** GET /checkout supplies authenticated, user-owned history. Render each vendor fulfilment with its checkout reference; keep store status and purchased item snapshots intact. Filter All, In progress, Delivered and Cancelled, show five orders per page, and open item and delivery details. Filter, page and selected order are URL query parameters. Handle loading, failure/retry and empty history distinctly. The API currently returns all checkouts; pagination is client-side until server pagination is available. Product photos are not in order snapshots, so live orders use the shared missing-photo treatment.
+- **Preview** /account/preview and its subpages remain development-only access, with sample orders explicitly identified. Preview profile changes stay in memory; preview addresses retain their separate browser storage key. No sample orders are used for signed-in shoppers.
+- **Pending** Wishlist persistence and password changes are not implemented. Their sections explain availability. Address records are still scoped browser storage. Live database verification and the pending phone/photo migrations remain outstanding.
+- **Verification** Frontend build and lint passed. Browser checks exercised authenticated history with mocked checkout responses, status filters, pagination, details, errors/retry and empty history. All six sections were checked at 320, 390, 768 and 1440 pixels. Fixed the mobile grid's minimum width and truncated the menu label to prevent horizontal overflow. Visually reviewed the desktop overview.
+
+### 2026-12-04 · Optional shopper profile photo
+
+- **Profile form** Optional JPG, PNG or WebP picker (up to 5 MB) with immediate circular preview, replacement and removal. Save profile persists the chosen photo alongside contact details. A shopper can save without a photo.
+- **Storage** Convert photos in the browser to a JPEG with a longest edge of 384 pixels and a data URL no longer than 90,000 characters, keeping requests within the existing JSON body limit. The guarded profile endpoint validates the format and length and stores the nullable photoUrl on User. This small MVP avatar approach can later move to object storage.
+- **Database** Apply api/prisma/migrations/20261204130000_add_profile_photo along with the pending phone migration before using live profile persistence. Neither migration was applied to the connected database during this work.
+- **Verification** Frontend and API builds passed. Browser verification uses a mock profile API; live database persistence remains pending.
+
+### 2026-12-04 · Shopper profile and address book
+
+- **Account page** /account requires a session and returns signed-out shoppers to Sign in. Load /auth/me and stored location options, edit name, optional phone and neighbourhood, and save through guarded PATCH /auth/me. Email is read-only. Profile changes update the session's display name.
+- **Design access** Open /account/preview on the Vite development server to review the account forms without sign-in. The preview uses sample profile details and a separate address storage key. The preview route is registered only during development.
+- **Database** Added nullable User.phone and a migration at api/prisma/migrations/20261204120000_add_profile_phone. Apply the migration in the API environment before using the phone field. The agent generated the Prisma client without changing the connected database.
+- **Address book** Add, edit, confirm removal and choose a default. If the default is deleted, the first remaining address becomes the default. Signed-in accounts use separate browser storage keys, while guests keep their previous preview addresses. Checkout reloads the appropriate address book when the account changes.
+- **Onboarding** New registrations without a return destination open My account. Registrations started during checkout retain their return destination.
+- **Verification** Frontend and API builds and lint passed. Browser checks used intercepted API responses for profile updates, address management, checkout defaults, account isolation and responsive layouts. A mock-database service check covered profile validation, user identity and invalid locations.
+- **Pending** Apply the migration and verify the profile API against the shared database. Address persistence still needs user-owned backend records and endpoints.
+
+### 2026-12-04 · Centred logo animation loop
+
+- **Sequence** Hold the standalone C and kiondo in the centre, slide left, morph the kiondo into the writing dot, draw the wordmark, return the dot to the basket, then fade the lettering before sliding the mark back to centre.
+- **Timing** The 7.6 second loop has matching opening and closing poses. Export at 1920 × 1080, 30 fps. The sign-in panel uses the updated public MP4.
+- **Source** docs/design/chiro-logo-animation.html contains the editable vector artwork and timing, including a deterministic seek function for rendering frames.
+
+### 2026-12-04 · Sign in and account creation
+
+- **Design** Use a responsive split layout with the existing neighbourhood vendor photo, Chiro logo, green overlay and cream form panel. Stack the form below the introduction on phones. Registration fields use a single column. Both panels have a shared desktop minimum height. Sign in reuses the existing Chiro logo animation with muted autoplay and continuous looping.
+- **Authentication** Connect /sign-in and /sign-up to the existing login and register endpoints. Create accounts with name, email and password. Location is optional in the API for existing callers and will be configured in the user profile. Keep the session in memory and sessionStorage, support sign out, and preserve safe internal return paths.
+- **API access** Use the Vite /api proxy for the local API on port 1510. Deployments can use VITE_API_BASE_URL with the appropriate same-origin route or backend CORS setup.
+- **Verification** Frontend and backend build and lint passed. Browser checks intercepted API responses to exercise errors, successful login, registration, session persistence and sign out. Live database-backed authentication remains unverified. The backend Jest command fails while loading Nest ESM modules before any tests run.
+- **Pending** Password recovery, external-provider authentication, and user-owned saved-address APIs remain separate work. The current address book is a browser preview.
+
 ### 2026-12-04 · Saved address preview
 
 - **Checkout** Preselect the default saved address. Let shoppers choose another, add an address for one order, optionally save it, or make it the default. The first saved address becomes the default.

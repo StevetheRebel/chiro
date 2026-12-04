@@ -10,11 +10,15 @@ export function CartToast() {
       setNotification((current) => ({ id: (current?.id ?? 0) + 1, message }));
     }
     window.addEventListener("chiro:cart-notification", showNotification);
-    return () => window.removeEventListener("chiro:cart-notification", showNotification);
+    window.addEventListener("chiro:shopper-notification", showNotification);
+    return () => {
+      window.removeEventListener("chiro:cart-notification", showNotification);
+      window.removeEventListener("chiro:shopper-notification", showNotification);
+    };
   }, []);
 
   return (
-    <Toast.Provider label="Cart updates" duration={3000} swipeDirection="right">
+    <Toast.Provider label="Shopping updates" duration={3000} swipeDirection="right">
       {notification && (
         <Toast.Root
           key={notification.id}
@@ -25,7 +29,7 @@ export function CartToast() {
         </Toast.Root>
       )}
       <Toast.Viewport
-        label="Cart notifications ({hotkey})"
+        label="Shopping notifications ({hotkey})"
         className="fixed top-[calc(5.5rem+env(safe-area-inset-top))] left-1/2 z-50 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 outline-none"
       />
     </Toast.Provider>

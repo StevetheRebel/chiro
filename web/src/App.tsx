@@ -12,14 +12,17 @@ const ProductDetailsPage = lazy(
   () => import("@/pages/shopper/ProductDetailsPage"),
 );
 
+const AccountPage = lazy(() => import("@/pages/shopper/AccountPage"));
+const WishlistPage = lazy(() => import("@/pages/shopper/WishlistPage"));
+
+const AuthPage = lazy(() => import("@/pages/auth/AuthPage"));
+
 const CheckoutPage = lazy(() => import("@/pages/shopper/CheckoutPage"));
 
 const CartPage = lazy(() => import("@/pages/shopper/CartPage"));
 
 const pendingRoutes = [
   { path: "/help", title: "Help & support" },
-  { path: "/account/orders", title: "My orders" },
-  { path: "/sign-in", title: "Sign in" },
 ];
 
 function App() {
@@ -28,6 +31,8 @@ function App() {
     <CartToast />
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/sign-in" element={<Suspense fallback={<p role="status">Loading sign in…</p>}><AuthPage key="login" mode="login" /></Suspense>} />
+      <Route path="/sign-up" element={<Suspense fallback={<p role="status">Loading account setup…</p>}><AuthPage key="register" mode="register" /></Suspense>} />
       <Route element={<BrowseLayout />}>
         <Route path="/products" element={<ProductsPage />} />
         <Route
@@ -61,6 +66,8 @@ function App() {
         />
       </Route>
       <Route element={<ShopperFlowLayout />}>
+        <Route path="/wishlist" element={<Suspense fallback={<p role="status">Loading wishlist…</p>}><WishlistPage standalone /></Suspense>} />
+        <Route path="/account/*" element={<Suspense fallback={<p role="status">Loading account…</p>}><AccountPage /></Suspense>} />
         <Route path="/checkout" element={
           <Suspense fallback={<p role="status">Loading checkout…</p>}>
             <CheckoutPage />

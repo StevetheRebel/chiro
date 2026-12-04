@@ -1,0 +1,168 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Chiro logo animation</title>
+<style>
+  html,body{margin:0;width:100%;height:100%;background:#FAF6ED;overflow:hidden}
+  svg{width:100%;height:100%;display:block}
+</style>
+<svg id="stage" viewBox="-49 -51 310 174.375" role="img" aria-label="The Chiro kiondo becomes a dot, writes Chiro, and returns to the C">
+  <defs>
+    <path id="bag-outline" d="M46.8 33.1q10.7-1.4 21.4 0l-2.4 9.1c-.9 3.3-3.3 5.2-6.3 5.2h-4c-3 0-5.4-1.9-6.3-5.2z"/>
+  </defs>
+  <g id="logo-motion">
+  <path fill="#164A3B" d="M55 19a27 27 0 1 0 0 34l-9-8a15 15 0 1 1 0-18z"/>
+  <g id="writing" fill="none" stroke="#164A3B" stroke-width="5.75" stroke-linecap="round" stroke-linejoin="round">
+    <path id="letter-c" d="M100 34a11 11 0 1 0 0 15"/>
+    <path id="letter-h-stem" d="M112 20v32"/>
+    <path id="letter-h-arch" d="M112 39a9 9 0 0 1 18 0v13"/>
+    <path id="letter-i" d="M143 32v20"/>
+    <path id="letter-r-stem" d="M157 52V32"/>
+    <path id="letter-r-arch" d="M157 40a10 10 0 0 1 12-8"/>
+    <path id="letter-o" d="M179.75 41.5a11.25 11 0 1 0 22.5 0a11.25 11 0 1 0-22.5 0"/>
+  </g>
+  <circle id="i-dot" cx="143" cy="23" r="3" fill="#164A3B" visibility="hidden"/>
+  <g id="finished" visibility="hidden"><g fill="none" stroke="#164A3B" stroke-width="5.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 34a11 11 0 1 0 0 15" />
+    <path d="M112 20v32m0-13a9 9 0 0 1 18 0v13" />
+    <path d="M143 32v20" />
+    <path d="M157 52V32m0 8a10 10 0 0 1 12-8" />
+    <ellipse cx="191" cy="41.5" rx="11.25" ry="11" />
+  </g>
+  <circle cx="143" cy="23" r="3" fill="#164A3B" />
+</g>
+  <g id="basket" fill="#A63D29">
+    <path id="handle" d="M52 34v-4a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="#A63D29" stroke-width="2.65" stroke-linecap="round"/>
+    <path id="body"/>
+    <path id="weave" d="M50 36.3h15v1.4H50z M51.5 40.3l3 1.9 3-1.9 3 1.9 3-1.9v1.45l-3 1.9-3-1.9-3 1.9-3-1.9z" fill="#FAF6ED" opacity="0"/>
+  </g>
+  <circle id="pen" cx="57.5" cy="36.6" r="5.5" fill="#A63D29" visibility="hidden"/>
+  </g>
+</svg>
+<script>
+  const get = id => document.getElementById(id);
+  const limits = { morphIn: 1.4, write: 1.8, return: 4, morphOut: 4.6, hold: 5, end: 7.6 };
+  const home = { x:57.5, y:36.6 };
+  const iPoint = { x:143, y:23 };
+  const clamp = value => Math.min(1, Math.max(0, value));
+  const smooth = value => value * value * (3 - 2 * value);
+  const mix = (a, b, ratio) => a + (b - a) * ratio;
+  const visible = (element, enabled) => element.setAttribute('visibility', enabled ? 'visible' : 'hidden');
+  const body = get('body');
+  const outline = get('bag-outline');
+  const outlinePath = outline.getAttribute('d');
+  const shapePoints = Array.from({ length: 96 }, (_, index) => {
+    const point = outline.getPointAtLength(outline.getTotalLength() * index / 96);
+    const angle = Math.atan2(point.y - 39.7, point.x - 57.5);
+    return { x:point.x, y:point.y, circleX:home.x+5.5*Math.cos(angle), circleY:home.y+5.5*Math.sin(angle) };
+  });
+  const strokes = [...get('writing').querySelectorAll('path')].map(element => {
+    const length = element.getTotalLength();
+    element.setAttribute('stroke-dasharray', length+' '+(length+1));
+    return { element, length, start:element.getPointAtLength(0), end:element.getPointAtLength(length) };
+  });
+  const motions = [];
+  let current = home;
+  let offset = 0;
+  function hop(target, duration, lift) {
+    motions.push({ from:current, to:target, duration, start:offset, lift });
+    current = target;
+    offset += duration;
+  }
+  function write(index, travel, draw, lift = 5) {
+    const stroke = strokes[index];
+    hop(stroke.start, travel, lift);
+    const motion = { stroke, duration:draw, start:offset };
+    motions.push(motion);
+    current = stroke.end;
+    offset += draw;
+    return motion;
+  }
+  write(0, .19, .27, 10);
+  write(1, .12, .15, 9);
+  write(2, .055, .26, 0);
+  write(3, .085, .13, 7);
+  hop(iPoint, .08, 3);
+  hop(iPoint, .06, 0);
+  const iInkAt = offset;
+  write(4, .10, .13, 7);
+  write(5, .06, .14, 0);
+  write(6, .10, .37, 5);
+
+  function penPosition(time) {
+    const position = clamp((time-limits.write)/(limits.return-limits.write)) * offset;
+    const active = motions.find(motion => position < motion.start + motion.duration);
+    if (!active) return current;
+    const progress = clamp((position-active.start)/active.duration);
+    if (active.stroke) {
+      const movement = mix(progress,smooth(progress),.27);
+      return active.stroke.element.getPointAtLength(active.stroke.length * movement);
+    }
+    const eased = smooth(progress);
+    return { x:mix(active.from.x,active.to.x,eased), y:mix(active.from.y,active.to.y,eased)-4*active.lift*eased*(1-eased) };
+  }
+
+  function seek(time) {
+    const t = Math.max(0, Math.min(time, limits.end));
+    // The standalone mark starts centred, makes room for the wordmark,
+    // then returns after the lettering fades.
+    const slideLeft = smooth(clamp((t - 0.6) / 0.8));
+    const slideHome = smooth(clamp((t - 6.1) / 0.9));
+    get('logo-motion').setAttribute('transform', 'translate(' + (68.5 * (1 - slideLeft + slideHome)) + ' 0)');
+    get('finished').setAttribute('opacity', String(1 - smooth(clamp((t - 5.3) / 0.6))));
+    const localTime = clamp((t-limits.write)/(limits.return-limits.write))*offset;
+    motions.filter(motion => motion.stroke).forEach(motion => {
+      const progress = clamp((localTime-motion.start)/motion.duration);
+      const movement = mix(progress,smooth(progress),.27);
+      motion.stroke.element.setAttribute('stroke-dashoffset', String(motion.stroke.length*(1-movement)));
+      visible(motion.stroke.element, progress > 0 && progress < 1);
+      if (progress === 1) {
+        motion.stroke.element.setAttribute('stroke-dashoffset','0');
+        visible(motion.stroke.element,true);
+      }
+    });
+    get('writing').style.display = t<limits.return ? '' : 'none';
+    visible(get('i-dot'), localTime>=iInkAt && t<limits.return);
+    visible(get('finished'), t>=limits.return);
+
+    const penActive = t>=limits.write && t<limits.morphOut;
+    visible(get('pen'),penActive);
+    visible(get('basket'),!penActive);
+    if (penActive) {
+      const returning = t>=limits.return;
+      const back = smooth(clamp((t-limits.return)/(limits.morphOut-limits.return)));
+      const radius = returning ? mix(3.5,5.5,back) : mix(5.5,3.5,smooth(clamp((t-limits.write)/.19)));
+      const point = returning
+        ? {x:mix(current.x,home.x,back),y:mix(current.y,home.y,back)-4*45*back*(1-back)}
+        : penPosition(t);
+      get('pen').setAttribute('cx',point.x);
+      get('pen').setAttribute('cy',point.y);
+      get('pen').setAttribute('r',radius);
+      return;
+    }
+    const reverting = t>=limits.morphOut;
+    const morph = reverting ? 1-smooth(clamp((t-limits.morphOut)/(limits.hold-limits.morphOut)))
+      : smooth(clamp((t-limits.morphIn)/(limits.write-limits.morphIn)));
+    const handleScale = 1-.85*morph;
+    get('handle').setAttribute('transform',`translate(${home.x} ${home.y}) scale(${handleScale}) translate(${-home.x} ${-home.y})`);
+    get('handle').setAttribute('opacity',String(clamp(1-1.6*morph)));
+    get('weave').setAttribute('opacity',String(clamp(1-1.7*morph)));
+    body.setAttribute('d', morph===0 ? outlinePath : 'M'+shapePoints.map(p =>
+      mix(p.x,p.circleX,morph).toFixed(3)+' '+mix(p.y,p.circleY,morph).toFixed(3)).join(' L')+' Z');
+  }
+  window.__seek = seek;
+  window.__duration = limits.end;
+  requestAnimationFrame(start => {
+    seek(0);
+    window.__ready = true;
+    if (window.__recording || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!window.__recording) seek(limits.end);
+      return;
+    }
+    function tick(now) {
+      const t = (now-start)/1000;
+      seek(t % limits.end);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+</script>
