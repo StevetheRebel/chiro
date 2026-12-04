@@ -9,6 +9,7 @@ import { CartModule } from './cart/cart.module';
 import { CheckoutModule } from './checkout/checkout.module';
 import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { ProductsModule } from './products/products.module';
 import { UsersModule } from './users/users.module';
 import { VendorsModule } from './vendors/vendors.module';
 
@@ -23,6 +24,7 @@ import { VendorsModule } from './vendors/vendors.module';
     CartModule,
     CheckoutModule,
     OrdersModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [
