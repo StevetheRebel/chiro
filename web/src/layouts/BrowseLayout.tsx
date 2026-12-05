@@ -12,6 +12,7 @@ import { MobileShopperSearch } from "@/components/shared/MobileShopperSearch";
 import { ShopperSearch } from "@/components/shared/ShopperSearch";
 import { MarketplaceFooter } from "@/pages/shopper/MarketplaceFooter";
 import { WishlistNavigationLink } from "@/components/shared/WishlistNavigationLink";
+import { ShopperUtilityBar } from "@/components/shared/ShopperUtilityBar";
 
 export function BrowseLayout() {
   const isShop = useMatch("/products") !== null;
@@ -22,7 +23,9 @@ export function BrowseLayout() {
   const isServiceDetail = useMatch("/services/:serviceId") !== null;
   const isBooking = useMatch("/services/:serviceId/book") !== null;
   const isServiceRequests = useMatch("/service-requests") !== null;
-  const isProductDetail = useMatch("/products/:productId") !== null;
+  const liveProductMatch = useMatch("/products/live/:apiId");
+  const isProductDetail =
+    useMatch("/products/:productId") !== null || liveProductMatch !== null;
   const destination =
     useMatch("/services/*") || isServiceRequests ? "/services" : "/products";
   const isErrandSearch = useMatch("/errands") !== null;
@@ -35,6 +38,7 @@ export function BrowseLayout() {
 
   return (
     <>
+      <ShopperUtilityBar />
       <Popover.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <Popover.Anchor asChild>
           <header className="sticky top-0 z-30 border-b bg-card">

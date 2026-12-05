@@ -4,6 +4,7 @@ import {
   findProduct,
   formatProductAmount,
   formatProductPrice,
+  productDetailsPath,
 } from "@/features/shopper/products";
 import { getProductSizes } from "@/features/shopper/purchase";
 import type { ProductSummary } from "@/features/shopper/products";
@@ -49,7 +50,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col px-0.5 gap-0.5 pt-2">
         <Heading className="text-sm leading-snug font-bold sm:text-base line-clamp-1">
           <Link
-            to={`/products/${encodeURIComponent(product.id)}`}
+            to={productDetailsPath(product.id)}
             state={
               catalogueSearch === undefined && catalogueBase === undefined
                 ? undefined
@@ -64,6 +65,13 @@ export function ProductCard({
         <p className="mt-0.5 text-[10px] text-muted-foreground">
           {product.vendor} · {product.locality}
         </p>
+        {product.source === "live" && (
+          <p className="text-xs text-muted-foreground">
+            {product.distanceKm == null
+              ? "Distance unavailable"
+              : `${product.distanceKm.toFixed(1)} km from area centre`}
+          </p>
+        )}
 
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
           {rating && (

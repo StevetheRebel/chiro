@@ -28,6 +28,9 @@ const ServicesPage = lazy(() => import("@/pages/shopper/ServicesPage"));
 const ErrandsPage = lazy(() => import("@/pages/shopper/ErrandsPage"));
 const SellPage = lazy(() => import("@/pages/shopper/SellPage"));
 const PublicStorePage = lazy(() => import("@/pages/shopper/PublicStorePage"));
+const LiveProductDetailsPage = lazy(
+  () => import("@/pages/shopper/LiveProductDetailsPage"),
+);
 const ServiceRequestsPage = lazy(
   () => import("@/pages/shopper/ServiceRequestsPage"),
 );
@@ -80,6 +83,10 @@ function App() {
                 element={<ServiceDetailsPage />}
               />
               <Route path="/products" element={<ProductsPage />} />
+              <Route
+                path="/products/live/:apiId"
+                element={<LiveProductDetailsPage />}
+              />
               <Route
                 path="/products/:productId"
                 element={<ProductDetailsPage />}

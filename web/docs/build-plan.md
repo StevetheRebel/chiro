@@ -6,7 +6,13 @@ The release flow starts with vendor approval, continues through nearby discovery
 
 ## Frontend A · Verified build queue
 
-**Current priority, agreed on 5 December 2026:** the agreed three-page sequence is built locally: Hire a tasker entry/request preview, Sell on Chiro entry/application/status flow and public store preview. Seller API behaviour was verified with intercepted responses and still needs live verification; the public store uses sample profiles/inventory. Earlier shopper/service previews and navigation updates are pushed in commit 3466778; these newer local pages and fixes still need their commit/PR checkpoint. Live catalogue, size-aware cart and service-request connections remain pending. The completed-work entries below describe UI progress, not a claim that every backend integration is live.
+**Current priority, agreed on 5 December 2026:** the discovery UI and public API connection for [shopper issue #7](https://github.com/isikamonica-lgtm/chiro/issues/7) now pass live browser verification against the development Neon database. Merge 1ab4659 brings origin/main into branch/frontend-a without conflicts; uncommitted frontend changes and the existing api/.gitignore edit were restored. The pending product-unit migration and repository seed were applied with the user's confirmation that this is a test database. Clearly labelled development fixtures cover nearby and farther shops, two categories/prices and zero stock. Discovery verification passed; review the full issue's registration/sign-in criteria separately before closing it. The three-page sequence below was pushed in 044ce53; earlier shopper/service work was pushed in 3466778. Size-aware live cart and service-request connections remain pending.
+
+**Immediate next steps**
+
+1. Review the live discovery UI at http://localhost:5173/products. Choose Nakuru → Nakuru Town → Milimani. Nearby shows two available test products; Expand search adds two Lanet products at 7.96 km (displayed as 8.0 km). The zero-stock test product stays hidden. Data are development fixtures, not real shops or offers.
+2. Review the remaining issue #7 criteria and the discovery/navigation PR checkpoint. The user requested committing and pushing this frontend work on branch/frontend-a; review and merge it into main after the checks pass. The unrelated local api/.gitignore edit is outside this frontend commit.
+3. Agree and connect the size-aware live cart contract. Live products currently have a separate details route and disabled cart controls so they cannot enter the sample checkout. Continue with real checkout confirmation and delivery progress after that dependency is met.
 
 **Next build order**
 
@@ -19,6 +25,10 @@ The release flow starts with vendor approval, continues through nearby discovery
 Keep the homepage available as the entry point for catalogue checks. Track PR review and merge separately from page development.
 
 ### 2. Product listing (`/products`) · Sample catalogue built
+
+- **Discovery added locally** · Shared browsing-area picker on the homepage, listing and product details. County → town → neighbourhood selection works without GPS; optional GPS suggests the closest mapped neighbourhood within the chosen town, with explicit confirmation/correction. Guest/account browser selections are separate from delivery addresses. Choosing an area loads GET /products with locationId and scope; Nearby means about 3 km from the selected neighbourhood centre. Expand search includes farther products, closest first by default. Unmapped areas explicitly show unmeasured results. No selected area retains the labelled demo catalogue.
+- **Live catalogue boundary** · Category and price filters, nearest/price sorting, available-stock filtering and 12-item pages use adapted public records. Unsupported rating/promotion/subcategory filters are identified rather than invented. Live details use /products/live/:apiId and recheck the public listing because there is no public single-product endpoint. Wishlist snapshots preserve saved labels but are never stock authority. Live cart/checkout remains disabled pending its contract.
+- **Pilot limitation** · The API supports single-category filters and does not yet supply the complete UI sorting contract. Fetch all public result pages before frontend multi-category/price filtering and pagination. Replace this aggregation with agreed server filtering, sorting and pagination before scaling the catalogue. Direct live details also search/paginate the public list until a detail endpoint exists.
 
 - **Already verified** · The homepage electronics banner opens a filtered catalogue. The results persist on refresh, the correct sample product opens from its card, and a search with no matches shows an empty state. These checks passed at phone and desktop widths.
 - **Built** · The Shop hero spans the viewport beneath the browse header and keeps the product results in the centred catalogue container.
@@ -113,14 +123,14 @@ Keep the homepage available as the entry point for catalogue checks. Track PR re
 
 ### What can move next when its dependency is confirmed
 
-| Work | What is verified today | What makes it ready to pick up |
-| --- | --- | --- |
-| Live catalogue and nearby discovery | The listing uses local fixtures. The plan calls for manual area choice and nearby-first results around 3 km. | Backend A provides a reachable listing and detail endpoint, example results, and a location contract. Then connect the APIs and test one result around 2 km and another around 4 km. Device location still needs the manual fallback. |
-| Sign in and account creation | Split-layout forms call login and register, save a tab session, and preserve return paths. Browser checks used intercepted API responses. | Verify against the shared live API and connect neighbourhood and user-owned addresses through profile setup. |
-| Live cart (`/cart`) | The frontend has a browser-persisted preview. The merged API has cart read, add, update, and remove handlers for whole-product quantities. | Confirm live catalogue IDs, size-aware cart lines, and sign-in with the cart owner. Then connect mutations and check that stock conflicts leave the cart editable. |
-| Checkout → order tracking → order history | The Checkout API is merged. The account orders UI calls GET /checkout and shows status filters, pagination and vendor order details. Browser verification uses intercepted responses. | Verify live history after the cart and checkout are wired to real product IDs. Tracking and checkout confirmation remain separate work. |
-| Public store and shopper entry pages | Public store uses fixture profiles/inventory; Hire a tasker has a request preview; Sell on Chiro is wired to the existing application API contract and verified with intercepted responses. | Provide the public store/catalogue contract and verify seller submission/status against the shared live API. General errand hiring still needs its own backend contract. |
-| Vendor, admin and rider workspaces | Separate teammate screens remain under their owners; their live integrations are not certified by these shopper-page checks. | Confirm the relevant route and API handoff before changing those workspaces. |
+| Work                                      | What is verified today                                                                                                                                                                      | What makes it ready to pick up                                                                                                                                                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live catalogue and nearby discovery       | The listing uses local fixtures. The plan calls for manual area choice and nearby-first results around 3 km.                                                                                | Backend A provides a reachable listing and detail endpoint, example results, and a location contract. Then connect the APIs and test one result around 2 km and another around 4 km. Device location still needs the manual fallback. |
+| Sign in and account creation              | Split-layout forms call login and register, save a tab session, and preserve return paths. Browser checks used intercepted API responses.                                                   | Verify against the shared live API and connect neighbourhood and user-owned addresses through profile setup.                                                                                                                          |
+| Live cart (`/cart`)                       | The frontend has a browser-persisted preview. The merged API has cart read, add, update, and remove handlers for whole-product quantities.                                                  | Confirm live catalogue IDs, size-aware cart lines, and sign-in with the cart owner. Then connect mutations and check that stock conflicts leave the cart editable.                                                                    |
+| Checkout → order tracking → order history | The Checkout API is merged. The account orders UI calls GET /checkout and shows status filters, pagination and vendor order details. Browser verification uses intercepted responses.       | Verify live history after the cart and checkout are wired to real product IDs. Tracking and checkout confirmation remain separate work.                                                                                               |
+| Public store and shopper entry pages      | Public store uses fixture profiles/inventory; Hire a tasker has a request preview; Sell on Chiro is wired to the existing application API contract and verified with intercepted responses. | Provide the public store/catalogue contract and verify seller submission/status against the shared live API. General errand hiring still needs its own backend contract.                                                              |
+| Vendor, admin and rider workspaces        | Separate teammate screens remain under their owners; their live integrations are not certified by these shopper-page checks.                                                                | Confirm the relevant route and API handoff before changing those workspaces.                                                                                                                                                          |
 
 Put one current page, its acceptance check, and any confirmed blocker in the existing GitHub issue. Record **UI verified with samples** or **verified with the API**, whichever was actually tested. Update the next step when its dependency is confirmed.
 
@@ -134,14 +144,14 @@ On 5 December, verify the available deployed flow, record the exact build and kn
 
 Use three entry points. The Help Centre holds the guide content. The shared footer links to the main topics across public pages. Selected pages link to one or two guides that answer a question at that point in the flow. Pick this work up after the core shopper flow, or when the team schedules it separately.
 
-| Entry point | Placement | First links |
-| --- | --- | --- |
-| Shared footer | Within the existing MarketplaceFooter link groups | **Shopping guide**, **Orders & support**, **For local businesses**, **For taskers** |
-| Help Centre | Replace the placeholder at `/help` | Group the full guides under the same headings as the footer. |
-| Product detail | Below **Continue shopping**, after the product discovery sections | **How to buy by size**, **Delivery & pickup** |
-| Cart and checkout | Near the order summary once those screens are available | **Delivery & pickup**, **How do I pay?** |
-| Orders | Near the order status or support action once order tracking is available | **Understand your order status**, **Report an order problem** |
-| Sell and Errands | Beside the relevant onboarding action | **How seller approval works** on Sell, **How tasker pickup and delivery works** on Errands |
+| Entry point       | Placement                                                                | First links                                                                                |
+| ----------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Shared footer     | Within the existing MarketplaceFooter link groups                        | **Shopping guide**, **Orders & support**, **For local businesses**, **For taskers**        |
+| Help Centre       | Replace the placeholder at `/help`                                       | Group the full guides under the same headings as the footer.                               |
+| Product detail    | Below **Continue shopping**, after the product discovery sections        | **How to buy by size**, **Delivery & pickup**                                              |
+| Cart and checkout | Near the order summary once those screens are available                  | **Delivery & pickup**, **How do I pay?**                                                   |
+| Orders            | Near the order status or support action once order tracking is available | **Understand your order status**, **Report an order problem**                              |
+| Sell and Errands  | Beside the relevant onboarding action                                    | **How seller approval works** on Sell, **How tasker pickup and delivery works** on Errands |
 
 1. **Prepare the first articles.** Reuse the explanations already in the homepage guide. Start with **How to shop nearby**, **How to buy by size**, and **Delivery & pickup**. Give each article a short answer, the steps a reader needs, and one next action. Use the sample rice listing to explain size and quantity, and explain how preparation can differ across stores in the same order.
 2. **Build the Help Centre.** Replace the placeholder at `/help`. Keep articles in one shared content list with a stable ID, title, audience, body, and optional action. Start with direct links such as `/help#buy-by-size` and `/help#delivery-and-pickup` so both the footer and product pages can reach the same article.
@@ -154,11 +164,11 @@ Use three entry points. The Help Centre holds the guide content. The shared foot
 
 ### Existing shopper routes and development checks (#7)
 
-| Routes | Navigation in place |
-| --- | --- |
-| `/` | The homepage owns its layout. Its utility bar includes Shopping helpline, My orders, and Sign in. The landing section uses the vendor photo as a background, a category overlay, and entry cards for Products, Services, and Errands. |
-| `/products`, `/products/:productId`, `/services`, `/errands` | The shared browse header uses the full wordmark as the home link, a hamburger menu, scoped search, and cart. The hamburger menu offers Products and Services. Enter Errands from the homepage. |
-| `/sell`, `/help`, `/account/orders`, `/sign-in`, `/cart` | A compact shared header provides the home link. The seller entry adds Sign in. |
+| Routes                                                       | Navigation in place                                                                                                                                                                                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                                          | The homepage owns its layout. Its utility bar includes Shopping helpline, My orders, and Sign in. The landing section uses the vendor photo as a background, a category overlay, and entry cards for Products, Services, and Errands. |
+| `/products`, `/products/:productId`, `/services`, `/errands` | The shared browse header uses the full wordmark as the home link, a hamburger menu, scoped search, and cart. The hamburger menu offers Products and Services. Enter Errands from the homepage.                                        |
+| `/sell`, `/help`, `/account/orders`, `/sign-in`, `/cart`     | A compact shared header provides the home link. The seller entry adds Sign in.                                                                                                                                                        |
 
 Both category menus read the [local fixture](../src/features/browse/categories.fixture.json). Category links pass `category` and `subcategory` in the URL. Search passes `q` to the route for the current area. The browse menu restores the applicable filter selection when reopened.
 
