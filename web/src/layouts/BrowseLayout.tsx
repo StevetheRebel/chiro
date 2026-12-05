@@ -16,13 +16,21 @@ import { WishlistNavigationLink } from "@/components/shared/WishlistNavigationLi
 export function BrowseLayout() {
   const isShop = useMatch("/products") !== null;
   const isServices = useMatch("/services") !== null;
+  const isErrands = useMatch("/errands") !== null;
+  const isSell = useMatch("/sell") !== null;
+  const storeMatch = useMatch("/vendors/:vendorId");
   const isServiceDetail = useMatch("/services/:serviceId") !== null;
   const isBooking = useMatch("/services/:serviceId/book") !== null;
   const isServiceRequests = useMatch("/service-requests") !== null;
   const isProductDetail = useMatch("/products/:productId") !== null;
   const destination =
     useMatch("/services/*") || isServiceRequests ? "/services" : "/products";
-  const searchDestination = useMatch("/errands") ? "/errands" : destination;
+  const isErrandSearch = useMatch("/errands") !== null;
+  const searchDestination = storeMatch
+    ? (`/vendors/${encodeURIComponent(storeMatch.params.vendorId ?? "")}` as const)
+    : isErrandSearch
+      ? "/errands"
+      : destination;
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -64,7 +72,7 @@ export function BrowseLayout() {
         id="main-content"
         tabIndex={-1}
         className={
-          isShop || isServices
+          isShop || isServices || isErrands || isSell || storeMatch
             ? undefined
             : "mx-auto max-w-7xl px-4 py-10 sm:px-6"
         }
@@ -73,6 +81,9 @@ export function BrowseLayout() {
       </main>
       {(isShop ||
         isServices ||
+        isErrands ||
+        isSell ||
+        storeMatch ||
         isServiceDetail ||
         isBooking ||
         isServiceRequests ||

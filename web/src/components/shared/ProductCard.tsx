@@ -17,6 +17,7 @@ type ProductCardProps = {
   headingLevel?: 2 | 3 | 4;
   actionTabIndex?: number;
   catalogueSearch?: string;
+  catalogueBase?: string;
 };
 
 export function ProductCard({
@@ -25,6 +26,7 @@ export function ProductCard({
   headingLevel = 3,
   actionTabIndex,
   catalogueSearch,
+  catalogueBase,
 }: ProductCardProps) {
   const { image, rating } = product;
   const Heading = `h${headingLevel}` as const;
@@ -49,7 +51,9 @@ export function ProductCard({
           <Link
             to={`/products/${encodeURIComponent(product.id)}`}
             state={
-              catalogueSearch === undefined ? undefined : { catalogueSearch }
+              catalogueSearch === undefined && catalogueBase === undefined
+                ? undefined
+                : { catalogueSearch, catalogueBase }
             }
             tabIndex={actionTabIndex}
             className="hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2"

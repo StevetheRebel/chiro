@@ -25,6 +25,9 @@ const CheckoutPage = lazy(() => import("@/pages/shopper/CheckoutPage"));
 
 const CartPage = lazy(() => import("@/pages/shopper/CartPage"));
 const ServicesPage = lazy(() => import("@/pages/shopper/ServicesPage"));
+const ErrandsPage = lazy(() => import("@/pages/shopper/ErrandsPage"));
+const SellPage = lazy(() => import("@/pages/shopper/SellPage"));
+const PublicStorePage = lazy(() => import("@/pages/shopper/PublicStorePage"));
 const ServiceRequestsPage = lazy(
   () => import("@/pages/shopper/ServiceRequestsPage"),
 );
@@ -86,16 +89,9 @@ function App() {
                 element={<RecentFinds placement="page" />}
               />
               <Route path="/services" element={<ServicesPage />} />
-              <Route
-                path="/errands"
-                element={<PendingShopperPage title="Hire a tasker" />}
-              />
-            </Route>
-            <Route element={<ShopperFlowLayout section="Sell on Chiro" />}>
-              <Route
-                path="/sell"
-                element={<PendingShopperPage title="Sell on Chiro" />}
-              />
+              <Route path="/errands" element={<ErrandsPage />} />
+              <Route path="/sell" element={<SellPage />} />
+              <Route path="/vendors/:vendorId" element={<PublicStorePage />} />
             </Route>
             <Route element={<ShopperFlowLayout />}>
               <Route path="/wishlist" element={<WishlistPage standalone />} />
