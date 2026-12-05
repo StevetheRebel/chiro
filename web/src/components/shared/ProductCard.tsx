@@ -1,4 +1,4 @@
-import { ImageOff, ShoppingCart, Star } from "lucide-react";
+import { ShoppingCart, Star } from "lucide-react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import {
@@ -6,12 +6,14 @@ import {
   formatProductPrice,
 } from "@/features/shopper/products";
 import type { ProductSummary } from "@/features/shopper/products";
+import { ProductPhoto } from "./ProductPhoto";
 
 type ProductCardProps = {
   product: ProductSummary;
   onAddToCart?: (productId: string) => void;
   headingLevel?: 2 | 3 | 4;
   actionTabIndex?: number;
+  catalogueSearch?: string;
 };
 
 export function ProductCard({
@@ -19,6 +21,7 @@ export function ProductCard({
   onAddToCart,
   headingLevel = 3,
   actionTabIndex,
+  catalogueSearch,
 }: ProductCardProps) {
   const { image, rating } = product;
   const Heading = `h${headingLevel}` as const;
@@ -29,34 +32,13 @@ export function ProductCard({
 
   return (
     <article className="lift-on-hover group relative flex h-full flex-col rounded-lg border bg-card p-2 text-card-foreground shadow-md hover:border-input">
-      <div
-        aria-hidden="true"
-        className="relative aspect-5/4 w-full overflow-hidden rounded-md bg-muted"
-      >
-        {image?.spritePosition ? (
-          <div
-            className="absolute inset-x-0 top-1/2 aspect-square -translate-y-1/2 bg-size-[200%_200%] bg-no-repeat"
-            style={{
-              backgroundImage: `url(${JSON.stringify(image.url)})`,
-              backgroundPosition: image.spritePosition,
-            }}
-          />
-        ) : image ? (
-          <img
-            src={image.url}
-            alt=""
-            loading="lazy"
-            className={`h-full w-full ${image.fit === "contain" ? "object-contain" : "object-cover"}`}
-          />
-        ) : (
-          <ImageOff className="absolute top-1/2 left-1/2 size-7 -translate-1/2 text-muted-foreground" />
-        )}
-      </div>
+      <ProductPhoto image={image} className="aspect-5/4 w-full rounded-md" />
 
       <div className="flex flex-1 flex-col px-0.5 gap-0.5 pt-2">
         <Heading className="text-sm leading-snug font-bold sm:text-base line-clamp-1">
           <Link
             to={`/products/${encodeURIComponent(product.id)}`}
+            state={catalogueSearch === undefined ? undefined : { catalogueSearch }}
             tabIndex={actionTabIndex}
             className="hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2"
           >

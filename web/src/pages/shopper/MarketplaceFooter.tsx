@@ -1,5 +1,5 @@
 import { ArrowUp, HandCoins, Smartphone } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useMatch } from "react-router";
 
 const footerGroups = [
   {
@@ -49,13 +49,15 @@ const paymentMethods = [
 ];
 
 export function MarketplaceFooter() {
+  const isHome = useMatch("/") !== null;
+
   return (
     <footer className="border-t-[6px] border-forest bg-ink text-market-paper">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-8 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-12 lg:py-14">
           <div>
             <a
-              href="#"
+              href={isHome ? "#" : "/"}
               aria-label="Chiro home"
               className="inline-block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5b69d]"
             >
@@ -90,7 +92,7 @@ export function MarketplaceFooter() {
                   {links.map(({ label, to }) => (
                     <li key={label}>
                       {to.startsWith("#") ? (
-                        <a href={to} className={footerLinkClass}>
+                        <a href={isHome ? to : `/${to}`} className={footerLinkClass}>
                           {label}
                         </a>
                       ) : (

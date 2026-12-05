@@ -93,7 +93,8 @@ export function ShopperNavigation() {
           </Popover.Anchor>
           <BrowseMenuPanel
             current="/products"
-            className="border-b bg-background shadow-md sm:hidden [&>nav+nav]:py-2 [&>nav+nav>div:first-child]:mb-2"
+            showSectionControls={false}
+            className="border-b bg-background shadow-md sm:hidden [&>nav+nav]:py-2"
             onSelect={() => setMobileMenuOpen(false)}
           >
             <nav
