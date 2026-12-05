@@ -35,6 +35,14 @@ export class UpdateProductDto {
   @Price()
   price?: string;
 
+  // What the price buys, such as "kg" or "bundle". Left out means "item".
+  @Optional()
+  @Trim()
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(30)
+  unit?: string;
+
   @Optional()
   @IsInt()
   @Min(0)

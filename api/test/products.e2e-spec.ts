@@ -116,6 +116,7 @@ describe('Vendor products (e2e)', () => {
     }).expect(201);
     expect(res.body.vendorId).toBe(ownerVendorId);
     expect(res.body.price).toBe('49.5');
+    expect(res.body.unit).toBe('item');
     productId = res.body.id;
   });
 

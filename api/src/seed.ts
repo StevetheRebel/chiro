@@ -32,13 +32,16 @@ const PLACES: Record<string, Record<string, Spot[]>> = {
   },
 };
 
+// The same names the web screens use.
 const CATEGORIES = [
-  'Groceries',
-  'Fruit and vegetables',
-  'Dairy and eggs',
-  'Crafts',
-  'Clothing',
-  'Household',
+  'Groceries & Produce',
+  'Water & Drinks',
+  'Prepared Food & Bakery',
+  'Household Essentials',
+  'Electronics & Appliances',
+  'Home & Hardware',
+  'Clothing & Personal Care',
+  'School & Office Supplies',
 ];
 
 async function findOrCreate(
