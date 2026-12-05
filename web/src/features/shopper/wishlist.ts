@@ -5,8 +5,11 @@ const prefix = "chiro.wishlist.v1.";
 const empty: readonly string[] = [];
 const snapshots = new Map<string, readonly string[]>();
 const listeners = new Set<() => void>();
-const storageKey = (userId?: number) =>
-  prefix + (userId === undefined ? "guest" : "user." + userId);
+export type WishlistKind = "product" | "service";
+const storageKey = (userId?: number, kind: WishlistKind = "product") =>
+  prefix +
+  (kind === "service" ? "services." : "") +
+  (userId === undefined ? "guest" : "user." + userId);
 
 function snapshot(key: string): readonly string[] {
   const cached = snapshots.get(key);
@@ -36,15 +39,19 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function useWishlist() {
+export function useWishlist(kind: WishlistKind = "product") {
   const session = useSession();
-  const key = storageKey(session?.user.id);
+  const key = storageKey(session?.user.id, kind);
   const getSnapshot = useCallback(() => snapshot(key), [key]);
   return useSyncExternalStore(subscribe, getSnapshot, () => empty);
 }
 
-function save(ids: readonly string[], message: string) {
-  const key = storageKey(getSessionUserId());
+export function useWishlistCount() {
+  return useWishlist().length + useWishlist("service").length;
+}
+
+function save(ids: readonly string[], message: string, kind: WishlistKind) {
+  const key = storageKey(getSessionUserId(), kind);
   let persisted = true;
   try {
     localStorage.setItem(key, JSON.stringify(ids));
@@ -62,19 +69,31 @@ function save(ids: readonly string[], message: string) {
   );
 }
 
-export function removeWishlistItem(productId: string) {
-  const ids = snapshot(storageKey(getSessionUserId()));
-  if (ids.includes(productId))
+export function removeWishlistItem(
+  itemId: string,
+  kind: WishlistKind = "product",
+) {
+  const ids = snapshot(storageKey(getSessionUserId(), kind));
+  if (ids.includes(itemId))
     save(
-      ids.filter((id) => id !== productId),
-      "Product removed from wishlist",
+      ids.filter((id) => id !== itemId),
+      (kind === "service" ? "Service" : "Product") + " removed from wishlist",
+      kind,
     );
 }
 
-export function toggleWishlistItem(productId: string) {
-  const ids = snapshot(storageKey(getSessionUserId()));
-  if (ids.includes(productId)) removeWishlistItem(productId);
-  else save([productId, ...ids], "Product saved to wishlist");
+export function toggleWishlistItem(
+  itemId: string,
+  kind: WishlistKind = "product",
+) {
+  const ids = snapshot(storageKey(getSessionUserId(), kind));
+  if (ids.includes(itemId)) removeWishlistItem(itemId, kind);
+  else
+    save(
+      [itemId, ...ids],
+      (kind === "service" ? "Service" : "Product") + " saved to wishlist",
+      kind,
+    );
 }
 
 if (typeof window !== "undefined") {

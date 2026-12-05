@@ -1,0 +1,445 @@
+[
+  {
+    "id": "milimani-wash-fold",
+    "name": "Wash & fold laundry",
+    "category": "laundry-dry-cleaning",
+    "subcategory": "wash-fold",
+    "provider": {
+      "id": "provider-1",
+      "businessName": "Milimani Laundry",
+      "ownerName": "Jane Atieno",
+      "locality": "Milimani"
+    },
+    "startingPrice": 150,
+    "priceBasis": "per kg",
+    "modes": [
+      "drop-off",
+      "pickup"
+    ],
+    "rating": {
+      "score": 4.8,
+      "count": 24
+    },
+    "addedAt": "2026-12-01",
+    "included": [
+      "Washing and drying",
+      "Folding everyday clothes"
+    ],
+    "description": "Everyday laundry washed, dried and neatly folded. Separate delicate garments before drop-off."
+  },
+  {
+    "id": "cbd-phone-screen",
+    "name": "Phone screen repair",
+    "category": "electronics-repair",
+    "subcategory": "phone-repair",
+    "provider": {
+      "id": "provider-5",
+      "businessName": "Tech Corner Repairs",
+      "ownerName": "Kevin Ochieng",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": 1500,
+    "priceBasis": "labour",
+    "modes": [
+      "drop-off"
+    ],
+    "rating": {
+      "score": 4.7,
+      "count": 45
+    },
+    "addedAt": "2026-12-02",
+    "included": [
+      "Fault assessment",
+      "Repair estimate"
+    ],
+    "description": "Screen and display repairs. Parts and compatibility are assessed separately before work begins."
+  },
+  {
+    "id": "milimani-leak-repair",
+    "name": "Tap & leak repairs",
+    "category": "home-repairs-installation",
+    "subcategory": "plumbing",
+    "provider": {
+      "id": "provider-9",
+      "businessName": "Milimani Plumbing",
+      "ownerName": "Samuel Odhiambo",
+      "locality": "Milimani"
+    },
+    "startingPrice": 600,
+    "priceBasis": "labour",
+    "modes": [
+      "home-visit"
+    ],
+    "rating": {
+      "score": 4.8,
+      "count": 34
+    },
+    "addedAt": "2026-12-03",
+    "included": [
+      "Leak inspection",
+      "Minor repair labour"
+    ],
+    "description": "Help with leaking taps and accessible plumbing fixtures. Materials and larger repairs need a separate quote."
+  },
+  {
+    "id": "milimani-routine-clean",
+    "name": "Routine home cleaning",
+    "category": "cleaning",
+    "subcategory": "house-cleaning",
+    "provider": {
+      "id": "provider-13",
+      "businessName": "Milimani Home Care",
+      "ownerName": "Faith Adhiambo",
+      "locality": "Milimani"
+    },
+    "startingPrice": 1500,
+    "priceBasis": "per visit",
+    "modes": [
+      "home-visit"
+    ],
+    "rating": {
+      "score": 4.8,
+      "count": 38
+    },
+    "addedAt": "2026-12-04",
+    "included": [
+      "General dusting",
+      "Floor cleaning",
+      "Kitchen surface cleaning"
+    ],
+    "description": "A routine tidy and clean for lived-in spaces. The provider confirms the rooms and scope before a visit."
+  },
+  {
+    "id": "cbd-everyday-laundry",
+    "name": "Everyday laundry care",
+    "category": "laundry-dry-cleaning",
+    "subcategory": "wash-fold",
+    "provider": {
+      "id": "provider-2",
+      "businessName": "Fresh Start Laundry",
+      "ownerName": "Brian Otieno",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": 120,
+    "priceBasis": "per kg",
+    "modes": [
+      "drop-off"
+    ],
+    "rating": {
+      "score": 4.5,
+      "count": 18
+    },
+    "addedAt": "2026-11-28",
+    "included": [
+      "Washing and drying",
+      "Standard folding"
+    ],
+    "description": "A local drop-off option for everyday clothes and household laundry."
+  },
+  {
+    "id": "milimani-phone-battery",
+    "name": "Phone battery replacement",
+    "category": "electronics-repair",
+    "subcategory": "phone-repair",
+    "provider": {
+      "id": "provider-6",
+      "businessName": "Milimani Mobile Care",
+      "ownerName": "Esther Njeri",
+      "locality": "Milimani"
+    },
+    "startingPrice": 800,
+    "priceBasis": "labour",
+    "modes": [
+      "drop-off"
+    ],
+    "rating": {
+      "score": 4.4,
+      "count": 12
+    },
+    "addedAt": "2026-11-29",
+    "included": [
+      "Battery assessment",
+      "Replacement labour"
+    ],
+    "description": "Help with phones that drain quickly or no longer hold a charge. Replacement parts are quoted separately."
+  },
+  {
+    "id": "cbd-drain-maintenance",
+    "name": "Drain & pipe maintenance",
+    "category": "home-repairs-installation",
+    "subcategory": "plumbing",
+    "provider": {
+      "id": "provider-10",
+      "businessName": "Community Plumbing Works",
+      "ownerName": "Rose Anyango",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": 1000,
+    "priceBasis": "labour",
+    "modes": [
+      "home-visit"
+    ],
+    "rating": {
+      "score": 4.6,
+      "count": 22
+    },
+    "addedAt": "2026-11-27",
+    "included": [
+      "Inspection",
+      "Basic clearing labour"
+    ],
+    "description": "Local help for blocked sinks and household pipe maintenance. The provider confirms the scope before work."
+  },
+  {
+    "id": "cbd-deep-clean",
+    "name": "One-off deep cleaning",
+    "category": "cleaning",
+    "subcategory": "house-cleaning",
+    "provider": {
+      "id": "provider-14",
+      "businessName": "Fresh Space Cleaners",
+      "ownerName": "Daniel Kiptoo",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": 3500,
+    "priceBasis": "per visit",
+    "modes": [
+      "home-visit"
+    ],
+    "rating": {
+      "score": 4.7,
+      "count": 26
+    },
+    "addedAt": "2026-12-01",
+    "included": [
+      "Room assessment",
+      "Detailed cleaning plan"
+    ],
+    "description": "A deeper clean for a home that needs extra attention. Size and condition affect the final quote."
+  },
+  {
+    "id": "milimani-suit-care",
+    "name": "Suit & garment dry cleaning",
+    "category": "laundry-dry-cleaning",
+    "subcategory": "dry-cleaning",
+    "provider": {
+      "id": "provider-3",
+      "businessName": "Neighbourhood Garment Care",
+      "ownerName": "Mercy Akinyi",
+      "locality": "Milimani"
+    },
+    "startingPrice": 500,
+    "priceBasis": "per suit",
+    "modes": [
+      "drop-off",
+      "pickup"
+    ],
+    "rating": {
+      "score": 4.9,
+      "count": 32
+    },
+    "addedAt": "2026-12-03",
+    "included": [
+      "Garment assessment",
+      "Dry cleaning",
+      "Pressing"
+    ],
+    "description": "Care for suits and garments that need a different approach from everyday washing."
+  },
+  {
+    "id": "milimani-appliance-check",
+    "name": "Home appliance diagnosis",
+    "category": "electronics-repair",
+    "subcategory": "appliance-repair",
+    "provider": {
+      "id": "provider-7",
+      "businessName": "Home Appliance Care",
+      "ownerName": "David Onyango",
+      "locality": "Milimani"
+    },
+    "startingPrice": 700,
+    "priceBasis": "per assessment",
+    "modes": [
+      "home-visit",
+      "drop-off"
+    ],
+    "rating": {
+      "score": 4.8,
+      "count": 28
+    },
+    "addedAt": "2026-12-04",
+    "included": [
+      "Fault diagnosis",
+      "Repair recommendation"
+    ],
+    "description": "Find the cause of a problem with a blender, cooker or other household appliance before agreeing to repairs."
+  },
+  {
+    "id": "milimani-washer-install",
+    "name": "Washing machine installation",
+    "category": "home-repairs-installation",
+    "subcategory": "appliance-installation",
+    "provider": {
+      "id": "provider-11",
+      "businessName": "Ready Home Installations",
+      "ownerName": "Paul Mwangi",
+      "locality": "Milimani"
+    },
+    "startingPrice": 1200,
+    "priceBasis": "per installation",
+    "modes": [
+      "home-visit"
+    ],
+    "rating": {
+      "score": 4.9,
+      "count": 19
+    },
+    "addedAt": "2026-12-02",
+    "included": [
+      "Placement check",
+      "Standard connection",
+      "Basic function check"
+    ],
+    "description": "Set up a washing machine where suitable water, drainage and power connections are already available."
+  },
+  {
+    "id": "milimani-carpet-care",
+    "name": "Carpet & rug cleaning",
+    "category": "cleaning",
+    "subcategory": "carpet-cleaning",
+    "provider": {
+      "id": "provider-15",
+      "businessName": "Neighbourhood Carpet Care",
+      "ownerName": "Mary Wambui",
+      "locality": "Milimani"
+    },
+    "startingPrice": 300,
+    "priceBasis": "per square metre",
+    "modes": [
+      "home-visit",
+      "pickup"
+    ],
+    "rating": {
+      "score": 4.6,
+      "count": 21
+    },
+    "addedAt": "2026-11-29",
+    "included": [
+      "Fabric assessment",
+      "Cleaning",
+      "Drying guidance"
+    ],
+    "description": "Refresh carpets and rugs with cleaning suited to their material. Confirm measurements and drying arrangements."
+  },
+  {
+    "id": "cbd-delicate-cleaning",
+    "name": "Delicate garment care",
+    "category": "laundry-dry-cleaning",
+    "subcategory": "dry-cleaning",
+    "provider": {
+      "id": "provider-4",
+      "businessName": "Town Cleaners",
+      "ownerName": "Peter Kamau",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": null,
+    "priceBasis": "quote after assessment",
+    "modes": [
+      "drop-off"
+    ],
+    "rating": {
+      "score": 4.6,
+      "count": 16
+    },
+    "addedAt": "2026-11-25",
+    "included": [
+      "Fabric assessment",
+      "Recommended cleaning plan"
+    ],
+    "description": "Discuss the fabric and garment condition with the provider before agreeing on a price."
+  },
+  {
+    "id": "cbd-appliance-repair",
+    "name": "Appliance repair assessment",
+    "category": "electronics-repair",
+    "subcategory": "appliance-repair",
+    "provider": {
+      "id": "provider-8",
+      "businessName": "Neighbourhood Fixers",
+      "ownerName": "Grace Wanjiku",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": null,
+    "priceBasis": "quote after assessment",
+    "modes": [
+      "home-visit",
+      "drop-off"
+    ],
+    "rating": {
+      "score": 4.3,
+      "count": 10
+    },
+    "addedAt": "2026-11-26",
+    "included": [
+      "Appliance assessment",
+      "Parts and labour estimate"
+    ],
+    "description": "Discuss an appliance fault with a local technician. Final repair costs depend on the work and parts needed."
+  },
+  {
+    "id": "cbd-appliance-setup",
+    "name": "Household appliance setup",
+    "category": "home-repairs-installation",
+    "subcategory": "appliance-installation",
+    "provider": {
+      "id": "provider-12",
+      "businessName": "Local Installation Team",
+      "ownerName": "Lilian Auma",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": null,
+    "priceBasis": "quote after assessment",
+    "modes": [
+      "home-visit"
+    ],
+    "rating": {
+      "score": 4.5,
+      "count": 14
+    },
+    "addedAt": "2026-11-30",
+    "included": [
+      "Site assessment",
+      "Installation estimate"
+    ],
+    "description": "Discuss the appliance and its required connections with the provider before scheduling an installation."
+  },
+  {
+    "id": "cbd-rug-cleaning",
+    "name": "Drop-off rug cleaning",
+    "category": "cleaning",
+    "subcategory": "carpet-cleaning",
+    "provider": {
+      "id": "provider-16",
+      "businessName": "Town Rug Wash",
+      "ownerName": "John Omondi",
+      "locality": "Nakuru CBD"
+    },
+    "startingPrice": 250,
+    "priceBasis": "per square metre",
+    "modes": [
+      "drop-off",
+      "pickup"
+    ],
+    "rating": {
+      "score": 4.4,
+      "count": 11
+    },
+    "addedAt": "2026-12-02",
+    "included": [
+      "Rug assessment",
+      "Washing",
+      "Drying"
+    ],
+    "description": "A drop-off option for household rugs. Pickup arrangements and costs are confirmed separately."
+  }
+]

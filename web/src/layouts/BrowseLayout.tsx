@@ -15,8 +15,13 @@ import { WishlistNavigationLink } from "@/components/shared/WishlistNavigationLi
 
 export function BrowseLayout() {
   const isShop = useMatch("/products") !== null;
+  const isServices = useMatch("/services") !== null;
+  const isServiceDetail = useMatch("/services/:serviceId") !== null;
+  const isBooking = useMatch("/services/:serviceId/book") !== null;
+  const isServiceRequests = useMatch("/service-requests") !== null;
   const isProductDetail = useMatch("/products/:productId") !== null;
-  const destination = useMatch("/services/*") ? "/services" : "/products";
+  const destination =
+    useMatch("/services/*") || isServiceRequests ? "/services" : "/products";
   const searchDestination = useMatch("/errands") ? "/errands" : destination;
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -40,7 +45,7 @@ export function BrowseLayout() {
                 destination={searchDestination}
                 className="hidden w-full max-w-lg justify-self-center sm:block"
               />
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0 sm:gap-1">
                 <MobileShopperSearch destination={searchDestination} />
                 <WishlistNavigationLink className="hidden sm:inline-flex" />
                 <CartNavigationLink className="text-sm" />
@@ -53,23 +58,25 @@ export function BrowseLayout() {
           current={destination}
           className="pointer-events-auto border-b bg-card shadow-md"
           onSelect={() => setMenuOpen(false)}
-        >
-          <Popover.Close asChild>
-            <WishlistNavigationLink
-              showLabel
-              className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden"
-            />
-          </Popover.Close>
-        </BrowseMenuPanel>
+        />
       </Popover.Root>
       <main
         id="main-content"
         tabIndex={-1}
-        className={isShop ? undefined : "mx-auto max-w-7xl px-4 py-10 sm:px-6"}
+        className={
+          isShop || isServices
+            ? undefined
+            : "mx-auto max-w-7xl px-4 py-10 sm:px-6"
+        }
       >
         <Outlet />
       </main>
-      {(isShop || isProductDetail) && <MarketplaceFooter />}
+      {(isShop ||
+        isServices ||
+        isServiceDetail ||
+        isBooking ||
+        isServiceRequests ||
+        isProductDetail) && <MarketplaceFooter />}
     </>
   );
 }

@@ -68,11 +68,13 @@ export function CataloguePagination({
   totalPages,
   params,
   onPageChange,
+  label = "Product pages",
 }: {
   currentPage: number;
   totalPages: number;
   params: URLSearchParams;
   onPageChange: () => void;
+  label?: string;
 }) {
   const pageNumbers =
     totalPages <= 5
@@ -90,7 +92,7 @@ export function CataloguePagination({
           .sort((a, b) => a - b);
 
   return (
-    <Pagination aria-label="Product pages" className="mt-6">
+    <Pagination aria-label={label} className="mt-6">
       <PaginationContent className="flex-wrap justify-center">
         <PaginationItem>
           <CataloguePageLink

@@ -20,7 +20,7 @@ export function ShopperSearch({
 }: ShopperSearchProps) {
   const inputId = useId();
   const navigate = useNavigate();
-  const isProductListing = useMatch("/products") !== null;
+  const isListing = useMatch(destination) !== null;
   const [searchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
   const label = shopperSearchLabels[destination];
@@ -30,11 +30,7 @@ export function ShopperSearch({
     const search = String(
       new FormData(event.currentTarget).get("q") ?? "",
     ).trim();
-    const next = new URLSearchParams(
-      isProductListing && destination === "/products"
-        ? searchParams
-        : undefined,
-    );
+    const next = new URLSearchParams(isListing ? searchParams : undefined);
     if (search) next.set("q", search);
     else next.delete("q");
     next.delete("page");
