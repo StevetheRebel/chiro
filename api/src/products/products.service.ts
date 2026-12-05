@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -6,7 +7,9 @@ import {
 import { PageQueryDto } from '../common/page-query.dto';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateProductDto } from './dto/create-product.dto';
+import { SearchProductsDto } from './dto/search-products.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { distanceKm, NEARBY_KM, nearbyRule, Point } from './nearby';
 import { assertCanManageProduct } from './product-rules';
 
 const withCategory = {
@@ -29,10 +32,84 @@ export class ProductsService {
         description: dto.description,
         imageUrl: dto.imageUrl,
         price: dto.price,
+        unit: dto.unit,
         stock: dto.stock,
       },
       include: withCategory,
     });
+  }
+
+  // The public list. Hidden products and shops that are not approved,
+  // or whose owner is suspended, never appear.
+  async search(query: SearchProductsDto) {
+    const { page, limit, scope, search, categoryId, minPrice, maxPrice } =
+      query;
+    if (
+      minPrice !== undefined &&
+      maxPrice !== undefined &&
+      minPrice > maxPrice
+    ) {
+      throw new BadRequestException('minPrice is higher than maxPrice');
+    }
+    if (categoryId !== undefined) {
+      await this.requireCategory(categoryId);
+    }
+    const point = await this.browsingPoint(query.locationId);
+
+    // Every match is loaded, then ranked, then cut into pages. Fine for a
+    // pilot; a large catalogue would need the database to measure distance.
+    const found = await this.prisma.product.findMany({
+      where: {
+        isVisible: true,
+        vendor: { status: 'APPROVED', user: { isActive: true } },
+        categoryId,
+        price: { gte: minPrice, lte: maxPrice },
+        ...(search && {
+          OR: [
+            { name: { contains: search, mode: 'insensitive' } },
+            { description: { contains: search, mode: 'insensitive' } },
+          ],
+        }),
+      },
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        price: true,
+        unit: true,
+        stock: true,
+        imageUrl: true,
+        ...withCategory,
+        vendor: {
+          select: {
+            id: true,
+            businessName: true,
+            latitude: true,
+            longitude: true,
+            location: { select: { id: true, name: true } },
+          },
+        },
+      },
+      orderBy: { id: 'desc' },
+    });
+
+    // The shop's exact position is used here and not sent to the client.
+    const listings = found.map(
+      ({ vendor: { latitude, longitude, ...vendor }, ...product }) => ({
+        ...product,
+        vendor,
+        distanceKm: point ? distanceKm(point, { latitude, longitude }) : 0,
+      }),
+    );
+    const ranked = point ? nearbyRule(listings, scope) : listings;
+    const items = ranked
+      .slice((page - 1) * limit, page * limit)
+      .map((item) => ({
+        ...item,
+        distanceKm: point ? Math.round(item.distanceKm * 100) / 100 : null,
+        nearby: point ? item.distanceKm <= NEARBY_KM : null,
+      }));
+    return { items, page, limit, total: ranked.length };
   }
 
   // The vendor's own list, hidden products included.
@@ -72,6 +149,23 @@ export class ProductsService {
       where: { id },
       data: { isVisible: false },
     });
+  }
+
+  // Only places with a map point (neighbourhoods) can measure distance.
+  private async browsingPoint(locationId?: number): Promise<Point | null> {
+    if (locationId === undefined) {
+      return null;
+    }
+    const place = await this.prisma.location.findUnique({
+      where: { id: locationId },
+    });
+    if (!place) {
+      throw new NotFoundException('Location not found');
+    }
+    const { latitude, longitude } = place;
+    return latitude === null || longitude === null
+      ? null
+      : { latitude, longitude };
   }
 
   private async vendorFor(userId: number) {

@@ -185,6 +185,8 @@ model Product {
   description String?
   imageUrl    String?
   price       Decimal     @db.Decimal(10, 2)
+  // What the price buys: "kg", "bundle", "pack".
+  unit        String      @default("item")
   stock       Int         @default(0)
   // Hide instead of deleting, so old orders keep their products.
   isVisible   Boolean     @default(true)
