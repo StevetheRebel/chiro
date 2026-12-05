@@ -61,9 +61,11 @@ export function MobileCatalogueActions({
   hasFilters,
   onSort,
   onClear,
+  sortOptions = sorts,
 }: {
   children: ReactNode;
-  sort: (typeof sorts)[number]["value"];
+  sort: string;
+  sortOptions?: readonly { value: string; label: string }[];
   hasFilters: boolean;
   onSort: (value: string) => void;
   onClear: () => void;
@@ -129,7 +131,7 @@ export function MobileCatalogueActions({
         }
       >
         <ul className="space-y-1">
-          {sorts.map(({ value, label }) => (
+          {sortOptions.map(({ value, label }) => (
             <li key={value}>
               <Dialog.Close asChild>
                 <Button

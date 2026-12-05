@@ -1,21 +1,27 @@
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toggleWishlistItem, useWishlist } from "@/features/shopper/wishlist";
+import {
+  toggleWishlistItem,
+  useWishlist,
+  type WishlistKind,
+} from "@/features/shopper/wishlist";
 import { cn } from "@/lib/utils";
 
 export function WishlistButton({
-  product,
+  item,
   className,
   tabIndex,
+  kind = "product",
 }: {
-  product: { id: string; name: string };
+  item: { id: string; name: string };
   className?: string;
   tabIndex?: number;
+  kind?: WishlistKind;
 }) {
-  const saved = useWishlist().includes(product.id);
+  const saved = useWishlist(kind).includes(item.id);
   const label = saved
-    ? `Remove ${product.name} from wishlist`
-    : `Save ${product.name} to wishlist`;
+    ? `Remove ${item.name} from wishlist`
+    : `Save ${item.name} to wishlist`;
   return (
     <Button
       type="button"
@@ -25,7 +31,7 @@ export function WishlistButton({
       aria-label={label}
       title={label}
       aria-pressed={saved}
-      onClick={() => toggleWishlistItem(product.id)}
+      onClick={() => toggleWishlistItem(item.id, kind)}
       className={cn(
         "relative z-10 shrink-0 rounded-full bg-card/95 shadow-sm",
         saved && "text-primary",

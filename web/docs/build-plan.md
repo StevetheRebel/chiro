@@ -52,6 +52,39 @@ Keep the homepage available as the entry point for catalogue checks. Track PR re
 - **Built** · Authenticated multipart uploads with owner/purpose metadata, profile-photo upload on Save, image/video limits, provider-failure handling and cleanup after failed media storage. Shared frontend upload helper is available to product and store editors. Seven backend tests and the browser upload/retry flow passed with provider/database mocks; real JWT authentication is exercised by the HTTP test.
 - **Next dependency** · Set the three Cloudinary values in the backend environment, apply the media-assets migration and verify a real profile upload. Product galleries still need the agreed multiple-media attachment contract. Follow [the media setup guide](../../api/docs/media.md).
 
+### 9. Find services (`/services`) · Sample catalogue built
+
+- **Built** · Shared product/services catalogue structure with 16 sample service/provider listings, dedicated service details routes, favorite hearts, existing navigation category/subcategory links, search, starting-price range, ratings, service modes, sorting and 12-item pagination. Mobile filter/sort sheets and shared footer are included.
+- **Next dependency** · Agree the services/provider API and booking/contact flow. Replace fictional provider records and category illustrations with approved real profiles and media. Nearby results need a location contract; the preview does not claim measured distances or live availability.
+
+### 10. Service details and saved services · Preview built
+
+- **Built** · /services/:serviceId shows provider and service information with pricing, scope, locality, service modes, similar services and a favorite heart. The account/guest wishlist has Products and Services tabs; product saves are preserved and service saves use separate account-scoped browser storage. Combined counts reflect both types across navigation.
+- **Next dependency** · The booking-request form and review preview are now built in step 11. Agree the booking API and provider acceptance/quote states before enabling submission or showing reserved appointment slots.
+
+### 11. Quote request (`/services/:serviceId/book`) · Form, conversation and quote preview built
+
+- **Built** · Supported service modes, EAT date/time preferences, description, contact details, saved/one-off addresses, optional photo previews, review/edit and explicit text draft saving. Drafts are scoped to user/service. Drop-off does not require or show the customer's home address; photos are not uploaded or retained after reopening a draft.
+- **Built** · Request a quote entry, review-to-conversation preview, local request messages and a reusable structured sample quote card. Quotes show scope, itemised costs/total, appointment, turnaround and expiry. Customers request changes, decline or accept a version, then see payment pending. Revisions require fresh acceptance; expired quotes/elapsed appointment windows cannot be accepted. Returning to review preserves the conversation; editing the request resets it.
+- **Next: provider quote creation** · Coordinate a provider-owned request inbox, request conversation and quote composer with the provider workspace owner. Agree immutable quote versions, expiry, transport/material charges and appointment confirmation with the backend owner. Do not treat sample responses as provider offers.
+- **Then: live acceptance and payment** · Connect authenticated request/message/private-media APIs, server-validated quote acceptance and payment initiation/verified confirmation. Confirm a booking only after successful payment and availability checks. Send quote request and Pay and confirm booking remain disabled until connected.
+- **Then: My bookings** · List quote requests and their conversations, awaiting-quote/revised-quote/payment-pending/confirmed states, and later service progress/cancellation. This remains separate from product order history. No appointment has been reserved by the current preview.
+
+### 12. Service requests and draft access · Browser-local draft view built
+
+- **Built** · Account → Service requests with Drafts, Active requests and Bookings tabs, plus /service-requests for guest access. Services and quote requests link to this view. Save and finish later returns to the correct draft list; Continue editing restores the form and confirmed Delete removes only the current scope's draft. Saved timestamps, legacy drafts, six-item pagination, unavailable services, storage errors and cross-tab changes are handled.
+- **Built** · Bounded, scrollable conversation history with the composer outside it, long-message wrapping, bottom-following and a New messages indicator while reading earlier messages. Demo controls are collapsed separately from the normal review actions.
+- **Next dependency** · Connect authenticated server-owned drafts, sent requests, request conversations/unread counts and provider quote responses. Active requests and Bookings currently explain this boundary; sample conversation activity is never listed as a submitted request. Photos need private media storage before drafts can retain them across visits. Guest-to-account draft transfer requires an explicit user choice rather than automatic copying.
+
+### 13. Profile dropdown navigation · Built
+
+- **Built** · Shared profile menu across homepage, browse and shopper-flow headers. Guests can sign in/create an account with return paths preserved and open their guest wishlist. Signed-in users can open account, orders, service requests, wishlist, recent products, addresses and profile settings, or sign out. The homepage profile control lives in the sticky logo/cart row. Mobile Wishlist lives in this profile menu rather than the categories menu; desktop and shopper-flow heart shortcuts remain. Mobile controls and dropdown positioning stay within the viewport.
+- **Pending** · Inbox and Vouchers remain unbuilt and are not exposed as dead links. Service request replies are planned under Active requests once their backend is connected.
+
+### 14. Shared scroll and loading experience · Built
+
+- **Built** · New page paths and browser history navigation start at the top. Explicit section links still reach their targets, while query-only filters and pagination keep their existing scroll behaviour. One shared initial-load logo animation fades into the page; subsequent page changes show a spinner and page name through lazy-module loading. Reduced-motion and failed video playback have fallbacks. The intro runs once per document load, including refresh, and not on internal navigation.
+
 ### What can move next when its dependency is confirmed
 
 | Work | What is verified today | What makes it ready to pick up |

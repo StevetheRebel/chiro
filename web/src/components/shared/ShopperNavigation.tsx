@@ -54,7 +54,6 @@ export function ShopperNavigation() {
               My orders
               <Handbag aria-hidden="true" className="size-4 shrink-0" />
             </Link>
-            <AccountNavigation />
           </nav>
         </div>
       </div>
@@ -74,10 +73,11 @@ export function ShopperNavigation() {
                   className="mx-auto hidden w-full max-w-xl sm:block"
                 />
 
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-0 sm:gap-1">
                   <MobileShopperSearch />
                   <WishlistNavigationLink className="hidden sm:inline-flex" />
                   <CartNavigationLink className="sm:hover:bg-transparent sm:hover:underline" />
+                  <AccountNavigation />
                 </div>
               </div>
             </div>
@@ -103,12 +103,6 @@ export function ShopperNavigation() {
                 </Popover.Close>
               ))}
             </nav>
-            <Popover.Close asChild>
-              <WishlistNavigationLink
-                showLabel
-                className="mx-4 mb-3 px-3 text-sm font-semibold sm:hidden"
-              />
-            </Popover.Close>
           </BrowseMenuPanel>
         </Popover.Root>
 

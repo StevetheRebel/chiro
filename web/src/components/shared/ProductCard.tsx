@@ -39,7 +39,7 @@ export function ProductCard({
     <article className="lift-on-hover group relative flex h-full flex-col rounded-lg border bg-card p-2 text-card-foreground shadow-md hover:border-input">
       <ProductPhoto image={image} className="aspect-5/4 w-full rounded-md" />
       <WishlistButton
-        product={product}
+        item={product}
         tabIndex={actionTabIndex}
         className="absolute top-2 right-2"
       />

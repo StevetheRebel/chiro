@@ -1,4 +1,4 @@
-import { Link, Outlet, useMatch } from "react-router";
+import { Outlet, useMatch } from "react-router";
 import { AccountNavigation } from "@/components/shared/AccountNavigation";
 import { CartNavigationLink } from "@/components/shared/CartNavigationLink";
 import { ChiroHomeLink } from "@/components/shared/ChiroHomeLink";
@@ -67,12 +67,7 @@ export function ShopperFlowLayout({ section }: ShopperFlowLayoutProps) {
               aria-label={`${section} navigation`}
               className="flex items-center gap-3 text-sm font-semibold sm:gap-5"
             >
-              <Link
-                to="/sign-in"
-                className="inline-flex min-h-11 items-center hover:underline"
-              >
-                Sign in
-              </Link>
+              <AccountNavigation />
             </nav>
           )}
         </div>

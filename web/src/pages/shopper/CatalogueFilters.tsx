@@ -13,7 +13,7 @@ import {
 
 export type CatalogueChoice = "category" | "rating" | "promotion";
 
-function FilterChoices({
+export function FilterChoices({
   legend,
   options,
   selected,
@@ -84,12 +84,16 @@ function FilterChoices({
   );
 }
 
-function PriceRangeFilter({
+export function PriceRangeFilter({
   price,
   onPriceChange,
+  bounds = priceBounds,
+  title = "Price range",
 }: {
   price: ReturnType<typeof readCatalogueFilters>["price"];
   onPriceChange: (value: number[]) => void;
+  bounds?: [number, number];
+  title?: string;
 }) {
   const labelId = useId();
   const errorId = useId();
@@ -125,13 +129,13 @@ function PriceRangeFilter({
   return (
     <div className="border-t pt-4">
       <h2 id={labelId} className="font-heading text-base font-bold">
-        Price range
+        {title}
       </h2>
       <Slider
         aria-labelledby={labelId}
         value={price}
-        min={priceBounds[0]}
-        max={priceBounds[1]}
+        min={bounds[0]}
+        max={bounds[1]}
         step={1}
         onValueChange={onPriceChange}
         className="mt-1 min-h-11 touch-pan-y **:data-[slot=slider-track]:bg-border"
@@ -146,8 +150,8 @@ function PriceRangeFilter({
             <input
               type="number"
               inputMode="numeric"
-              min={priceBounds[0]}
-              max={priceBounds[1]}
+              min={bounds[0]}
+              max={bounds[1]}
               step={1}
               required
               value={values[field]}

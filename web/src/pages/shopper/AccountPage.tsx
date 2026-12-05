@@ -17,6 +17,7 @@ import {
   LayoutDashboard,
   LogOut,
   ChevronRight,
+  MessagesSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,8 +42,9 @@ import {
   prepareProfilePhoto,
   uploadProfilePhoto,
 } from "@/features/auth/profile-photo";
-import { useWishlist } from "@/features/shopper/wishlist";
+import { useWishlistCount } from "@/features/shopper/wishlist";
 import WishlistPage from "./WishlistPage";
+import ServiceRequestsPage from "./ServiceRequestsPage";
 
 type Profile = AuthUser & {
   photoUrl?: string | null;
@@ -392,6 +394,7 @@ const previewLocations: LocationOption[] = [
 const accountSections = [
   { path: "overview", label: "Account overview", icon: LayoutDashboard },
   { path: "orders", label: "My orders", icon: Package },
+  { path: "service-requests", label: "Service requests", icon: MessagesSquare },
   { path: "wishlist", label: "Wishlist", icon: Heart },
   { path: "recent", label: "Recently viewed", icon: History },
   { path: "addresses", label: "Address book", icon: MapPin },
@@ -510,7 +513,7 @@ function AccountWorkspace({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const wishlistCount = useWishlist().length;
+  const wishlistCount = useWishlistCount();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousPath = useRef(location.pathname);
   const base = preview ? "/account/preview" : "/account";
@@ -536,7 +539,7 @@ function AccountWorkspace({
       key={path}
       aria-label={
         path === "wishlist" && wishlistCount > 0
-          ? `Wishlist, ${wishlistCount} saved ${wishlistCount === 1 ? "product" : "products"}`
+          ? `Wishlist, ${wishlistCount} saved ${wishlistCount === 1 ? "item" : "items"}`
           : undefined
       }
       to={base + "/" + path}
@@ -687,6 +690,7 @@ function AccountWorkspace({
           )}
           {section === "recent" && <RecentFinds placement="page" />}
           {section === "orders" && <AccountOrders preview={preview} />}
+          {section === "service-requests" && <ServiceRequestsPage embedded />}
           {section === "wishlist" && <WishlistPage />}
         </section>
       </div>

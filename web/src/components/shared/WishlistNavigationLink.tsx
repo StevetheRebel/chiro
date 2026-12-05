@@ -1,7 +1,7 @@
 import { Heart } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useSession } from "@/features/auth/session";
-import { useWishlist } from "@/features/shopper/wishlist";
+import { useWishlistCount } from "@/features/shopper/wishlist";
 import { cn } from "@/lib/utils";
 import type { ComponentProps } from "react";
 
@@ -10,17 +10,17 @@ export function WishlistNavigationLink({
   showLabel = false,
   ...props
 }: Omit<ComponentProps<typeof Link>, "to"> & { showLabel?: boolean }) {
-  const count = useWishlist().length;
+  const count = useWishlistCount();
+  const { pathname } = useLocation();
+  const serviceTab = pathname.startsWith("/services") ? "?tab=services" : "";
   const session = useSession();
   return (
     <Link
       {...props}
-      to={session ? "/account/wishlist" : "/wishlist"}
+      to={(session ? "/account/wishlist" : "/wishlist") + serviceTab}
       aria-label={
         "Wishlist" +
-        (count
-          ? `, ${count} saved ${count === 1 ? "product" : "products"}`
-          : "")
+        (count ? `, ${count} saved ${count === 1 ? "item" : "items"}` : "")
       }
       className={cn(
         "inline-flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-md hover:bg-accent",

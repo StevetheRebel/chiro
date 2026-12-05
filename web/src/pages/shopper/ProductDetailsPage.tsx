@@ -91,7 +91,11 @@ function ProductDetails({
   const selectedQuantity =
     productItems.find((item) => item.sizeId === selectedSizeId)?.quantity ?? 0;
   const cartLimit = getCartQuantityLimit(cartItems, product, size);
-  const selectedItem = { productId: product.id, sizeId: selectedSizeId, quantity: selectedQuantity };
+  const selectedItem = {
+    productId: product.id,
+    sizeId: selectedSizeId,
+    quantity: selectedQuantity,
+  };
 
   function addToCart() {
     const result = addCartItem({
@@ -120,13 +124,13 @@ function ProductDetails({
           className="min-w-0 rounded-xl border bg-card p-4 sm:p-6"
         >
           <div className="flex items-start gap-3">
-          <h1
-            id="product-title"
-            className="min-w-0 flex-1 font-heading text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl"
-          >
-            {name}
-          </h1>
-          <WishlistButton product={product} />
+            <h1
+              id="product-title"
+              className="min-w-0 flex-1 font-heading text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl"
+            >
+              {name}
+            </h1>
+            <WishlistButton item={product} />
           </div>
           <p className="mt-2 inline-flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
             <Store aria-hidden="true" className="size-4" />
@@ -226,7 +230,9 @@ function ProductDetails({
                 key={size?.id ?? product.id}
                 maximum={Math.max(1, cartLimit)}
                 quantity={selectedQuantity}
-                label={size ? `Quantity in cart · ${size.label}` : "Quantity in cart"}
+                label={
+                  size ? `Quantity in cart · ${size.label}` : "Quantity in cart"
+                }
                 onChange={(value) => {
                   if (value === 0) removeCartItem(selectedItem);
                   else updateCartItem(selectedItem, value);
@@ -248,7 +254,9 @@ function ProductDetails({
                 {cartLimit > 0 ? "Add to cart" : "Unavailable"}
               </Button>
               {isAvailable && cartLimit === 0 && (
-                <p className="mt-2 text-sm text-muted-foreground">Your cart holds the available quantity in other sizes.</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Your cart holds the available quantity in other sizes.
+                </p>
               )}
             </>
           )}
